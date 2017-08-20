@@ -54,7 +54,7 @@ Normal Workflow
 +------------------------------------------------+------------------------------------------------------+
 | To ask for feedback and for merge on master    | Login to your github account an open a Pull-request  |
 | -> do a pull-request on Github                 | from it                                              |
-| -> indicate that the PR `closes the ticket`_   |                                                      |
+| -> indicate that the PR is closed              |                                                      |
 |                                                |                                                      |
 +------------------------------------------------+------------------------------------------------------+
 | Someone else review your PR                    | git cmds:                                            |
