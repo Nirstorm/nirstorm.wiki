@@ -23,7 +23,7 @@ Normal Workflow
 ***************
 +------------------------------------------------+------------------------------------------------------+
 | Prepare new feature                            |                                                      |
-| -> describe the feature on GitHub with a       | open a new issue on GitHub_                          |
+| -> describe the feature on GitHub with a       | open a new issue on GitHub                           |
 | ticket or assign yourself to an existing one   | and label it or work on existing ticket              |
 +------------------------------------------------+------------------------------------------------------+
 | Start a new feature                            |                                                      |
