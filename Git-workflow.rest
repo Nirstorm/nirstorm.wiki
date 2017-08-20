@@ -1,0 +1,113 @@
+Configuration
+*************
+
+Remotes
+-------
+Configure remote repos::
+
+  git remote -v # show all remote repo
+  git remote add origin git@github.com:Nirstorm/nirstorm.git #official repo (rarely push directly)
+  git remote add upstream git@github.com:user_name/nirstorm.git #my fork of repo (forked on github), uses ssh
+
+May be needed to interact with another contributor::
+
+  git remote add otheruser git@github.com:other_user_name/nirstorm.git #my friend's fork
+
+To locally checkout pull requests (PRs)
+---------------------------------------
+
+in the file `nirstorm/.git/config` :
+to the section `origin`, add the line `fetch = +refs/pull/*/head:refs/remotes/origin/pr/*`
+
+Normal Workflow
+***************
++------------------------------------------------+------------------------------------------------------+
+| Prepare new feature                            |                                                      |
+| -> describe the feature on GitHub with a       | open a new issue on GitHub_                          |
+| ticket or assign yourself to an existing one   | and label it or work on existing ticket              |
++------------------------------------------------+------------------------------------------------------+
+| Start a new feature                            |                                                      |
+| -> create a new descriptively-named branch     | git checkout -b new-dev                              |
++------------------------------------------------+------------------------------------------------------+
+| Write doc, tests, implement                    |                                                      |
+| -> Declare files to be commited                | git add new_dev.rst test_new_dev.py                  |
+|                                                | new_dev.py                                           |
++------------------------------------------------+------------------------------------------------------+
+| When a sub-stuff seems completed               |                                                      |
+| -> commit locally                              |                                                      |
+|                                                | git commit -m '[#<ticket_number>] my stuff started'  |
++------------------------------------------------+------------------------------------------------------+
+| Loop while working                             | git add ... ; git commit -m '[#<ticket_number>] ...' |
+|                                                |                                                      |
++------------------------------------------------+------------------------------------------------------+
+| Before pushing upstream, check that you are    | git fetch origin;                                    |
+| up to date with master branch in main          | git checkout master; git merge origin/master         |
+| repository.                                    |                                                      |
++------------------------------------------------+------------------------------------------------------+
+| If previous command updated your master branch | git checkout new-dev;                                |
+| rebase your feature branch on master.          | git rebase master                                    |
+| Resolve conflicts if any.                      |                                                      |
++------------------------------------------------+------------------------------------------------------+
+| When the feature is ready to publish           | git push upstream new-dev                            |
+| -> push to your fork of nirstorm on your       |                                                      |
+| github                                         |                                                      |
++------------------------------------------------+------------------------------------------------------+
+| To ask for feedback and for merge on master    | Login to your github account an open a Pull-request  |
+| -> do a pull-request on Github                 | from it                                              |
+| -> indicate that the PR `closes the ticket`_   |                                                      |
+|                                                |                                                      |
++------------------------------------------------+------------------------------------------------------+
+| Someone else review your PR                    | git cmds:                                            |
+|                                                |                                                      |
+| - *they* have to checkout the PR               | - git fetch origin                                   |
+|                                                | - git checkout pr/<PR_ID>                            |
++------------------------------------------------+------------------------------------------------------+
+|If someone else wants to checkout updated PR    | git cmds:                                            |
+|                                                |                                                      |
+|                                                | - git fetch origin                                   |
+|                                                | - git checkout pr/<PR_ID>                            |
+|                                                | - git merge origin/pr/<PR_ID>                        |
++------------------------------------------------+------------------------------------------------------+
+| See comments on the PR on github               |                                                      |
+|                                                |                                                      |
+| Wait for close or approval                     |                                                      |
++------------------------------------------------+------------------------------------------------------+
+| Once PR is treated, if merge occured           | git cmds:                                            |
+|                                                |                                                      |
+| - switch to master branch                      | - git checkout master                                |
+| - update master from official repo             | - git pull origin                                    |
++------------------------------------------------+------------------------------------------------------+
+| Close the dev of the new feature               | git cmds:                                            |
+|                                                |                                                      |
+| - locally                                      | - git branch -d new-dev                              |
+| - on github                                    | - git push upstream --delete new-dev                 |
++------------------------------------------------+------------------------------------------------------+
+
+Sketch of the workflow::
+
+  ## official repo on Github ##                          ## fork on user account ##
+   nirstorm:nirstorm/master        /_____PR______        __  user:nirstorm/my-branch
+                                   \                      /\
+              \                                          /
+               \                                        /
+                \                                      /
+        git pull origin                 git push upstream my-branch
+                  \                                 /
+                  _\|      ## local repo  ##       /
+               origin/master            upstream/my-branch
+
+
+Misc useful commands
+********************
+
+* Show a nice history log::
+
+    git log --oneline --decorate --color --graph
+    git log --pretty=format:"%C(auto)%h %ar %d %s %C(bold blue)<%an>%Creset" --decorate --color --graph
+
+* You can also add an alias::
+
+   git config --global alias.hist 'log --pretty=format:"%C(auto)%h %ar %d %s %C(bold blue)<%an>%Creset" --decorate --color --graph'
+
+   git hist
+
