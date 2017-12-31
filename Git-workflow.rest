@@ -4,6 +4,7 @@ Initialize local repository (once)
 ----------------------------------
 
 ::
+
   git clone git@github.com:Nirstorm/nirstorm.git 
 
 *Then, all commands must be run in the folder of the local repository.*
