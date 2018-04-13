@@ -1,10 +1,10 @@
 # Tutorial: optimal montage computation
 
-Author: ''Thomas Vincent, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada'' <<BR>> (thomas.vincent at concordia dot ca)
+Author: ''Thomas Vincent, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada'' (thomas.vincent at concordia dot ca)
 
-Reference article describing the methodology ([pubmed](https://www.ncbi.nlm.nih.gov/pubmed/24525860)): Machado A, Marcotte O, Lina JM, Kobayashi E, Grova C., "_Optimal optode montage_
-_on electroencephalography/functional near-infrared spectroscopy caps dedicated to_
-_study epileptic discharges_". J Biomed Opt. 2014 Feb;19(2):026010.
+Reference article describing the methodology ([pubmed](https://www.ncbi.nlm.nih.gov/pubmed/24525860)):
+
+ Machado A, Marcotte O, Lina JM, Kobayashi E, Grova C., "_Optimal optode montage on electroencephalography/functional near-infrared spectroscopy caps dedicated to study epileptic discharges_". J Biomed Opt. 2014 Feb;19(2):026010.
 
 Collaborators:
  * ''Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada''
