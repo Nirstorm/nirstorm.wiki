@@ -57,4 +57,4 @@ For ease of reproducibility, the ROI definition is atlas-based. However, one can
 
 ## Compute the optimal montage
 
-
+![cortical scout](./images/OM_cortical_roi_temp_sup_result.png)
