@@ -8,16 +8,18 @@ Reference article describing the methodology ([pubmed](https://www.ncbi.nlm.nih.
 
 Collaborators:
  * ''Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada''
-
  * ''Zhengchen Cai, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
-
  * ''Amanda Spilkin, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
-
  * ''Louis Bherer, Centre de recherche, Institut de Cardiologie de Montréal, Montréal, Canada''
-
  * ''Jean-Marc Lina, Electrical Engineering Dpt, Ecole de Technologie Supérieure, Montréal, Canada''
-
  * ''Christophe Grova, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
+
+TODO: add illustration on large example + provide computation time
+TODO: add details on head scout (include / exclude regions) + precomputed region
+      => create a dedicated page on the template and refer to it
+TODO: propose heuristic to set nb of optodes wrt scout area
+TODO: provide insights on critical parameters relatex to high complexity (weights table)
+TODO: add export of coordinate file. Mention that is works well with brainsight neurovigation 
 
 ## Introduction
 This process is part of the **experimental planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across  head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
