@@ -52,7 +52,7 @@ For ease of configuration, the current tutorial relies on the Colin27 template a
  * Create a new subject, eg "Subject1"
  * Go to the anatomy view, right-click on Subject1 and select "Use template > Colin27_4NIRS"
 
-<img src="./images/OM_data_anatomy_view.png" alt="Data view" style="height: 200px;"/>
+<img src="./images/OM_data_anatomy_view.png" alt="Data view" style="height: 150px;"/>
 
 ## ROI definition
 
@@ -92,29 +92,29 @@ Here are the process parameters to fill, along with some explanation about them:
     It defines the target ROI on which the sensitivity is optimized.
     The selector is experimental. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to 1) call `panel_process_select('ParseProcessFolder',1)` from the matlab prompt, 2) Reset process options 3) restart brainstorm.
  
- * **Output condition name** : OM_motor_R
+ * **Output condition name**: OM_motor_R
    
    The name of the condition which will contained the computed montage.
 
- * Wavelength (nm): 685
+ * **Wavelength (nm)**: 685
  
    The wavelength of the fluence to load and which will be used to compute the optical sensitivity to the target cortical ROI.
 
-  * Number of sources: 8
+  * **Number of sources**: 8
 
     Maximal number of sources in the optimal montage. The actual number in the resulting montage may be lower.
     The recommendation is 
 
-  * Number of detectors: 12
+  * **Number of detectors**: 12
 
     Maximal number of detectors in the optimal montage. The actual number in the resulting montage may be lower.
     The recommendation is 
    
-  * Number of adjacent: 2
+  * **Number of adjacent**: 2
    
     Minimal number of detectors that must be seen by any given source.
 
-  * Range of optodes distance: 20 - 40 mm
+  * **Range of optodes distance**: 20 - 40 mm
 
     Minimal and maximal distance between two optodes (source or detector). This applies to source-source and detector-dectector distances.
 
@@ -123,14 +123,14 @@ Here are the process parameters to fill, along with some explanation about them:
 In short the optimal montage computations comprises the following steps with their typical execution time in brackets:
 
    * **Mesh and anatomy loading** [< 5 sec]
-   * **Loading of fluence files** [< 3 min)]
+   * **Loading of fluence files** [< 2 min)]
    
      Fluence files will be first searched for in the folder .brainstorm/default/nirstorm/fluence.
      If not available, they will be requested from the resource specified previously (online here).
    
    * **Computation of the weight table (summed sensitivities)** [< 3 min]
 
-     For every candidate pair, the sensitivity is computed by summation of the normalized fluence product.
+     For every candidate pair, the sensitivity is computed by summation of the normalized fluence products over the cortical target ROI.
      This is done only for pairs fulfilling the distance constraints.
 
    * **Linear mixed integer optimization using CPLEX** [< 3 min]   
