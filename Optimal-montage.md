@@ -52,7 +52,7 @@ For ease of configuration, the current tutorial relies on the Colin27 template a
  * Create a new subject, eg "Subject1"
  * Go to the anatomy view, right-click on Subject1 and select "Use template > Colin27_4NIRS"
 
-![data view](./images/OM_data_anatomy_view.png)
+<img src="./images/OM_data_anatomy_view.png" alt="Data view" style="height: 400px;"/>
 
 ## ROI definition
 
@@ -67,7 +67,7 @@ The first step is to define scout which represents the region of interest on whi
   * Use the drop-down menu to show "User scouts"
   * Click on Scout > Import from matlab and select scout_tmp_OM
 
-![cortical scout](./images/OM_cortical_roi_scout_Desikian_precentral_right.png)
+<img src="./images/OM_cortical_roi_Desikian_precentral_right.png" alt="Cortical scout" style="height: 400px;"/>
 
 Note that this cortical scout comprises XXXX vertices and has an area of cm2. 
 The scout size will matter while deciding how many sources and detectors to put in the montage.   
