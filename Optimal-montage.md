@@ -52,7 +52,7 @@ For ease of configuration, the current tutorial relies on the Colin27 template a
  * Create a new subject, eg "Subject1"
  * Go to the anatomy view, right-click on Subject1 and select "Use template > Colin27_4NIRS"
 
-<img src="./images/OM_data_anatomy_view.png" alt="Data view" style="height: 500px;"/>
+<img src="./images/OM_data_anatomy_view.png" alt="Data view" style="height: 200px;"/>
 
 ## ROI definition
 
@@ -81,8 +81,7 @@ Here, to avoid the explicit definition of the head scout (search space), we will
 Without using any data, click on RUN. Select process NIRS > Compute optimal montage from cortex.
 Here are the process parameters to fill, along with some explanation about them:
 
-<img src="./images/OM_cortical_roi_Desikian_precentral_right.png" alt="Cortical scout" style="height: 400px;"/>
-![OM parameters](./images/OM_process_parameters_demo.png)
+<img src="./images/OM_process_parameters_demo.png" alt="OM parameters" style="height: 400px;"/>
 
   * **Extent of cortex-to-scalp projection**: 3.00cm
 
