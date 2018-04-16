@@ -37,20 +37,22 @@ For ease of configuration, the current tutorial relies on the Colin27 template a
 
 ### Requirements
 
- * You have already followed all the brainstorm introduction tutorials [#1 - #6](http://neuroimage.usc.edu/brainstorm/Tutorials) as well as the [http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping](NIRS finger tapping tutorial), 
- * you have a working copy of Brainstorm installed on your computer. ''' '''
+ * You have already followed all the brainstorm introduction tutorials [#1 - #6](http://neuroimage.usc.edu/brainstorm/Tutorials) as well as the [NIRS finger tapping tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping), 
+ * you have a working copy of Brainstorm installed on your computer.
  * the [nirstorm plugin](https://github.com/Nirstorm/nirstorm) has been downloaded and installed. See [this page](https://github.com/Nirstorm/nirstorm#installation) for instructions on installation.
  * [cplex](https://www.ibm.com/developerworks/community/blogs/jfp/entry/CPLEX_Is_Free_For_Students?lang=en) version > 12.3 is installed, with matlab bindings available
  * pre-computed fluence data is available for the current anatomy. For the template Colin27_4NIRS, fluence files are available online and will be downloaded automatically on-demand during the execution of the process.
 
 ### Setup
 
- * Start Brainstorm (Matlab scripts or stand-alone version) ''' '''
- * Select the menu File > Create new protocol. Name it "TutorialNIRS" and select the options:
+ * Start Brainstorm (Matlab scripts or stand-alone version)
+ * Select the menu File > Create new protocol. Name it "ProtocolOM" and select the options:
  * "No, use individual anatomy",
  * "No, use one channel file per acquisition run (MEG/EEG)".
  * Create a new subject, eg "Subject1"
  * Go to the anatomy view, right-click on Subject1 and select "Use template > Colin27_4NIRS"
+
+![data view](./images/OM_data_anatomy_view.png)
 
 ## ROI definition
 
@@ -90,7 +92,7 @@ Here are the process parameters to fill, along with some explanation about them:
     It defines the target ROI on which the sensitivity is optimized.
     The selector is experimental. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to 1) call `panel_process_select('ParseProcessFolder',1)` from the matlab prompt, 2) Reset process options 3) restart brainstorm.
  
- * Output condition name: OM_motor_R
+ * **Output condition name** : OM_motor_R
    
    The name of the condition which will contained the computed montage.
 
@@ -100,43 +102,43 @@ Here are the process parameters to fill, along with some explanation about them:
 
   * Number of sources: 8
 
-   Maximal number of sources in the optimal montage. The actual number in the resulting montage may be lower.
-   The recommendation is 
+    Maximal number of sources in the optimal montage. The actual number in the resulting montage may be lower.
+    The recommendation is 
 
   * Number of detectors: 12
 
-   Maximal number of detectors in the optimal montage. The actual number in the resulting montage may be lower.
-   The recommendation is 
+    Maximal number of detectors in the optimal montage. The actual number in the resulting montage may be lower.
+    The recommendation is 
    
   * Number of adjacent: 2
    
-   Minimal number of detectors that must be seen by any given source.
+    Minimal number of detectors that must be seen by any given source.
 
   * Range of optodes distance: 20 - 40 mm
 
-   Minimal and maximal distance between two optodes (source or detector). This applies to source-source and detector-dectector distances.
+    Minimal and maximal distance between two optodes (source or detector). This applies to source-source and detector-dectector distances.
 
  ## Process execution
 
 In short the optimal montage computations comprises the following steps with their typical execution time in brackets:
 
-   * Mesh and anatomy loading [< 5 sec]
-   * Loading of fluence files. [< 3 min)]
+   * **Mesh and anatomy loading** [< 5 sec]
+   * **Loading of fluence files** [< 3 min)]
    
-   Fluence files will be first searched for in the folder .brainstorm/default/nirstorm/fluence.
-   If not available, they will be requested from the resource specified previously (online here).
+     Fluence files will be first searched for in the folder .brainstorm/default/nirstorm/fluence.
+     If not available, they will be requested from the resource specified previously (online here).
    
-   * Computation of the weight table (summed sensitivities) [< 3 min]
+   * **Computation of the weight table (summed sensitivities)** [< 3 min]
 
-    For every candidate pair, the sensitivity is computed by summation of the normalized fluence product.
-    This is done only for pairs fulfilling the distance constraints.
+     For every candidate pair, the sensitivity is computed by summation of the normalized fluence product.
+     This is done only for pairs fulfilling the distance constraints.
 
-   * Linear mixed integer optimization using CPLEX [< 3 min]   
+   * **Linear mixed integer optimization using CPLEX** [< 3 min]   
 
-    This is the main optimization procedure that explores the search space and iteratively optimizes the combination of optode pairings while guaranteeing model constraints.
+     This is the main optimization procedure. It explores the search space and iteratively optimizes the combination of optode pairings while guaranteeing model constraints.
 
-   * Output saving [< 5 sec] 
+   * **Output saving** [< 5 sec] 
  
-  
+ ## Results
 
 ![cortical scout](./images/OM_cortical_roi_precentral_right_result.png)
