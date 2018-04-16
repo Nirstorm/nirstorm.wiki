@@ -141,5 +141,4 @@ In short the optimal montage computations comprises the following steps with the
  
  ## Results
 
-![cortical scout](./images/OM_demo_result_precentral_top_view.png)
-![cortical scout](./images/OM_demo_result_precentral_side_view.png)
+![cortical scout](./images/OM_demo_result_precentral_top_view.png) ![cortical scout](./images/OM_demo_result_precentral_side_view.png)
