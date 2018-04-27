@@ -7,8 +7,9 @@ It should specify at least:
 - the reference publications if any
 - the description of data inputs and outputs
 - the description of input parameters
+- the authors
 
-Then unit tests can be put in [nirstorm/test](https://github.com/Nirstorm/nirstorm/tree/master/test).
+After that, unit tests can be written and put in [nirstorm/test](https://github.com/Nirstorm/nirstorm/tree/master/test).
 All tests regarding one process should be put in the same file. Each unit tests in this file should be as minimal as possible and involve the smallest possible data set. It is highly recommended to forge test data within unit tests (as opposed to expect data to be downloaded or provided by the user). Refer to these [matlab guidelines on unit testing](https://www.mathworks.com/help/matlab/matlab-unit-test-framework.html).
 
 # Naming conventions
@@ -18,13 +19,16 @@ _Code for others before coding for yourself._
 _Write code as if a crazy maniac will review it_
 
 - only lower case alphanumericals and underscore for mutable variable and function names. However, we tend to comply with brainstorm coding style when brainstorm-specific code is used, eg `function OutputFiles = Run(sProcess, sInput)`
-- upper case to indicate that a variable is a constant (should be immutable). This is typically used to define enum: 
+- Java-style upper-case-to-start-words for class definitions, eg `MyClassDefinition.m`
+- upper case to indicate that a variable is a constant (should be immutable). This is typically used to define an enumeration: 
 ```
 my_enum.CHOICE_1 = 0
 my_enum.CHOICE_2 = 1
 ```
 - we try to limit to 80 chars/line when possible
 - explicit variable and function names, eg avoid one-letter variable like `w = 100`, use instead `weight = 100`. Even for counters, it is better to use `isample`, `ivertex` than `ii`, `j`, `k`...
+- all brainstorm process functions must start with `process_nst_`
+- all nirstorm functions that are not brainstorm processes should start with `nst_` 
 
 # File organization
 
@@ -37,6 +41,17 @@ my_enum.CHOICE_2 = 1
 - `LICENSE`
 - `nst_install.m` -- installation script, eg `nst_install('link', 'debug')`
 - `nst_uninstall.m` -- uninstall the current version of nirstorm. It is used automatically at the beginning of 
-- `nst_install` to ensure that only one version of nirtorm is installed.
+  `nst_install` to ensure that only one version of nirtorm is installed.
 - `run_tests.m` -- to run unit tests available in **`test`**
-- `test_suite_bak.m -- deprecated
+
+# Write a process
+
+1. Write a wiki page with a tentative specification of the process. It is better to ask for someone's review.
+This page can be hosted in the wiki of your own github space.
+2. Create a dedicated git branch with a name relfecting the feature to be implemented
+2. Write a test and put it **`test`**`/MyProcessTest.m`. See how other processes are coded and check [this brainstorm tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping)
+3. Write the actual process in **`bst_plugin`**`/process_nst_my_process.m`
+4. If the process is meant to be part of the main nirstorm installation, add this file name to **`bst_plugin`**`/MANIFEST`.
+Alternatively, you can tag this file to be part of a dedicated installation scenario by creating eg MANIFEST.my_wip_feature then it will be only installed if `my_wip_feature` is specified as an extra installation scenarion, eg using `nst_install('link', 'my_wip_feature')`.
+5. Push your feature branch to your upstream 
+6. Make a pull request into the master branch of the nirstorm project
