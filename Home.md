@@ -2,7 +2,7 @@ Welcome to the nirstorm wiki!
 
 # Tutorials
   - [Optimal montage](https://github.com/Nirstorm/nirstorm/wiki/Optimal-montage) (experiment planning -- optimal sensor arrangement on the scalp)
-  - [Channel-space analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) (data importation, preprocessing, window-averaging)
+  - [Channel-space analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) (data importation, movement correction, MBLL, filtering, window-averaging)
   - [Cortical source reconstruction]() TODO
     
 # How to contribute
