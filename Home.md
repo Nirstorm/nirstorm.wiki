@@ -9,3 +9,10 @@ Welcome to the nirstorm wiki!
   - [Git workflow](https://github.com/Nirstorm/nirstorm/wiki/Git-workflow)
   - [How to write a brainstorm process](http://neuroimage.usc.edu/brainstorm/Tutorials/TutUserProcess)
   - [Development guidelines](https://github.com/Nirstorm/nirstorm/wiki/Development-guidelines) (doc- and test-driven, naming conventions, brainstorm integration...) 
+
+# Matlab version
+
+Development is currently done under **matlab versions 2015a and 2017a** so these are more likely to run than other matlab versions. However, we try to support backward compatibility as much as possible. If an error occurs on your installation, please [post the issue](https://github.com/Nirstorm/nirstorm/issues).
+
+
+
