@@ -1,5 +1,13 @@
 Welcome to the nirstorm wiki!
 
+# Matlab version and dependencies
+
+Development is currently done under **matlab versions 2015a and 2017a** so these are more likely to run than other matlab versions. However, we try to support backward compatibility as much as possible. If an error occurs on your installation, please [post the issue](https://github.com/Nirstorm/nirstorm/issues).
+
+Some processes require external dependencies:
+ - [Cplex version >= 12.3](https://www.ibm.com/developerworks/community/blogs/jfp/entry/CPLEX_Is_Free_For_Students?lang=en): for optimal montage
+ - [MCXlab](http://mcx.space/wiki/index.cgi?Doc/MCXLAB): for computation of fluences (Cuda GPU is strongly recommended) 
+
 # Tutorials
   - [Optimal montage](https://github.com/Nirstorm/nirstorm/wiki/Optimal-montage) (experiment planning -- optimal sensor arrangement on the scalp)
   - [Channel-space analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) (data importation, movement correction, MBLL, filtering, window-averaging)
@@ -9,10 +17,6 @@ Welcome to the nirstorm wiki!
   - [Git workflow](https://github.com/Nirstorm/nirstorm/wiki/Git-workflow)
   - [How to write a brainstorm process](http://neuroimage.usc.edu/brainstorm/Tutorials/TutUserProcess)
   - [Development guidelines](https://github.com/Nirstorm/nirstorm/wiki/Development-guidelines) (doc- and test-driven, naming conventions, brainstorm integration...) 
-
-# Matlab version
-
-Development is currently done under **matlab versions 2015a and 2017a** so these are more likely to run than other matlab versions. However, we try to support backward compatibility as much as possible. If an error occurs on your installation, please [post the issue](https://github.com/Nirstorm/nirstorm/issues).
 
 
 
