@@ -11,7 +11,7 @@ Some processes require external dependencies:
 # Tutorials
   - [Optimal montage](https://github.com/Nirstorm/nirstorm/wiki/Optimal-montage) (experiment planning -- optimal sensor arrangement on the scalp)
   - [Channel-space analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) (data importation, movement correction, MBLL, filtering, window-averaging)
-  - [Cortical source reconstruction]() TODO
+  - [Cortical source reconstruction](https://github.com/Nirstorm/nirstorm/wiki/Cortical-reconstruction-with-MNE-and-MEM)
     
 # How to contribute
   - [Git workflow](https://github.com/Nirstorm/nirstorm/wiki/Git-workflow)
