@@ -17,7 +17,7 @@ Some processes require external dependencies:
   - [Git workflow](https://github.com/Nirstorm/nirstorm/wiki/Git-workflow)
   - [How to write a brainstorm process](http://neuroimage.usc.edu/brainstorm/Tutorials/TutUserProcess)
   - [Development guidelines](https://github.com/Nirstorm/nirstorm/wiki/Development-guidelines) (doc- and test-driven, naming conventions, brainstorm integration...)
-  - [Maintaining compatibility depending on matlab versions](https://github.com/Nirstorm/nirstorm/wiki/Support-older-matlabs)
+  - [Maintaining compatibility depending on matlab versions](https://github.com/Nirstorm/nirstorm/wiki/Support-different-matlab-versions)
 
 
 
