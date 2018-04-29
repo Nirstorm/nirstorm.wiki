@@ -67,7 +67,7 @@ abs, addpath, all, any, axis, cat, ceil, cell, cell2mat, cellfun, char, close, c
 ```
 
 From there, alternative implementation of functions that are not available after R2006a should be included in the package. To this end, `nst_install` will check for MANIFEST files tagged with versions that are more recent than the current matlab and install their content.
-For instance, `MANIFEST.prior_to_R2013a` will contain `strjoin.m` and `strsplit.m`. These functions will be installed if the current matlab version is lower than R2013a.
+For instance, `MANIFEST_compat.R2013a` will contain `strjoin.m` and `strsplit.m`. These functions will be installed if the current matlab version is lower than R2013a.
 
 When no alternative implementation of core matlab functions is available, package function that depend on them must be placed in MANIFEST files tagged accordingly.
-For instance, `MANIFEST.posterior_to_R2013b` will contain `process_nst_import_csv_events.m` since the latter relies on matlab table features that were only available from R2013b. This process will not be installed if the current matlab version is lower than R2013b.
+For instance, `process_nst_import_csv_events.m` relies on matlab table features that were only available from R2013b. So this file is not present in the base MANIFEST file but in `MANIFEST_only_from.R2013b`. It will not be installed if the current matlab version is lower than R2013b.
