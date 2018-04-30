@@ -12,24 +12,23 @@ Authors:
 * 2 wavelengths: 685nm and 830nm
 * 3T MRI anatomy process by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/)
 
-# Download and installation
-* **Requirements**: you have already followed the [brainstorm introduction tutorials #1 to #6](http://neuroimage.usc.edu/brainstorm/Tutorials) and the [basic Nirstorm tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping)
+# Requirements
+* you have already completed the [brainstorm introduction tutorials #1 to #6](http://neuroimage.usc.edu/brainstorm/Tutorials) and the [basic Nirstorm tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping)
 * The [nirstorm plugin](https://github.com/Nirstorm/nirstorm#installation) has been installed.
-* Go to the [[http://neuroimage.usc.edu/bst/download.php|Download page]] of this website, and download the file: **sample_nirs_reconstruction.zip**
-* Start Brainstorm (Matlab scripts or stand-alone version)
+* Download and uncompress the file: [sample_nirs_reconstruction.zip](http://thomasvincent.xyz/nst_data/tutorials/sample_nirs_reconstruction.zip). It contains a Brainstorm protocol file with NIRS data and anatomy for one subject, as well as pre-computed fluence data for the same subject in a separate folder.
+* Start Brainstorm
 
 # Data setup
 
-* Left-click on Brainstorm main panel > **File** > **Load protocol** > **Load from zip file > **Select the downloaded protocol file - **sample_nirs_reconstruction.zip**
-* Switch to the "anatomy" view of the protocol and you should have a subject folder named as **Demo, **unfold the subject folder by left-clicking the "+" infront of the subject name, the following anatomical data will be used in this tutorial:
+* Left-click on Brainstorm main panel:
+
+  **File** > **Load protocol** > **Load from zip file** > Select the downloaded protocol file: `protocol_nirs_reconstruction.zip`
+* Switch to the "anatomy" view of the protocol. The anatomy data of subject **Demo** consists of:
    - MRI: 3T MRI image of the subject
    - **Segmentation_5tissues**: anatomical segmentation performed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) tissues types contains scalp (labeled as 1), skull (labeled as 2), CSF (labeled as 3), gray matter (labeled as 4) and white matter (labeled as 5). In general, one could use segmentations calculated by other software. Note that the segmentation file was imported into Brainstorm as a MRI file, please make sure the label values are correct by double clicking on the segmentation file and reviewing by MRIViewer of Brainstorm. 
-   - **Voronoi interpolator for MRI onto mid_25002v**: volume to cortical surface projection of NIRS sensitivity by using voronoi based projection ([Grova C et al, Neuroimage 2006](https://www.sciencedirect.com/science/article/pii/S105381190600139X?via%3Dihub). This is process could be done by running one of 
-	 the Nirstorm process: **Run** > **NIRS** > **Compute Voronoi volume-to-cortex interpolator** > **select subject**  
-   - **head_mask (10000,2,2)**: head mask calculated and remeshed by Brainstorm. Note that the default head mask calculated by Brainstorm is not homogeneous. To reduce the NIRS montage registration error, it is always better to 
-	 remesh the head mesh by **right-click the head mask file** > **right-click Remesh** > **enter 10000 as vertices number** 
-   - **mid_25002V**: Resampled original mid-surface (mid_262390V) calculated by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) which is in the middle of the pial and white surface. To get this file, one need to **right-click on the mid_262390V** > **select Less vertices** 
-	 >  **enter 25000 as the number of vertices. **Note that this surface will be the reconstruction space in this tutorial, in general cases, one could use other surfaces (e.g. pial and white surface) and resample the surface according to the resolution requirement of the reconstruction. For **Maximum Entropy on the Mean (MEM), **25000 vertices is recommended. 
+   - **Voronoi interpolator for MRI onto mid_25002v**: interpolators to project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. 
+  - **head_mask (10000,2,2)**: scalp mesh calculated and remeshed by Brainstorm. Note that the default head mask calculated by Brainstorm is not homogeneous (length of edges varies). To reduce the NIRS montage registration error, it is always better to remesh the head mesh by **right-click on head_mask** > **right-click Remesh** > **enter 10000 as vertices number**. 
+   - **mid_25002V**: mid-surface calculated by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) which is in the middle of the pial and white surface. This is a resampled version of the original file provided by freesurfer, with a lower number of voxels to reduce the computation burden of the reconstruction. The signal spatial resolution is quite coarse anyway so we don't need many vertices. 25000 vertices is a fine recommendation for MEM. 
 
 **Please make sure the default MRI, head mesh and cortical surface in the anatomy view are the ones listed above. To assign the default one, just right-click the MRI/scalp/cortex file and select Set as default MRI/scalp/cortex.**
 
