@@ -2,7 +2,7 @@ Welcome to the nirstorm wiki!
 
 # Matlab version and dependencies
 
-Development is currently done under **matlab versions 2015a and 2017a** so these are more likely to run than other matlab versions. However, we try to support backward compatibility as much as possible. If an error occurs on your installation, please [post the issue](https://github.com/Nirstorm/nirstorm/issues).
+Development is currently done under **matlab versions 2015a and 2017a** so these are more likely to be compatible than other matlab versions. However, we try to support backward compatibility as much as possible. If an error occurs with your installation, please [post the issue](https://github.com/Nirstorm/nirstorm/issues).
 
 Some processes require external dependencies:
  - [Cplex version >= 12.3](https://www.ibm.com/developerworks/community/blogs/jfp/entry/CPLEX_Is_Free_For_Students?lang=en): for optimal montage
@@ -18,6 +18,3 @@ Some processes require external dependencies:
   - [How to write a brainstorm process](http://neuroimage.usc.edu/brainstorm/Tutorials/TutUserProcess)
   - [Development guidelines](https://github.com/Nirstorm/nirstorm/wiki/Development-guidelines) (doc- and test-driven, naming conventions, brainstorm integration...)
   - [Maintaining compatibility depending on matlab versions](https://github.com/Nirstorm/nirstorm/wiki/Support-different-matlab-versions)
-
-
-
