@@ -6,14 +6,6 @@ Reference article describing the methodology ([pubmed](https://www.ncbi.nlm.nih.
 
  Machado A, Marcotte O, Lina JM, Kobayashi E, Grova C., "_Optimal optode montage on electroencephalography/functional near-infrared spectroscopy caps dedicated to study epileptic discharges_". J Biomed Opt. 2014 Feb;19(2):026010.
 
-Collaborators:
- * ''Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada''
- * ''Zhengchen Cai, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
- * ''Amanda Spilkin, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
- * ''Louis Bherer, Centre de recherche, Institut de Cardiologie de Montréal, Montréal, Canada''
- * ''Jean-Marc Lina, Electrical Engineering Dpt, Ecole de Technologie Supérieure, Montréal, Canada''
- * ''Christophe Grova, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
-
 TODO: add details on head scout (include / exclude regions) + precomputed region
       => create a dedicated page on the template and refer to it
 
