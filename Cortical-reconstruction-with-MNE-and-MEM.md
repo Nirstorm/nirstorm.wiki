@@ -22,28 +22,39 @@ Authors:
 
 * Left-click on Brainstorm main panel:
 
-  **File** > **Load protocol** > **Load from zip file** > Select the downloaded protocol file: `protocol_nirs_reconstruction.zip`
-* Switch to the "anatomy" view of the protocol. The anatomy data of subject **Demo** consists of:
+  **File**  > **Load protocol** > **Load from zip file** > Select the downloaded protocol file: `protocol_nirs_reconstruction.zip`
+
+## Anatomy
+
+Switch to the "anatomy" view of the protocol. The anatomy data of subject **Demo** consists of:
    - MRI: 3T MRI image of the subject
    - **Segmentation_5tissues**: anatomical segmentation performed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) tissues types contains scalp (labeled as 1), skull (labeled as 2), CSF (labeled as 3), gray matter (labeled as 4) and white matter (labeled as 5). In general, one could use segmentations calculated by other software. Note that the segmentation file was imported into Brainstorm as a MRI file, please make sure the label values are correct by double clicking on the segmentation file and reviewing by MRIViewer of Brainstorm. 
-   - **Voronoi interpolator for MRI onto mid_25002v**: interpolators to project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. 
-  - **head_mask (10000,2,2)**: scalp mesh calculated and remeshed by Brainstorm. Note that the default head mask calculated by Brainstorm is not homogeneous (length of edges varies). To reduce the NIRS montage registration error, it is always better to remesh the head mesh by **right-click on head_mask** > **right-click Remesh** > **enter 10000 as vertices number**. 
-   - **mid_25002V**: mid-surface calculated by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) which is in the middle of the pial and white surface. This is a resampled version of the original file provided by freesurfer, with a lower number of voxels to reduce the computation burden of the reconstruction. The signal spatial resolution is quite coarse anyway so we don't need many vertices. 25000 vertices is a fine recommendation for MEM. 
+   - **Voronoi interpolator for MRI onto mid**: interpolators to project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. 
+  - **scalp**: scalp mesh calculated and remeshed by Brainstorm. Note that the default head mask calculated by Brainstorm is not homogeneous (length of edges varies). To reduce the NIRS montage registration error, it is always better to remesh the head mesh so that two projected optodes do not end up on vertices that are too close.  
+   - **mid**: mid-surface calculated by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) which is in the middle of the pial and white surface. This is a resampled version of the original file provided by freesurfer, with a lower number of voxels to reduce the computation burden of the reconstruction. The signal spatial resolution is quite coarse anyway so we don't need many vertices. 25000 vertices is a fine recommendation for MEM. 
 
-**Please make sure the default MRI, head mesh and cortical surface in the anatomy view are the ones listed above. To assign the default one, just right-click the MRI/scalp/cortex file and select Set as default MRI/scalp/cortex.**
+The anatomy view should look like:
 
-* Switch to the "functional" view of the protocol and unfold the subject named as Demo. One should have the following folders and files:
-   - **VisualTask_BlockDesign **folder which is the raw data review folder imported by "[[http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping|Review NIRS raw file"]]**. **
-   - **VisualTask_BlockDesign_head_proj **folder which is the imported raw NIRS data following steps: drag and drop "Link to raw file" into the process field and press "Run". In the process menu, select "NIRS > Project montage to head mesh". Note that the montage registration could be done more accurately by Brainstorm process "[Refine registration with head points](http://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)". This process requires at least 100 digitized head points. 
-   - **VisualTask_BlockDesign_head_proj **folder contains several pre-porcessed files listed below 
-	 - **NIRS-BRS channels (48)**: NIRS channel file. One could visualize the montage by double clicking this file 
-	 - **NIRS data: **imported raw NIRS data 
-	 - **NIRS data | IIP-filtered(0.005-0.5Hz)**: band-pass filtered raw data in between 0.005 and 0.5 Hz. This process suppose to remove the drift due to the detector sensitivity influenced by temperature change during 
-	   acquisition
-	 - **NIRS dOD**: log-ratio converted delta optical density
-	 - **NIRS dOD | low(0.1Hz)**: low-pass (0.1Hz high cut-off) filtered dOD to remove cardiac and respiratory artifact 
-	 - **Visual (13 files)**:  13 block trials exported from NIRS dOD | low(0.1Hz) with a window size of -10 seconds to 40 seconds 
-	 - **AvgStderr Visual (13)**: block averaged trial of Visual (13 files) with standard error as erro bar. This data trial will be the import of the reconstruction
+**TODO: add snapshot **
+
+** Make sure the default MRI, head mesh and cortical surface are the same as in this snapshot **
+
+## Pre-processed functional data
+
+Switch to the functional view of the protocol which should consist of:
+   - **VisualTask_BlockDesign **  containing the raw acquisition data.
+   - **VisualTask_BlockDesign_head_proj ** containing raw data that has been projected onto the scalp mesh ("NIRS > Project montage to head mesh"). 
+
+     Indeed, due to digitization and segmentation errors, optode positions may not match the scalp mesh. Projecting them to their nearest vertex on the scalp mesh fixes this issue. Note that the montage registration could have be done more accurately by the Brainstorm process "[Refine registration with head points](http://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)". This process requires at least 100 digitized head points. 
+   - **VisualTask_BlockDesign_head_proj **folder contains several pre-porcessed files: 
+ 
+	 - _NIRS-BRS channels (48)_: NIRS channel file. One could visualize the montage by double clicking this file 
+	 - _NIRS data_: imported raw NIRS data 
+	 - _NIRS data | IIP-filtered(0.005-0.5Hz)_: band-pass filtered raw data in between 0.005 and 0.5 Hz. This process should remove any low frequency drift.
+	 - _NIRS dOD_: log-ratio converted delta optical density
+	 - _NIRS dOD | low(0.1Hz)_: low-pass (0.1Hz high cut-off) filtered dOD to remove cardiac and respiratory artifact 
+	 - _Visual (13 files)_:  13 block trials exported from NIRS dOD | low(0.1Hz) with a window size of -10 seconds to 40 seconds 
+	 - _AvgStderr Visual (13)_: block averaged trial of Visual (13 files) with standard error. This data trial will be the import of the reconstruction
 
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 14-44-44.png?width=1200}}
 
