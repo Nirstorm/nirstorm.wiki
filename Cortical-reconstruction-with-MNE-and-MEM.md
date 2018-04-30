@@ -20,19 +20,19 @@ Authors:
 
 # Data setup
 
-* Left-click on Brainstorm main panel:
+* From the menu of the Brainstorm main panel:
 
   **File**  > **Load protocol** > **Load from zip file** > Select the downloaded protocol file: `protocol_nirs_reconstruction.zip`
 
 ## Anatomy
 
 Switch to the "anatomy" view of the protocol. The anatomy data of subject **Demo** consists of:
-   - MRI: 3T MRI image of the subject
+   - **MRI**: 3T MRI image of the subject
    - **Segmentation_5tissues**: anatomical segmentation performed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) tissues types contains scalp (labeled as 1), skull (labeled as 2), CSF (labeled as 3), gray matter (labeled as 4) and white matter (labeled as 5). In general, one could use segmentations calculated by other software. Note that the segmentation file was imported into Brainstorm as a MRI file, please make sure the label values are correct by double clicking on the segmentation file and reviewing by MRIViewer of Brainstorm. 
    - **Voronoi interpolator for MRI onto mid**: interpolators to project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. 
-  - **scalp**: scalp mesh calculated and remeshed by Brainstorm. To reduce the NIRS montage registration error, it is always better to remesh the head mesh so that two projected optodes do not end up on vertices that are too close.
-iso2mesh  
-   - **mid**: mid-surface calculated by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) which is in the middle of the pial and white surface. This is a resampled version of the original file provided by freesurfer, with a lower number of voxels to reduce the computation burden of the reconstruction. The signal spatial resolution is quite coarse anyway so we don't need many vertices. 25000 vertices is a fine recommendation for MEM. 
+  - **scalp**: scalp mesh calculated and remeshed by Brainstorm. To reduce the NIRS montage registration error, it is always better to remesh the head mesh so that two projected optodes do not end up on vertices that are too close. 
+  - **mid**: mid-surface calculated by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) which is in the middle of the pial and white surface. This is a resampled version of the original file provided by freesurfer, with a lower number of voxels to reduce the computation burden of the reconstruction. The signal spatial resolution is quite coarse anyway so we don't need many vertices. 25000 vertices is a fine recommendation for MEM.
+Besides, note that the quality of this mesh is critical since it will the support of the reconstruction. Some mesh inconsistencies (crossing edges, non-manifolds, zero-length edges...) can occur during segmentation. See the last section of this tutorial to address this issue. 
 
 The anatomy view should look like:
 
@@ -42,15 +42,14 @@ The anatomy view should look like:
 
 ## Pre-processed functional data
 
-Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) for details about pre-processings.
+Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) for details on how to perform pre-processings.
 
-The functional view of the protocol which should consist of:
+The functional view of the protocol should consist of:
    - **VisualTask_BlockDesign**:  contains the raw acquisition data.
    - **VisualTask_BlockDesign_head_proj**: contains raw data that has been projected onto the scalp mesh ("NIRS > Project montage to head mesh").
 
-     Indeed, due to digitization and segmentation errors, optode positions may not match the scalp mesh. Projecting them to their nearest vertex on the scalp mesh fixes this issue. Note that the montage registration could have be done more accurately by the Brainstorm process "[Refine registration with head points](http://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)". This process requires at least 100 digitized head points. 
+     Due to digitization and segmentation errors, optode positions may not match the scalp mesh. To fix this issue, they were projected to their nearest vertex on the scalp mesh. Note that the montage registration could have be done more accurately by the Brainstorm process "[Refine registration with head points](http://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)". This process requires at least 100 digitized head points. 
    - **VisualTask_BlockDesign_head_proj**: contains pre-porcessed data: 
- 
 	 - _NIRS-BRS channels (48)_: NIRS channel file 
 	 - _NIRS data_: imported raw NIRS data 
 	 - _NIRS data | IIP-filtered(0.005-0.5Hz)_: band-pass filtered raw data in between 0.005 and 0.5 Hz. This process should remove any low frequency drift.
@@ -63,15 +62,20 @@ The functional view of the protocol which should consist of:
 
 # NIRS cortical reconstruction
 
-NIRS reconstruction, or tomography, is solving two main problems. One is the **forward problem** which consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). The second one is the **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). The forward problem can be solved by generating a **head model** that is specific for light propagation within the head. This requires a well-segmented head which contains five tissue types (i.e. scalp, skull, CSF, white matter and gray matter) and the optical proprietaries (i.e. absorption and scatting coefficient) of each tissue. On the other hand, solving the inverse problem is to solve a so-called ill-posed problem which has infinite number of solutions. To obtain a unique solution, specific reconstruction algorithm are needed. In this tutorial, two reconstruction will be included that are Maximum Entropy on the Mean (MEM) and depth weighted Minimum Norm Estimate (MNE). 
+## Forward problem
 
-## Forward model calculation
-Fluences of light for each optode (i.e. source and detector) was estimated by Monte Carlo simulations using MCXLAB developed by (Fang and Boas, 2009, http://mcx.space/wiki/index.cgi?Doc/MCXLAB). Sensitivity values in each voxel of each channel were computed by multiplication of fluence rate distributions using the adjoint method according to the Rytov approximation as described in (Boas et al., 2002). 
+The NIRS reconstruction process relies on the so-called **forward problem** which consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model**. It is already provided in the given data set. We refer to this tutorial (TODO) for details about head model computation. The forward problem can be solved by generating a **head model** that is specific for light propagation within the head. This requires a well-segmented head which contains five tissue types (i.e. scalp, skull, CSF, white matter and gray matter) and the optical proprietaries (i.e. absorption and scatting coefficient) of each tissue.
 
+The visualize the current head model, first look at "**Summed sensitivites -WL1"** and "**Summed sensitivites -WL1" which provides an overall cortical sensitivity of the NIRS montage.
+To go into more details, the head model can be explored channel-wise. Double click "**Sensitivites - WL1"** and "**Sensitivites - WL2" **. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So t=101 corresponds to S1D1. With the same logic, t=210 will be used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map will then be empty.
+The following .gif figure shows the summed sensitivity profile of the montage (top) and the sensitivity map of each channel (bottom).
+{{..\Figure_NIRS_Reconstruction\Sensitivity.gif?width=1200}}
 
 ***
 
-TODO: create other tutorial on MCXLAB and refer to it
+TODO: create other tutorial on MCXLAB / forward model computation and refer to it
+
+> Fluences of light for each optode (i.e. source and detector) was estimated by Monte Carlo simulations using MCXLAB developed by (Fang and Boas, 2009, http://mcx.space/wiki/index.cgi?Doc/MCXLAB). Sensitivity values in each voxel of each channel were computed by multiplication of fluence rate distributions using the adjoint method according to the Rytov approximation as described in (Boas et al., 2002). 
 > Nirstorm can call MCXLAB and calculate the fluences for each optode. To do so, one has to set the MCXLAB folder path in matlab and has **a dedicated graphics card since MCXLAB is running by parallel computation using GPU**. Don worry, the sample package in this tutorial already contains all of the fluences files calculated by the first step as following. If you are not able to run MCXLAB, just skip the first step. 
 > * Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Compute fluences for optodes by MCXlab**". Enter the fluences output path as set the parameters as the  
 >    following snapshot. All these parameters are described in detail on [[http://mcx.space/wiki/index.cgi?Doc/README|MCXLAB wiki page.]] The important ones are **cfg.gpuid** which indicate which GPU one would like to use for calculation and **cfg.nphoton** which assigns the number of photon will be launched in the Monte Carlo simulations. The fluences data included in this package were calculated using **10**^{8} photons. If you have multiple GPUs, it is always better to use the one that is not working for displaying purpose.  **Swep GPU **allows users to launch the computation one GPU by another **only when** the cooling system is not able to maintain a good temperature for graphic card during heavy computations. To reduce the output file size, one could check the "**Set threshold for fluences**" and specify the threshold value. 
@@ -81,10 +85,13 @@ TODO: create other tutorial on MCXLAB and refer to it
 
 ***
 
-To visualize the sensitivity or head model on the cortical space, one need to Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Extract sensitivity surfaces from head model**". The sensitivity profile of each wavelength of the whole montage will be listed as "**Summed sensitivites -WL1"** and "**Summed sensitivites -WL1". **Users are also able to check the channel wised sensitivity map. Double click "**Sensitivites - WL1"** and "**Sensitivites - WL2" **and enter the number for instance **"101"** in the "**Time panel"** to show the sensitivity map of **S1D1**. With the same logic, 210 will be used for S2D10. The following .gif figure shows the summed sensitivity profile of the montage (top) and the sensitivity map of each channel (bottom).
-{{..\Figure_NIRS_Reconstruction\Sensitivity.gif?width=1200}}
+To visualize the sensitivity or head model on the cortical space, one need to Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Extract sensitivity surfaces from head model**". 
 
-## Reconstruction using depth weighted Minimum Norm Estimate (MNE) 
+## Inverse problem
+
+Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). Solving the inverse problem is to solve a so-called ill-posed problem which has infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, two reconstruction will be included: the Maximum Entropy on the Mean (MEM) and depth weighted Minimum Norm Estimate (MNE). 
+
+### Reconstruction using depth weighted Minimum Norm Estimate (MNE) 
 
 Minimum norm estimation is one of the most widely used reconstruction method in NIRS tomography. It minimizes the 
 l_{2}-norm of the reconstruction error along with Tikhonov regularization (Boas et al., 2004b). 
@@ -96,7 +103,8 @@ l_{2}-norm of the reconstruction error along with Tikhonov regularization (Boas 
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 15-14-18.png?width=600}}
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-20-12.png?width=1200}}
 
-## Reconstruction using Maximum Entropy on the Mean (MEM)
+### Reconstruction using Maximum Entropy on the Mean (MEM)
+
 Maximum Entropy on the Mean (MEM) framework was first proposed by (Amblard et al., 2004) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization (Grova et al., 2006; Chowdhury et al., 2013).  We have adapted, improved and evaluated NIRS reconstruction using MEM. Using realistic simulations and well-controlled finger tapping data, we demonstrated excellent accuracy and stability of DOT using MEM, when recovering the locations of the underlying hemodynamic responses together with their spatial extent along the cortical surface. Please refer to [[http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst|this tutorial]] for more details of MEM. Note that performing MEM requires the **BEst – "Brain Entropy in space and time" **package which is included in the Nirstorm package. 
 * Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Source reconstruction - cMEM**". 
    - **Reconstruction Field of view** (distance to montage border) defines the "Field of view" of the reconstruction. Since NIRS montage usually only covers part of the brain, it is not necessary to preform reconstruction to the whole 
@@ -131,5 +139,3 @@ Maximum Entropy on the Mean (MEM) framework was first proposed by (Amblard et al
 
 The cortical surface used in this tutorial was resampled from the original mid-surface calculated by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/). One may know that the surface mesh calculated by FreeSurfer is not homogeneous and there might be self-intersecting triangular elements. NIRS reconstruction in Nirstorm is performing in surface space and some steps are related to the surface mesh quality such as the sensitivity projection using the Voronoi method and the cortex clustering in MEM. One could use the Brainstorm build-in function "**Resample surface"** by right-clicking on the original mid-surface (mid_262390V) and select one of the resampling options such as **iso2mesh **which can solve the problem of inhomogeneous and self-intersecting. By using this resampled cortical surface, we expected even better reconstruction results. 
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-22-12.png}}
-
-
