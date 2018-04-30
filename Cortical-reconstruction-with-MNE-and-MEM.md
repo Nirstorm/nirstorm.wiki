@@ -66,7 +66,7 @@ The functional view of the protocol should consist of:
 
 The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set. We refer to this tutorial (TODO) for details about head model computation. 
 
-The visualize the current head model, first look at "**Summed sensitivites -WL1"** and "**Summed sensitivites -WL1" which provides an overall cortical sensitivity of the NIRS montage.
+The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage.
 To go into more details, the head model can be explored channel-wise. Double click "**Sensitivites - WL1"** and "**Sensitivites - WL2" **. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So t=101 corresponds to S1D1. With the same logic, t=210 will be used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map will then be empty.
 The following .gif figure shows the summed sensitivity profile of the montage (top) and the sensitivity map of each channel (bottom).
 {{..\Figure_NIRS_Reconstruction\Sensitivity.gif?width=1200}}
@@ -88,38 +88,44 @@ TODO: create other tutorial on MCXLAB / forward model computation and refer to i
 
 ## Inverse problem
 
-Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). Solving the inverse problem is to solve a so-called ill-posed problem which has infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, two reconstruction will be included: the Maximum Entropy on the Mean (MEM) and depth weighted Minimum Norm Estimate (MNE). 
+Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, two reconstructions will be used: the Maximum Entropy on the Mean (MEM) and depth weighted Minimum Norm Estimate (MNE). 
 
 ### Reconstruction using depth weighted Minimum Norm Estimate (MNE) 
 
 Minimum norm estimation is one of the most widely used reconstruction method in NIRS tomography. It minimizes the 
-l_{2}-norm of the reconstruction error along with Tikhonov regularization (Boas et al., 2004b). 
-* Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Source reconstruction - wMNE**". 
-* All the parameter definitions have the same meaning as ones in MEM panel. Compute noise covariance of the baseline MNE will compute the noise covariance matrix according to the baseline window defined below. Otherwise, identity matrix will be used to model the noise covariance. 
+l_{2}-norm of the reconstruction error, ie Tikhonov regularization (Boas et al., 2004b). 
+
+Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Source reconstruction - wMNE**. 
+
+Parameters are as follows:
+- **Reconstruction Field of view** (distance to montage border) defines the "Field of view" of the reconstruction. Since NIRS montage usually only covers part of the brain, it is not necessary to preform reconstruction to the whole  brain. This field of view is defined by the distance between 100% inflated cortex sruface and the border of the montage on the head mesh (outline of all the optodes). 
+- **Depth weighting factor for MNE** defines how much depth weighting one would like to set within the rang of [0 1]. The higher the value is the deeper the reconstruction would go. We highly recommend to use 0.5. NIRS is a technique that can only detect hemodynamic activities within superficial regions of the brain. Depth weighting in NIRS reconstruction is mainly to somehow compensate the fact that NIRS sensitivity decrease exponentially to the depth and the reconstruction favors only very superficial regions without any depth weighting.
+- **Start and end time of the reconstruction **: defines the portion of the input signals to actually reconstruct on the cortex.
+- **Compute noise covariance of the baseline MNE**: flag to compute the covariance on a portion of the input signal which is assumed background noise, called "baseline" here. If unchecked, identity matrix will be used to model the noise covariance.
+- **Start and end time of the baseline **: defines the portion of the input signal to take as baseline (taken into account only if previous checkbox is checked).
+- **Store sparse result **: in-dev feature (leave unchecked).
+
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-16-01.png}}
 
-* Note that standard L-Curve method (Hansen, 2000) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter so that it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. And the reconstruction results will be listed under "**AvgStderr Visual (13)**". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.  
+Note that standard L-Curve method (Hansen, 2000) is applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter so that it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. And the reconstruction results will be listed under "**AvgStderr Visual (13)**". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.  
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 15-14-18.png?width=600}}
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-20-12.png?width=1200}}
 
 ### Reconstruction using Maximum Entropy on the Mean (MEM)
 
-Maximum Entropy on the Mean (MEM) framework was first proposed by (Amblard et al., 2004) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization (Grova et al., 2006; Chowdhury et al., 2013).  We have adapted, improved and evaluated NIRS reconstruction using MEM. Using realistic simulations and well-controlled finger tapping data, we demonstrated excellent accuracy and stability of DOT using MEM, when recovering the locations of the underlying hemodynamic responses together with their spatial extent along the cortical surface. Please refer to [[http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst|this tutorial]] for more details of MEM. Note that performing MEM requires the **BEst – "Brain Entropy in space and time" **package which is included in the Nirstorm package. 
+Maximum Entropy on the Mean (MEM) framework was first proposed by (Amblard et al., 2004) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization (Grova et al., 2006; Chowdhury et al., 2013).  We have adapted, improved and evaluated NIRS reconstruction using MEM. Using realistic simulations and well-controlled finger tapping data, we demonstrated excellent accuracy and stability of DOT using MEM, when recovering the locations of the underlying hemodynamic responses together with their spatial extent along the cortical surface. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM. Note that performing MEM requires the **BEst – "Brain Entropy in space and time" **package which is included in the Nirstorm package. 
 * Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Source reconstruction - cMEM**". 
-   - **Reconstruction Field of view** (distance to montage border) defines the "Field of view" of the reconstruction. Since NIRS montage usually only covers part of the brain, it is not necessary to preform reconstruction to the whole 
-	 brain. This field of view is defined by the distance between 100% inflated cortex sruface and the border of the montage on the head mesh (outline of all the optodes). 
-   - **Depth weighting factor for MNE** and **Depth weighting factor for MEM** defines how much depth weighting one would like to set within the rang of [0 1]. The higher the value is the deeper the reconstruction would go. We 
-	  highly recommend to use 0.5 for MNE and 0.3 for MEM in most of the cases. If needed, only tune the MEM one to be lower values for deeper regions. Please keep in mind that NIRS is a technique that can only detect 
-	  hemodynamic activities within superficial regions of the brain. Depth weighting in NIRS reconstruction is mainly to somehow compensate the fact that NIRS sensitivity decrease exponentially to the depth and the reconstruction 
-	  prefers only very superficial regions without any depth weighting.  
-	- **Set neighborhood order automatically **will automatically define the clustering parameter (neighborhood order) in MEM. Otherwise please make sure to set one in the MEM options panel during next step. 
+
+**Depth weighting factor for MNE** and **Depth weighting factor for MEM**
+0.5 for wMNE and 0.3 for MEM in most of the cases. If needed, only tune the MEM one to be lower values for deeper regions.
+
+**Set neighborhood order automatically**. This will automatically define the clustering parameter (neighborhood order) in MEM. Otherwise please make sure to set one in the MEM options panel during next step. 
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 15-03-20.png}}
 
 * Select "**cMEM"** in the "**MEM options"** panel. Keep most of the parameters by default and set other parameters as following: 
  - Data definition > **Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
  - Data definition > **Baseline > within data > Window: **-5-0s which defines the baseline window that will be used to calculate the noise covariance matrix in MEM
- - Clustering > **Neighborhood order**: If "**Set neighborhood order automatically" **is not checked in the previous step, please give a number such as **"8" **for NIRS reconstruction. This neighborhood order defines the region growing 
-   based clustering in MEM framework. Please refer to [[http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst|this tutorial]] for details. If "**Set neighborhood order automatically" **is checked in the previous step, this number will not be considered during MEM computation.
+ - Clustering > **Neighborhood order**: If "**Set neighborhood order automatically" **is not checked in the previous step, please give a number such as **"8" **for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [[http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst|this tutorial]] for details. If "**Set neighborhood order automatically" **is checked in the previous step, this number will not be considered during MEM computation.
  - CPU parallel computation is allowed in MEM computation. To do so, click Expert and check Matlab parallel computing and make sure the parallel pool of Matlab is opened. This could save the time almost # of CPU cluster fold.  
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 15-03-58.png}}{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 15-05-34.png?height=606}}
 
