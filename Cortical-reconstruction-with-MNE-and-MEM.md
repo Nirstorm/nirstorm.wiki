@@ -2,7 +2,7 @@ This tutorial illustrates how to perform NIRS reconstruction using weighted Mini
 
 Authors: 
 * Zhengchen Cai, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada
-* Thomas Vincent, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada
+* Thomas Vincent, PERFORM Centre and physics dpt., Concordia University -- EPIC Center, Montreal Heart Institute, Montreal, Canada
 
 # Presentation of the experiment
 
