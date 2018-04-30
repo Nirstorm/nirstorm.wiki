@@ -64,7 +64,7 @@ The functional view of the protocol should consist of:
 
 ## Forward problem
 
-The NIRS reconstruction process relies on the so-called **forward problem** which consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model**. It is already provided in the given data set. We refer to this tutorial (TODO) for details about head model computation. The forward problem can be solved by generating a **head model** that is specific for light propagation within the head. This requires a well-segmented head which contains five tissue types (i.e. scalp, skull, CSF, white matter and gray matter) and the optical proprietaries (i.e. absorption and scatting coefficient) of each tissue.
+The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set. We refer to this tutorial (TODO) for details about head model computation. 
 
 The visualize the current head model, first look at "**Summed sensitivites -WL1"** and "**Summed sensitivites -WL1" which provides an overall cortical sensitivity of the NIRS montage.
 To go into more details, the head model can be explored channel-wise. Double click "**Sensitivites - WL1"** and "**Sensitivites - WL2" **. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So t=101 corresponds to S1D1. With the same logic, t=210 will be used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map will then be empty.
@@ -74,7 +74,7 @@ The following .gif figure shows the summed sensitivity profile of the montage (t
 ***
 
 TODO: create other tutorial on MCXLAB / forward model computation and refer to it
-
+> Forward model computation requires a well-segmented head which contains five tissue types (i.e. scalp, skull, CSF, white matter and gray matter) and the optical proprietaries (i.e. absorption and scatting coefficient) of each tissue.
 > Fluences of light for each optode (i.e. source and detector) was estimated by Monte Carlo simulations using MCXLAB developed by (Fang and Boas, 2009, http://mcx.space/wiki/index.cgi?Doc/MCXLAB). Sensitivity values in each voxel of each channel were computed by multiplication of fluence rate distributions using the adjoint method according to the Rytov approximation as described in (Boas et al., 2002). 
 > Nirstorm can call MCXLAB and calculate the fluences for each optode. To do so, one has to set the MCXLAB folder path in matlab and has **a dedicated graphics card since MCXLAB is running by parallel computation using GPU**. Don worry, the sample package in this tutorial already contains all of the fluences files calculated by the first step as following. If you are not able to run MCXLAB, just skip the first step. 
 > * Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Compute fluences for optodes by MCXlab**". Enter the fluences output path as set the parameters as the  
