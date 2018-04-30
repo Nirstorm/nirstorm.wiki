@@ -18,3 +18,16 @@ Some processes require external dependencies:
   - [How to write a brainstorm process](http://neuroimage.usc.edu/brainstorm/Tutorials/TutUserProcess)
   - [Development guidelines](https://github.com/Nirstorm/nirstorm/wiki/Development-guidelines) (doc- and test-driven, naming conventions, brainstorm integration...)
   - [Maintaining compatibility depending on matlab versions](https://github.com/Nirstorm/nirstorm/wiki/Support-different-matlab-versions)
+
+# Team
+
+Main developers:
+ * ''Thomas Vincent, PERFORM Centre and physics dpt., Concordia University -- EPIC Center, Montreal Heart Institute, Montreal, Canada''
+ * ''Zhengchen Cai, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada'
+ * ''Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada''
+ 
+Collaborators:
+ * ''Amanda Spilkin, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
+ * ''Louis Bherer, Centre de recherche, Institut de Cardiologie de Montréal, Montréal, Canada''
+ * ''Jean-Marc Lina, Electrical Engineering Dpt, Ecole de Technologie Supérieure, Montréal, Canada''
+ * ''Christophe Grova, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
