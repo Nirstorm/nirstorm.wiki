@@ -82,10 +82,9 @@ TODO: create other tutorial on MCXLAB / forward model computation and refer to i
 > {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 14-50-50.png}} 
 > * Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Compute head model from fluence**". Copy and paste the fluences file path into the **Fluence Data Source. **Checkbox "**Mask sensitivity projection in gray matter**" allows to only project the sensitivity values within gray matter to the cortex surface. "**Smooth the surface based sensitivity map"** will spatially smooth the sensitivity arrording to the FWHM value. After running this process, a NIRS head model file called **"NIRS head model from fluence"** will be showed in the functional folder. Note that in Nirstorm, the sensitivity values within the gray matter volume were be projected onto the cortical surface using the Voronoi based method proposed by (Grova et al., 2006). This volume to surface interpolation method has the ability to preserve sulco-gyral morphology. After the interpolation, the sensitivity value of each vertex of the cortex mesh (default mesh in the anatomical view of Brainstorm) represents the mean sensitivity of a corresponding set of voxels that have closest distances to a certain vertex than to all other vertices. 
 > {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 14-52-17.png}}{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 14-54-15.png?height=408}}
+> To visualize the sensitivity or head model on the cortical space, one need to Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Extract sensitivity surfaces from head model**".
 
 ***
-
-To visualize the sensitivity or head model on the cortical space, one need to Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Extract sensitivity surfaces from head model**". 
 
 ## Inverse problem
 
