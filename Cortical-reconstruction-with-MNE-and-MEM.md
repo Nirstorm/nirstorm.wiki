@@ -108,11 +108,11 @@ Parameters are as follows:
 - **Start and end time of the baseline**: defines the portion of the input signal to take as baseline (taken into account only if previous checkbox is checked).
 - **Store sparse result**: in-dev feature (leave unchecked).
 
-{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-16-01.png}}
+<img src="./images/nirs_tuto_reconstruction_wMNE_parameters.png" alt="MNE params" style="height: 150px;"/>
 
 Note that standard L-Curve method (Hansen, 2000) is applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter so that it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. And the reconstruction results will be listed under "**AvgStderr Visual (13)**". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.  
-{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 15-14-18.png?width=600}}
-{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-20-12.png?width=1200}}
+<img src="./images/nirs_tuto_reconstruction_wMNE_Lcurves.png" alt="MNE L-curves" style="height: 150px;"/>
+<img src="./images/nirs_tuto_reconstruction_wMNE_results.png" alt="MNE results" style="height: 150px;"/>
 
 ### Reconstruction using Maximum Entropy on the Mean (MEM)
 
