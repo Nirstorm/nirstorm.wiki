@@ -1,7 +1,5 @@
 Setup
 
-
-
 # Brainstorm
 
 Brainstorm requires a user to be registered in order to download it. This allows their development team to track their usage. You proceed with the [registration at this page](http://neuroimage.usc.edu/bst/register.php).
@@ -23,5 +21,7 @@ Uncompress the archive in the folder of your choice, eg your `Document` folder. 
 
 This will install all nirstorm processes into brainstorm. 
 
+# Tutorials
 
+- Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) in the channel space.
    
