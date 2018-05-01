@@ -36,13 +36,15 @@ Besides, note that the quality of this mesh is critical since it will the suppor
 
 The anatomy view should look like:
 
-**TODO: add snapshot**
+<img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height: 50px;"/>
 
 ** Make sure the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
 ## Pre-processed functional data
 
 Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) for details on how to perform pre-processings.
+
+<img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height: 50px;"/>
 
 The functional view of the protocol should consist of:
    - **VisualTask_BlockDesign**:  contains the raw acquisition data.
@@ -58,7 +60,7 @@ The functional view of the protocol should consist of:
 	 - _Visual (13 files)_:  13 block trials exported from NIRS dOD | low(0.1Hz) with a window size of -10 seconds to 40 seconds 
 	 - _AvgStderr Visual (13)_: block-average of visual trials (13 files), with standard error. This data trial will be the input of the reconstruction.
 
-{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 14-44-44.png?width=1200}}
+<img src="./images/nirs_tuto_reconstruction_functional_data.png" alt="Functional plots" style="height: 150px;"/>
 
 # NIRS cortical reconstruction
 
@@ -69,7 +71,8 @@ The NIRS reconstruction process relies on the so-called **forward problem** whic
 The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage.
 To go into more details, the head model can be explored channel-wise. Double click **Sensitivites - WL1** and **Sensitivites - WL2**. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So t=101 corresponds to S1D1. With the same logic, t=210 will be used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map will then be empty.
 The following .gif figure shows the summed sensitivity profile of the montage (top) and the sensitivity map of each channel (bottom).
-{{..\Figure_NIRS_Reconstruction\Sensitivity.gif?width=1200}}
+
+<img src="./images/nirs_tuto_reconstruction_sensitivities.gif" alt="Functional plots" style="height: 150px;"/>
 
 ***
 
