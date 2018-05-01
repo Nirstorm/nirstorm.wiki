@@ -36,7 +36,7 @@ Besides, note that the quality of this mesh is critical since it will the suppor
 
 The anatomy view should look like:
 
-<img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height: 75px;"/>
+<img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height: 50px;"/>
 
 ** Make sure the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
@@ -44,7 +44,7 @@ The anatomy view should look like:
 
 Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) for details on how to perform pre-processings.
 
-<img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height: 150px;"/>
+<img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height: 50px;"/>
 
 The functional view of the protocol should consist of:
    - **VisualTask_BlockDesign**:  contains the raw acquisition data.
