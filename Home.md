@@ -9,9 +9,14 @@ Some processes require external dependencies:
  - [MCXlab](http://mcx.space/wiki/index.cgi?Doc/MCXLAB): for computation of fluences (Cuda GPU is strongly recommended) 
 
 # Tutorials
+
   - [Optimal montage](https://github.com/Nirstorm/nirstorm/wiki/Optimal-montage) (experiment planning -- optimal sensor arrangement on the scalp)
   - [Channel-space analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) (data importation, movement correction, MBLL, filtering, window-averaging)
   - [Cortical source reconstruction](https://github.com/Nirstorm/nirstorm/wiki/Cortical-reconstruction-with-MNE-and-MEM)
+
+## Training and workshops
+
+ - [Nirstorm workshop during the PERFORM week 2018](https://github.com/Nirstorm/nirstorm/wiki/Workshop-PERFORM-Week-2018)
     
 # How to contribute
   - [Git workflow](https://github.com/Nirstorm/nirstorm/wiki/Git-workflow)
