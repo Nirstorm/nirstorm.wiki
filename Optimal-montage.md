@@ -23,7 +23,7 @@ To achieve this, this process requires:
 * pre-computed fluence data (see ...),
 * a target ROI, either on the cortex or on the scalp.
 
-For ease of configuration, the current tutorial relies on the Colin27 template adapted to NIRS (Colin27_4NIRS). Indeed, fluence maps have already been pre-computed for this anatomy so that one can directly run the optimal montage process without going through the forward model computation. However, the most accurate results are obtained when using the subject-specific MRI. The current procedure can be straightforwardly transposed to any MRI.   
+For ease of configuration, the current tutorial relies on the Colin27 template adapted to NIRS [Colin27_4NIRS](http://thomasvincent.xyz/nst_data/template/Colin27_4NIRS.zip). Indeed, fluence maps have already been pre-computed for this anatomy so that one can directly run the optimal montage process without going through the forward model computation. However, the most accurate results are obtained when using the subject-specific MRI. The current procedure can be straightforwardly transposed to any MRI.   
 
 ## Download and installation
 
