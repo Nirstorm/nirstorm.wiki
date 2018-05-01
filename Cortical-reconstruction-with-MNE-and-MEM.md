@@ -36,7 +36,7 @@ Besides, note that the quality of this mesh is critical since it will the suppor
 
 The anatomy view should look like:
 
-<img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height: 50px;"/>
+<img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height:50px;"/>
 
 ** Make sure the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
@@ -44,7 +44,7 @@ The anatomy view should look like:
 
 Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) for details on how to perform pre-processings.
 
-<img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height: 50px;"/>
+<img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height:50px;"/>
 
 The functional view of the protocol should consist of:
    - **VisualTask_BlockDesign**:  contains the raw acquisition data.
@@ -60,7 +60,7 @@ The functional view of the protocol should consist of:
 	 - _Visual (13 files)_:  13 block trials exported from NIRS dOD | low(0.1Hz) with a window size of -10 seconds to 40 seconds 
 	 - _AvgStderr Visual (13)_: block-average of visual trials (13 files), with standard error. This data trial will be the input of the reconstruction.
 
-<img src="./images/nirs_tuto_reconstruction_functional_data.png" alt="Functional plots" style="height: 150px;"/>
+<img src="./images/nirs_tuto_reconstruction_functional_data.png" alt="Functional plots" style="height:150px;"/>
 
 # NIRS cortical reconstruction
 
