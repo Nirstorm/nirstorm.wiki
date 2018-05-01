@@ -123,18 +123,17 @@ Maximum Entropy on the Mean (MEM) framework was first proposed by (Amblard et al
 0.5 for wMNE and 0.3 for MEM in most of the cases. If needed, only tune the MEM one to be lower values for deeper regions.
 
 **Set neighborhood order automatically**. This will automatically define the clustering parameter (neighborhood order) in MEM. Otherwise please make sure to set one in the MEM options panel during next step. 
-{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 15-03-20.png}}
+<img src="./images/nirs_tuto_reconstruction_cMEM_parameters.png" alt="cMEM parameters" style="height:150px;"/>
 
 * Select "**cMEM"** in the "**MEM options"** panel. Keep most of the parameters by default and set other parameters as following: 
  - Data definition > **Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
  - Data definition > **Baseline > within data > Window: **-5-0s which defines the baseline window that will be used to calculate the noise covariance matrix in MEM
  - Clustering > **Neighborhood order**: If "**Set neighborhood order automatically" **is not checked in the previous step, please give a number such as **"8" **for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If "**Set neighborhood order automatically"**is checked in the previous step, this number will not be considered during MEM computation.
  - CPU parallel computation is allowed in MEM computation. To do so, click Expert and check Matlab parallel computing and make sure the parallel pool of Matlab is opened. This could save the time almost # of CPU cluster fold.  
-{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 15-03-58.png}}{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 15-05-34.png?height=606}}
 
 * After around 15 minutes, the resonstruction will be finished. Unfold **AvgStderrL Visual(13)** MEM reconstruction results will be showed. To check the reconstruction map, just double click the file such as **"cMEM sources - HbO"** and **"cMEM sources - HbO". **Multiple results using different parameters can be listed under the same file. Since the reconstruction of each wavelength was done independently, the reconstructed map of each wavelength was also available to check. 
 * To check the reconstructed time course of HbO/HbR, one need to manually define a **scout** region and set the **Scout function as "All", **select "**Relative"** in "Time series options > Values". [This tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts) provides all the details about scout manipulation. 
-{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-11-33.png?width=1200}}
+<img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
 
 * Just for fun, please set the resampled surface as the default cortex and redo the analysis mentioned above. Of course the **Compute Voronoi volume-to-cortex interpolator** and the **Compute head model from fluence **have to be recalculated since the default cortex mesh has been changed. The comparison of the MEM reconstruction using the previous mid-surface (top) and the current one (bottom) is showed below. As one can see, the current one is smoother due the the fact that the mesh is more homogeneous. 
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-10-53.png?width=1200}}
