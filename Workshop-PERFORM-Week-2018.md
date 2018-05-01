@@ -6,7 +6,7 @@ Brainstorm requires a user to be registred in order to download it. This allows 
 
 Then you can use your newly created account to download the latest version of brainstorm [here](http://neuroimage.usc.edu/bst/download.php). On this page under "Software", download the archive names like "brainstorm_180501.zip".
 
-Uncompress this archive to a folder of your choice on your local drive. Then run matlab and change the current directory to the one where the archive was uncompressed. Run `brainstorm.m` which will automatically open the main brainstorm interface. 
+Uncompress this archive to a folder of your choice on your local drive. Then run matlab and **change the current directory to the one where the archive was uncompressed**. Run `brainstorm.m` and agree to the licence. For the first it runs, it asks to specify and database folder. This will be the workspace of brainstorm where all imported data will go. Create a folder named `brainstorm_db` in eg your `Document` folder. Then, the main brainstorm interface will be displayed. 
 
 Note: you can avoid having to change to the brainstorm directory every time. To do so, while **brainstorm is open**, go to the "Home" tab of matlab the "Set path". There click on "Save" and "Close".
 
