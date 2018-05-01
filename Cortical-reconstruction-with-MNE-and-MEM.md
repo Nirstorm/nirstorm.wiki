@@ -36,9 +36,9 @@ Besides, note that the quality of this mesh is critical since it will the suppor
 
 The anatomy view should look like:
 
-**TODO: add snapshot **
+**TODO: add snapshot**
 
-** Make sure the default MRI, head mesh and cortical surface are the same as in this snapshot **
+** Make sure the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
 ## Pre-processed functional data
 
@@ -67,7 +67,7 @@ The functional view of the protocol should consist of:
 The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set. We refer to this tutorial (TODO) for details about head model computation. 
 
 The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage.
-To go into more details, the head model can be explored channel-wise. Double click "**Sensitivites - WL1"** and "**Sensitivites - WL2" **. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So t=101 corresponds to S1D1. With the same logic, t=210 will be used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map will then be empty.
+To go into more details, the head model can be explored channel-wise. Double click **Sensitivites - WL1** and **Sensitivites - WL2**. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So t=101 corresponds to S1D1. With the same logic, t=210 will be used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map will then be empty.
 The following .gif figure shows the summed sensitivity profile of the montage (top) and the sensitivity map of each channel (bottom).
 {{..\Figure_NIRS_Reconstruction\Sensitivity.gif?width=1200}}
 
@@ -102,8 +102,8 @@ Parameters are as follows:
 - **Depth weighting factor for MNE** defines how much depth weighting one would like to set within the rang of [0 1]. The higher the value is the deeper the reconstruction would go. We highly recommend to use 0.5. NIRS is a technique that can only detect hemodynamic activities within superficial regions of the brain. Depth weighting in NIRS reconstruction is mainly to somehow compensate the fact that NIRS sensitivity decrease exponentially to the depth and the reconstruction favors only very superficial regions without any depth weighting.
 - **Start and end time of the reconstruction **: defines the portion of the input signals to actually reconstruct on the cortex.
 - **Compute noise covariance of the baseline MNE**: flag to compute the covariance on a portion of the input signal which is assumed background noise, called "baseline" here. If unchecked, identity matrix will be used to model the noise covariance.
-- **Start and end time of the baseline **: defines the portion of the input signal to take as baseline (taken into account only if previous checkbox is checked).
-- **Store sparse result **: in-dev feature (leave unchecked).
+- **Start and end time of the baseline**: defines the portion of the input signal to take as baseline (taken into account only if previous checkbox is checked).
+- **Store sparse result**: in-dev feature (leave unchecked).
 
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-16-01.png}}
 
@@ -125,12 +125,12 @@ Maximum Entropy on the Mean (MEM) framework was first proposed by (Amblard et al
 * Select "**cMEM"** in the "**MEM options"** panel. Keep most of the parameters by default and set other parameters as following: 
  - Data definition > **Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
  - Data definition > **Baseline > within data > Window: **-5-0s which defines the baseline window that will be used to calculate the noise covariance matrix in MEM
- - Clustering > **Neighborhood order**: If "**Set neighborhood order automatically" **is not checked in the previous step, please give a number such as **"8" **for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [[http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst|this tutorial]] for details. If "**Set neighborhood order automatically" **is checked in the previous step, this number will not be considered during MEM computation.
+ - Clustering > **Neighborhood order**: If "**Set neighborhood order automatically" **is not checked in the previous step, please give a number such as **"8" **for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If "**Set neighborhood order automatically"**is checked in the previous step, this number will not be considered during MEM computation.
  - CPU parallel computation is allowed in MEM computation. To do so, click Expert and check Matlab parallel computing and make sure the parallel pool of Matlab is opened. This could save the time almost # of CPU cluster fold.  
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 15-03-58.png}}{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 15-05-34.png?height=606}}
 
-* After around 15 minutes, the resonstruction will be finished. Unfold **AvgStderrL Visual(13), **MEM reconstruction results will be showed. To check the reconstruction map, just double click the file such as **"cMEM sources - HbO"** and **"cMEM sources - HbO". **Multiple results using different parameters can be listed under the same file. Since the reconstruction of each wavelength was done independently, the reconstructed map of each wavelength was also available to check. 
-* To check the reconstructed time course of HbO/HbR, one need to manually define a **scout** region and set the **Scout function as "All", **select "**Relative"** in "Time series options > Values". [[http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts|This tutorial]] contains all the details of using scout function. 
+* After around 15 minutes, the resonstruction will be finished. Unfold **AvgStderrL Visual(13)** MEM reconstruction results will be showed. To check the reconstruction map, just double click the file such as **"cMEM sources - HbO"** and **"cMEM sources - HbO". **Multiple results using different parameters can be listed under the same file. Since the reconstruction of each wavelength was done independently, the reconstructed map of each wavelength was also available to check. 
+* To check the reconstructed time course of HbO/HbR, one need to manually define a **scout** region and set the **Scout function as "All", **select "**Relative"** in "Time series options > Values". [This tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts) provides all the details about scout manipulation. 
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-11-33.png?width=1200}}
 
 * Just for fun, please set the resampled surface as the default cortex and redo the analysis mentioned above. Of course the **Compute Voronoi volume-to-cortex interpolator** and the **Compute head model from fluence **have to be recalculated since the default cortex mesh has been changed. The comparison of the MEM reconstruction using the previous mid-surface (top) and the current one (bottom) is showed below. As one can see, the current one is smoother due the the fact that the mesh is more homogeneous. 
