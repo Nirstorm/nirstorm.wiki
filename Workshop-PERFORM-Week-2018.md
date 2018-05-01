@@ -21,6 +21,10 @@ Uncompress the archive in the folder of your choice, eg your `Document` folder. 
 
 This will install all nirstorm processes into brainstorm. 
 
+# CPLEX
+
+Cplex is a set of tools to perform functional optimization. It is used here for Optimal 
+
 # Tutorials
 
 - Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) in the channel space.
