@@ -6,7 +6,8 @@ Development is currently done under **matlab versions 2015a and 2017a** so these
 
 Some processes require external dependencies:
  - [Cplex version >= 12.3](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex): for optimal montage
- - [MCXlab](http://mcx.space/wiki/index.cgi?Doc/MCXLAB): for computation of fluences (Cuda GPU is strongly recommended) 
+ - [MCXlab](http://mcx.space/wiki/index.cgi?Doc/MCXLAB): for computation of fluences (Cuda GPU is strongly recommended)
+ - The matlab **Curve Fitting Toolbox** is required to perform motion correction  
 
 # Tutorials
 
