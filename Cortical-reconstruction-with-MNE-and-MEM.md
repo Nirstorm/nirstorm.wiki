@@ -36,7 +36,7 @@ Besides, note that the quality of this mesh is critical since it will the suppor
 
 The anatomy view should look like:
 
-<img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height: 100px;"/>
+<img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height: 75px;"/>
 
 ** Make sure the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
