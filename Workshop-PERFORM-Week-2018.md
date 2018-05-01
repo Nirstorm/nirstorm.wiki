@@ -1,5 +1,11 @@
 Setup
 
+# Matla
+
+Having a version of matlab at least R2015b is recommended.
+
+The matlab Curve Fitting Toolbox is required to perform motion correction
+
 # Brainstorm
 
 Brainstorm requires a user to be registered in order to download it. This allows their development team to track their usage. You proceed with the [registration at this page](http://neuroimage.usc.edu/bst/register.php).
