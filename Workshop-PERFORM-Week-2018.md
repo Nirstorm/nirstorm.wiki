@@ -28,4 +28,6 @@ Cplex is a set of tools to perform functional optimization. It is used here for 
 # Tutorials
 
 - Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) in the channel space.
-   
+
+  **Important for mac users:** If the right-click doesn't work anywhere in the Brainstorm interface and you cannot get to see the popup menus in the database explorer, try to connect a standard external mouse with two buttons. Some Apple pointing devices do not interact very well with Java/Matlab.
+  Alternatively, try to change the configuration of your trackpad in the system preferences.   
