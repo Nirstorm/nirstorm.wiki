@@ -1,8 +1,10 @@
 Setup
 
+
+
 # Brainstorm
 
-Brainstorm requires a user to be registred in order to download it. This allows their development team to track their usage. You proceed with the [registration at this page](http://neuroimage.usc.edu/bst/register.php).
+Brainstorm requires a user to be registered in order to download it. This allows their development team to track their usage. You proceed with the [registration at this page](http://neuroimage.usc.edu/bst/register.php).
 
 Then you can use your newly created account to download the latest version of brainstorm [here](http://neuroimage.usc.edu/bst/download.php). On this page under "Software", download the archive names like "brainstorm_180501.zip".
 
@@ -12,6 +14,14 @@ For the first time it runs, it asks to specify and database folder. This will be
 
 Note: you can avoid having to change to the brainstorm directory every time. To do so, while **brainstorm is open**, go to the "Home" tab of matlab the "Set path". There click on "Save" and "Close". Now you're able to run `brainstorm` without cding to the installation directory.
 
+# Nirstorm
+
+Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version.
+
+Uncompress the archive in the folder of your choice, eg your `Document` folder. Then change the matlab directory to the folder where you uncrompressed the archive. Make sure brainstorm is running and run the following command in the matlab prompt:
+`nst_install('copy');`
+
+This will install all nirstorm processes into brainstorm. 
 
 
    
