@@ -1,25 +1,17 @@
 # Tutorial: optimal montage computation
 
-Author: ''Thomas Vincent, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada'' (thomas.vincent at concordia dot ca)
+Author: ''Thomas Vincent, PERFORM Centre and physics dpt., Concordia University -- EPIC Center, Montreal Heart Institute, Montreal, Canada'' 
 
 Reference article describing the methodology ([pubmed](https://www.ncbi.nlm.nih.gov/pubmed/24525860)):
 
  Machado A, Marcotte O, Lina JM, Kobayashi E, Grova C., "_Optimal optode montage on electroencephalography/functional near-infrared spectroscopy caps dedicated to study epileptic discharges_". J Biomed Opt. 2014 Feb;19(2):026010.
 
-Collaborators:
- * ''Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada''
- * ''Zhengchen Cai, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
- * ''Amanda Spilkin, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
- * ''Louis Bherer, Centre de recherche, Institut de Cardiologie de Montréal, Montréal, Canada''
- * ''Jean-Marc Lina, Electrical Engineering Dpt, Ecole de Technologie Supérieure, Montréal, Canada''
- * ''Christophe Grova, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
-
-TODO: add illustration on large example + provide computation time
-TODO: add details on head scout (include / exclude regions) + precomputed region
+**TODO**: add details on head scout (include / exclude regions) + precomputed region
       => create a dedicated page on the template and refer to it
-TODO: propose heuristic to set nb of optodes wrt scout area
-TODO: provide insights on critical parameters relatex to high complexity (weights table)
-TODO: add export of coordinate file. Mention that is works well with brainsight neurovigation 
+
+**TODO**: propose heuristic to set nb of optodes wrt scout area
+
+**TODO**: add export of coordinate file. Mention that is works well with brainsight neurovigation system 
 
 ## Introduction
 This process is part of the **experimental planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across  head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
@@ -141,4 +133,4 @@ In short the optimal montage computations comprises the following steps with the
  
  ## Results
 
-![cortical scout](./images/OM_cortical_roi_precentral_right_result.png)
+![cortical scout](./images/OM_demo_result_precentral_top_view.png) ![cortical scout](./images/OM_demo_result_precentral_side_view.png)
