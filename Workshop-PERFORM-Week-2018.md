@@ -8,7 +8,9 @@ The matlab Curve Fitting Toolbox is required to perform motion correction
 
 # Brainstorm
 
-Brainstorm requires a user to be registered in order to download it. This allows their development team to track their usage. You can proceed with the [registration at this page](http://neuroimage.usc.edu/bst/register.php).
+If Brainstorm is already installed, please update to the latest version.
+
+For a new installation, Brainstorm requires a user to be registered in order to download it. This allows their development team to track their usage. You can proceed with the [registration at this page](http://neuroimage.usc.edu/bst/register.php).
 
 Then use the newly created account to download the latest version of brainstorm [here](http://neuroimage.usc.edu/bst/download.php). On this page under "Software", download the archive named like "brainstorm_180501.zip". 
 
