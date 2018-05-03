@@ -78,16 +78,18 @@ Here are the process parameters to fill, along with some explanation about them:
 
 <img src="./images/OM_process_parameters_demo.png" alt="OM parameters" style="height: 400px;"/>
 
-  * **Extent of cortex-to-scalp projection**: 3.00cm
+  * **Extent of cortex-to-scalp projection**: 2.5 cm
 
     This is the maximum distance used to project the cortical scout onto the head mesh to create the head scout (search space). More precisely, a head vertex will be part of the projected head scout if it at most eg 3.OOcm away from the closest vertex in the cortical scout.
 
   * **Cortical scout (target ROI)**: Subject1 > User scouts > motor_R
 
-    It defines the target ROI on which the sensitivity is optimized.
+    It defines the target ROI on which the sensitivity is optimized.  
     **The selector is experimental**. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to 1) call `panel_process_select('ParseProcessFolder',1)` from the matlab prompt, 2) Reset process options 3) restart brainstorm.
 
     <img src="./images/OM_reset_process_options.png" alt="reset process options" style="height: 200px;"/>
+
+    Then restart the process again.
 
  * **Output condition name**: OM_motor_R
    
