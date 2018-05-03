@@ -41,9 +41,16 @@ This will install all nirstorm processes into brainstorm.
 
 ## CPLEX
 
-Cplex is a set of tools to perform functional optimization. It is used here for optimal montage computation. 
-
-**TODO**
+CPLEX is a set of tools to perform functional optimization edited by IBM. It is used here to solve the integer programming problem within the optimal montage computation.  
+For license concern, we cannot bundle the CPLEX library within nirstorm. One can purchase a **free** copy of CPLEX if they are students or academics. To do so, [register on the IBM website](https://ibm.onthehub.com/WebStore/Account/VerifyEmailDomain.aspx). It will ask for your institutional information. Then from this [page](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex), get the version of CPLEX that corresponds to your status (student or faculty) and system configuration.
+Once installed, add the CPLEX to the matlab path (got to the "Home" tab -- "Set path" -- click on "Add with subfolders"). Depending on your system, this path is:
+   * **On windows**: `C:\Program Files\IBM\ILOG\CPLEX_Studio128\cplex\matlab\x64_win64` 
+   * **On Mac OS**: ``
+   * **On linux** (from the folder where you installed CPLEX studio): `cplex_studio_1271/cplex/matlab/x86-64_linux`
+ 
+Note that the whole CPLEX studio package takes around 700 Gb to download and requires around 3 Gb of drive space for installation. However, if disk space is an issue, one can extract only the matlab bindings needed by nirstorm (less than 25 Mb).
+To do so, copy the path specified above in eg your `Documents` folder and update the matlab path accordingly.
+After that, you can uninstall CPLEX studio.
 
 ## Tutorials
 
