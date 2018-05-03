@@ -1,4 +1,4 @@
-This tutorial illustrates how to imports events from a .evt files that has been created by Nirscout. This operation can be perform in order to extract [Extract stimulation events ](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping#Extract_stimulation_events) 
+This tutorial illustrates how to imports events from a .evt files that has been created by Nirscout. This operation can be perform in order to extract stimulation events. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping#Extract_stimulation_events) for more details on how to perform pre-processings.    
 
 # Data Setup 
 
