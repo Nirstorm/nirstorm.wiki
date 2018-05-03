@@ -1,0 +1,18 @@
+This tutorial illustrates how to imports events from a .evt files that has been created by Nirscout. This operation can be perform in order to extract [Extract stimulation events ](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping#Extract_stimulation_events) 
+
+#Data Setup 
+
+This functionality require your files to be in Nirscout Event format : 
+```
+sample1  X X X X  
+sample2  Y Y Y Y
+...
+sampleN  Z Z Z Z 
+```
+The first column indicate when events start ( and stop ). The others columns identify the events.
+For example, the two first lines mean that Event1 coded by XXXX starts after sample1 samples and end after sample2 samples. We also know that Event2 coded by YYYY stars after sample2 events.
+
+#How to use it ? 
+
+
+#Merging Events 
