@@ -51,16 +51,17 @@ For ease of configuration, the current tutorial relies on the Colin27 template a
 
 For ease of reproducibility, the ROI definition is atlas-based. However, one can define its own ROI but building a [custom cortical scout](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts). 
 
-The first step is to define scout which represents the region of interest on which the sensitivity of the montage will be optimized. This ROI scout should end-up in the user-specific atlas "User scouts".
+The first step is to define scout which represents the region of interest on which the sensitivity of the montage will be optimized.
 
-  * Open the cortex mesh by double-clicking on it in the anatomical view of subject1
-  * Select the scout panel and use the drop-down menu to show the Desikian-Killiani atlas
-  * Select the scout right "precentral".
-  * Click on Scout > export to matlab and name it "scout_tmp_OM"
+  * Open the **mid** cortical mesh by double-clicking on it in the anatomical view of subject1
+  * Select the scout panel and use the drop-down menu to show the Destrieu atlas
+  * Select the scout defining the right frontal transverse gyrus, labeled "RPF G_and_S_transv_frontopol".
+  * Click on Scout > export to matlab and name it "scout_frontal"
   * Use the drop-down menu to show "User scouts"
-  * Click on Scout > Import from matlab and select scout_tmp_OM
+  * Click on Scout > Import from matlab and select "scout_frontal"
 
-<img src="./images/OM_cortical_roi_Desikian_precentral_right.png" alt="Cortical scout" style="height: 400px;"/>
+This ROI scout should end-up in the user-specific atlas "User scouts".
+
 
 Note that this cortical scout comprises XXXX vertices and has an area of cm2. 
 The scout size will matter while deciding how many sources and detectors to put in the montage.   
@@ -133,5 +134,14 @@ In short the optimal montage computations comprises the following steps with the
    * **Output saving** [< 5 sec] 
  
  ## Results
+
+
+## To go further
+
+Example with precentral gyrus.
+ROi size: 
+Computation time:
+
+<img src="./images/OM_cortical_roi_Desikian_precentral_right.png" alt="Cortical scout" style="height: 400px;"/>
 
 ![cortical scout](./images/OM_demo_result_precentral_top_view.png) ![cortical scout](./images/OM_demo_result_precentral_side_view.png)
