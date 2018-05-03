@@ -54,7 +54,7 @@ For ease of reproducibility, the ROI definition is atlas-based. However, one can
 The first step is to define scout which represents the region of interest on which the sensitivity of the montage will be optimized.
 
   * Open the **mid** cortical mesh by double-clicking on it in the anatomical view of subject1
-  * Select the scout panel and use the drop-down menu to show the Destrieu atlas
+  * Select the scout panel and use the drop-down menu to show the Destrieux atlas
   * Select the scout defining the right frontal transverse gyrus, labeled "RPF G_and_S_transv_frontopol".
   * Click on Scout > export to matlab and name it "scout_frontal"
   * Use the drop-down menu to show "User scouts"
@@ -62,8 +62,9 @@ The first step is to define scout which represents the region of interest on whi
 
 This ROI scout should end-up in the user-specific atlas "User scouts".
 
+ **ADD SNAPSHOT**
 
-Note that this cortical scout comprises XXXX vertices and has an area of cm2. 
+Note that this cortical scout comprises **XXXX** vertices and has an area of **XXXX** cm2. 
 The scout size will matter while deciding how many sources and detectors to put in the montage.   
 
 ## Compute the optimal montage
@@ -84,8 +85,10 @@ Here are the process parameters to fill, along with some explanation about them:
   * **Cortical scout (target ROI)**: Subject1 > User scouts > motor_R
 
     It defines the target ROI on which the sensitivity is optimized.
-    The selector is experimental. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to 1) call `panel_process_select('ParseProcessFolder',1)` from the matlab prompt, 2) Reset process options 3) restart brainstorm.
- 
+    **The selector is experimental**. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to 1) call `panel_process_select('ParseProcessFolder',1)` from the matlab prompt, 2) Reset process options 3) restart brainstorm.
+
+    <img src="./images/OM_reset_process_options.png" alt="reset process options" style="height: 200px;"/>
+
  * **Output condition name**: OM_motor_R
    
    The name of the condition which will contained the computed montage.
