@@ -52,15 +52,17 @@ Note that the whole CPLEX studio package takes around 700 Gb to download and req
 
 Finally, add the path of the CPLEX matlab bindings to the matlab path: go to the "Home" tab -- "Set path" -- click on "Add with subfolders" and select the folder of the CPLEX matlab bindings.
 
-## Tutorials
+# Tutorials
+
+## Channel-space analysis: extraction of the motor respons
 
 - Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) in the channel space.
 
-### Cortical reconstruction using cMEM
+## Cortical reconstruction using cMEM
 
 This tutorial illustrates how to perform NIRS reconstruction using weighted Minimum Norm Estimate (MNE) and Maximum Entropy on the Mean (MEM).
 
-#### Presentation of the experiment
+### Presentation of the experiment
 
 * Visual checkerboard task: 13 blocks of 20 seconds each, with rest period of 15 to 25 seconds
 * One subject, one run of 17 minutes acquired with a sampling rate of 5Hz
@@ -68,7 +70,7 @@ This tutorial illustrates how to perform NIRS reconstruction using weighted Mini
 * 2 wavelengths: 685nm and 830nm
 * 3T MRI anatomy process by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/)
 
-####  setup
+###  setup
 
 * Download and uncompress the file: [sample_nirs_reconstruction.zip](http://thomasvincent.xyz/nst_data/tutorials/sample_nirs_reconstruction.zip). It contains a Brainstorm protocol file with NIRS data and anatomy for one subject, as well as pre-computed fluence data for the same subject in a separate folder.
 
@@ -76,7 +78,7 @@ This tutorial illustrates how to perform NIRS reconstruction using weighted Mini
 
   **File**  > **Load protocol** > **Load from zip file** > Select the downloaded protocol file: `protocol_nirs_reconstruction.zip`
 
-#### Anatomy
+### Anatomy
 
 Switch to the "anatomy" view of the protocol. The anatomy data of subject **Demo** consists of:
    - **MRI**: 3T MRI image of the subject
@@ -114,7 +116,7 @@ The functional view of the protocol should consist of:
 
 <img src="./images/nirs_tuto_reconstruction_functional_data.png" alt="Functional plots" style="height:150px;"/>
 
-#### Forward problem
+### Forward problem
 
 The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set. We refer to this tutorial (TODO) for details about head model computation. 
 
@@ -124,7 +126,7 @@ The following .gif figure shows the summed sensitivity profile of the montage (t
 
 <img src="./images/nirs_tuto_reconstruction_sensitivities.gif" alt="Functional plots" style="height: 150px;"/>
 
-#### Inverse problem
+### Inverse problem
 
 Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, the Maximum Entropy on the Mean (MEM) will be used.
 
@@ -150,7 +152,7 @@ The MEM framework was first proposed by (Amblard et al., 2004) and then applied 
 * Just for fun, please set the resampled surface as the default cortex and redo the analysis mentioned above. Of course the **Compute Voronoi volume-to-cortex interpolator** and the **Compute head model from fluence **have to be recalculated since the default cortex mesh has been changed. The comparison of the MEM reconstruction using the previous mid-surface (top) and the current one (bottom) is showed below. As one can see, the current one is smoother due the the fact that the mesh is more homogeneous. 
 {{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-10-53.png?width=1200}}
 
-### Optimal montage
+## Optimal montage
 
 - Follow the tutorial on [optimal montage](https://github.com/Nirstorm/nirstorm/wiki/Optimal-montage).
 
