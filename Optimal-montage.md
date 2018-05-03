@@ -59,10 +59,11 @@ The first step is to define scout which represents the region of interest on whi
   * Click on Scout > export to matlab and name it "scout_frontal"
   * Use the drop-down menu to show "User scouts"
   * Click on Scout > Import from matlab and select "scout_frontal"
+  * Click on Scout > Rename and set the scout name to "scout_OM"
 
 This ROI scout should end-up in the user-specific atlas "User scouts".
 
- **ADD SNAPSHOT**
+**ADD SNAPSHOT**
 
 Note that this cortical scout comprises **XXXX** vertices and has an area of **XXXX** cm2. 
 The scout size will matter while deciding how many sources and detectors to put in the montage.   
@@ -82,16 +83,16 @@ Here are the process parameters to fill, along with some explanation about them:
 
     This is the maximum distance used to project the cortical scout onto the head mesh to create the head scout (search space). More precisely, a head vertex will be part of the projected head scout if it at most eg 3.OOcm away from the closest vertex in the cortical scout.
 
-  * **Cortical scout (target ROI)**: Subject1 > User scouts > motor_R
+  * **Cortical scout (target ROI)**: Subject1 > User scouts > scout_OM
 
     It defines the target ROI on which the sensitivity is optimized.  
-    **The selector is experimental**. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to 1) call `panel_process_select('ParseProcessFolder',1)` from the matlab prompt, 2) Reset process options 3) restart brainstorm.
+    **The selector is experimental**. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to 1) call `panel_process_select('ParseProcessFolder',1)` from the matlab prompt, 2) Reset process options (see snapshot below) 3) restart brainstorm.
 
     <img src="./images/OM_reset_process_options.png" alt="reset process options" style="height: 200px;"/>
 
     Then restart the process again.
 
- * **Output condition name**: OM_motor_R
+ * **Output condition name**: Optimal_Montage
    
    The name of the condition which will contained the computed montage.
 
@@ -122,7 +123,7 @@ Here are the process parameters to fill, along with some explanation about them:
 In short the optimal montage computations comprises the following steps with their typical execution time in brackets:
 
    * **Mesh and anatomy loading** [< 5 sec]
-   * **Loading of fluence files** [< 2 min)]
+   * **Loading of fluence files** [< 2 min]
    
      Fluence files will be first searched for in the folder .brainstorm/default/nirstorm/fluence.
      If not available, they will be requested from the resource specified previously (online here).
@@ -132,19 +133,22 @@ In short the optimal montage computations comprises the following steps with the
      For every candidate pair, the sensitivity is computed by summation of the normalized fluence products over the cortical target ROI.
      This is done only for pairs fulfilling the distance constraints.
 
-   * **Linear mixed integer optimization using CPLEX** [< 3 min]   
+   * **Linear mixed integer optimization using CPLEX** [< 5 min]   
 
      This is the main optimization procedure. It explores the search space and iteratively optimizes the combination of optode pairings while guaranteeing model constraints.
 
    * **Output saving** [< 5 sec] 
  
- ## Results
+## Results
 
+** ADD SNAPSHOT **
 
 ## To go further
 
 Example with precentral gyrus.
-ROi size: 
+
+ROI size: 
+
 Computation time:
 
 <img src="./images/OM_cortical_roi_Desikian_precentral_right.png" alt="Cortical scout" style="height: 400px;"/>
