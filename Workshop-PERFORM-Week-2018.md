@@ -1,12 +1,12 @@
-Setup
+# Setup
 
-# Matla
+## Matlab
 
 Having a version of matlab at least R2015b is recommended.
 
 The matlab Curve Fitting Toolbox is required to perform motion correction
 
-# Brainstorm
+## Brainstorm
 
 If Brainstorm is already installed, please update to the latest version.
 
@@ -28,7 +28,7 @@ Note: you can avoid having to change to the brainstorm directory every time. To 
 **Important for mac users:** If the right-click doesn't work anywhere in the Brainstorm interface and you cannot get to see the popup menus in the database explorer, try to change the configuration of your trackpad in the system preferences and enable left-click.
 Alternatively, connect a standard external mouse with two buttons. Some Apple pointing devices do not interact very well with Java/Matlab.
 
-# Nirstorm
+## Nirstorm
 
 Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version.
 
@@ -39,14 +39,14 @@ nst_install('copy');
 
 This will install all nirstorm processes into brainstorm. 
 
-# CPLEX
+## CPLEX
 
 Cplex is a set of tools to perform functional optimization. It is used here for optimal montage computation. 
 
 **TODO**
 
-# Tutorials
+## Tutorials
 
 - Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) in the channel space.
+- Follow the tutorial on [optimal montage](https://github.com/Nirstorm/nirstorm/wiki/Optimal-montage).
 
-**TODO**
