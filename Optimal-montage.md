@@ -32,7 +32,7 @@ For ease of configuration, the current tutorial relies on the Colin27 template a
  * You have already followed all the brainstorm introduction tutorials [#1 - #6](http://neuroimage.usc.edu/brainstorm/Tutorials) as well as the [NIRS finger tapping tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping), 
  * you have a working copy of Brainstorm installed on your computer.
  * the [nirstorm plugin](https://github.com/Nirstorm/nirstorm) has been downloaded and installed. See [this page](https://github.com/Nirstorm/nirstorm#installation) for instructions on installation.
- * [cplex](https://www.ibm.com/developerworks/community/blogs/jfp/entry/CPLEX_Is_Free_For_Students?lang=en) version > 12.3 is installed, with matlab bindings available
+ * [cplex](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex) version > 12.3 is installed, with matlab bindings available
  * Get the template [Colin27_4NIRS](http://thomasvincent.xyz/nst_data/template/Colin27_4NIRS.zip)
  * pre-computed fluence data is available for the current anatomy. For the template Colin27_4NIRS, fluence files are available online and will be downloaded automatically on-demand during the execution of the process.
 
