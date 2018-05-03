@@ -28,17 +28,6 @@ Note: you can avoid having to change to the brainstorm directory every time. To 
 **Important for mac users:** If the right-click doesn't work anywhere in the Brainstorm interface and you cannot get to see the popup menus in the database explorer, try to change the configuration of your trackpad in the system preferences and enable left-click.
 Alternatively, connect a standard external mouse with two buttons. Some Apple pointing devices do not interact very well with Java/Matlab.
 
-## Nirstorm
-
-Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version.
-
-Uncompress the archive in the folder of your choice, eg your `Documents` folder. Then change the matlab directory to the folder where you uncrompressed the archive, eg `.../Documents/nirstorm-0.4`. Make sure brainstorm is running and run the following command in the matlab prompt:
-```
-nst_install('copy');
-```
-
-This will install all nirstorm processes into brainstorm. 
-
 ## CPLEX
 
 CPLEX is a set of tools to perform functional optimization edited by IBM. It is used here to solve the integer programming problem within the optimal montage computation.  
@@ -52,15 +41,42 @@ Note that the whole CPLEX studio package takes around 700 Gb to download and req
 
 Finally, add the path of the CPLEX matlab bindings to the matlab path: go to the "Home" tab -- "Set path" -- click on "Add with subfolders" and select the folder of the CPLEX matlab bindings.
 
+## Nirstorm
+
+Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version.
+
+Uncompress the archive in the folder of your choice, eg your `Documents` folder. Then change the matlab directory to the folder where you uncrompressed the archive, eg `.../Documents/nirstorm-0.4`. Make sure brainstorm is running and run the following command in the matlab prompt:
+```
+nst_install('copy');
+```
+
+This will install all nirstorm processes into brainstorm. 
+
+## Download data sets and check installation
+
+A dedicated process will take care of downloading all sample data sets required for the tutorials covered during the workshop. It will also download a dedicated template as well as data needed to compute NIRS optical features on this template.
+
+In the main panel of brainstorm, click on "Run" in the lower left corner.
+Then click on the small wheel in the window that popped up and select "NIRS > Workshop PERFORM 2018".
+This will display the following panel:
+
+** ADD SNAPSHOT **
+
+  * ** Sample data folder **: directory on your local drive where to store the downloaded sample data. You can choose any location that suits you, eg your `Documents` folder. In the selected directory, the process will create a sub-folder named `Nirstorm_workshop_PERFORM_2018`.
+  
+Click on "Run". The process should download all data sets and perform some checks about the installation. 
+
 # Tutorials
 
-## Channel-space analysis: extraction of the motor respons
+## Channel-space analysis: extraction of the motor response
 
-- Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) in the channel space.
+- Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping#Import_anatomy) in the channel space. The link points directly to the data importation section. You don't need to follow the setup sections of this tutorial since all details should have been covered previously in the current wiki page.
+
+**Important:** you will find the data set required required for this tutorial in `Nirstorm_workshop_PERFORM_2018/channel_space_analysis/sample_nirs`. 
 
 ## Cortical reconstruction using cMEM
 
-This tutorial illustrates how to perform NIRS reconstruction using weighted Minimum Norm Estimate (MNE) and Maximum Entropy on the Mean (MEM).
+This tutorial illustrates how to perform NIRS reconstruction using Maximum Entropy on the Mean (MEM).
 
 ### Presentation of the experiment
 
@@ -72,11 +88,9 @@ This tutorial illustrates how to perform NIRS reconstruction using weighted Mini
 
 ###  setup
 
-* Download and uncompress the file: [sample_nirs_reconstruction.zip](http://thomasvincent.xyz/nst_data/tutorials/sample_nirs_reconstruction.zip). It contains a Brainstorm protocol file with NIRS data and anatomy for one subject, as well as pre-computed fluence data for the same subject in a separate folder.
-
 * From the menu of the Brainstorm main panel:
 
-  **File**  > **Load protocol** > **Load from zip file** > Select the downloaded protocol file: `protocol_nirs_reconstruction.zip`
+  **File**  > **Load protocol** > **Load from zip file** > Select the downloaded protocol file: `Nirstorm_workshop_PERFORM_2018/cortical_reconstruction/protocol_nirs_reconstruction.zip`
 
 ### Anatomy
 
