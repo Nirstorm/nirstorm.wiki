@@ -4,11 +4,11 @@
 
 Having a version of matlab at least R2015b is recommended.
 
-The matlab Curve Fitting Toolbox is required to perform motion correction
+The matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction.
 
 ## Brainstorm
 
-If Brainstorm is already installed, please update to the latest version.
+If Brainstorm is already installed, please update to the latest version ().
 
 For a new installation, Brainstorm requires a user to be registered in order to download it. This allows their development team to track their usage. You can proceed with the [registration at this page](http://neuroimage.usc.edu/bst/register.php).
 
@@ -45,8 +45,8 @@ CPLEX is a set of tools to perform functional optimization edited by IBM. It is 
 For license concern, we cannot bundle the CPLEX library within nirstorm. One can purchase a **free** copy of CPLEX if they are students or academics. To do so, [register on the IBM website](https://ibm.onthehub.com/WebStore/Account/VerifyEmailDomain.aspx). It will ask for your institutional information. Then from this [page](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex), get the version of CPLEX that corresponds to your status (student or faculty) and system configuration.
 Once installed, add the CPLEX to the matlab path (got to the "Home" tab -- "Set path" -- click on "Add with subfolders"). Depending on your system, this path is:
    * **On windows**: `C:\Program Files\IBM\ILOG\CPLEX_Studio128\cplex\matlab\x64_win64` 
-   * **On Mac OS**: ``
-   * **On linux** (from the folder where you installed CPLEX studio): `cplex_studio_1271/cplex/matlab/x86-64_linux`
+   * **On Mac OS**: **`Applications`**`/CPLEX_Studio128/cplex/matlab/x86-64_osx`
+   * **On linux** (from the folder where you installed CPLEX studio): `cplex_studio_128/cplex/matlab/x86-64_linux`
  
 Note that the whole CPLEX studio package takes around 700 Gb to download and requires around 3 Gb of drive space for installation. However, if disk space is an issue, one can extract only the matlab bindings needed by nirstorm (less than 25 Mb).
 To do so, copy the path specified above in eg your `Documents` folder and update the matlab path accordingly.
