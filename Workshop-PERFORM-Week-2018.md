@@ -8,7 +8,7 @@ The matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitti
 
 ## Brainstorm
 
-If Brainstorm is already installed, please update to the latest version ().
+If Brainstorm is already installed, please update to the latest version (Menu bar: Update > Update Brainstorm).
 
 For a new installation, Brainstorm requires a user to be registered in order to download it. This allows their development team to track their usage. You can proceed with the [registration at this page](http://neuroimage.usc.edu/bst/register.php).
 
