@@ -1,3 +1,15 @@
+Outline:
+- [[Setup|Workshop-PERFORM-Week-2018#Setup]]
+    * [[Matlab|Workshop-PERFORM-Week-2018#Matlab]]
+    * [[Brainstorm|Workshop-PERFORM-Week-2018#Brainstorm]]
+    * [[IBM CPLEX|Workshop-PERFORM-Week-2018#CPLEX]]
+    * [[Nirstorm|Workshop-PERFORM-Week-2018#Nirstorm]]
+    * [[Data set download and checks|Workshop-PERFORM-Week-2018#download-data-sets-and-check-installation]]
+- [[Tutorials|Workshop-PERFORM-Week-2018#Tutorials]]
+    * [[Channel-space extraction of a motor response|Workshop-PERFORM-Week-2018#channel-space-analysis-extraction-of-the-motor-response]]
+    * [[Cortical reconstruction of visually-induced activity|Workshop-PERFORM-Week-2018#cortical-reconstruction-using-cmem]]
+    * [[Optimal arrangement of optodes on the scalp|Workshop-PERFORM-Week-2018#optimal-montage]]
+
 # Setup
 
 ## Matlab
