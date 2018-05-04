@@ -57,7 +57,7 @@ Finally, add the path of the CPLEX matlab bindings to the matlab path: go to the
 
 Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version.
 
-Uncompress the archive in the folder of your choice, eg your `Documents` folder. Then change the matlab directory to the folder where you uncrompressed the archive, eg `.../Documents/nirstorm-0.4`. Make sure brainstorm is running and run the following command in the matlab prompt:
+Uncompress the archive in the folder of your choice, eg your `Documents` folder. Then change the matlab directory to the folder where you uncrompressed the archive, eg `Documents/nirstorm-0.4`. Make sure brainstorm is running and run the following command in the matlab prompt:
 ```
 nst_install('copy');
 ```
@@ -81,6 +81,8 @@ Click on "Run". The process should download all data sets and perform some check
 # Tutorials
 
 ## Channel-space analysis: extraction of the motor response
+
+** ADD SNAPSHOT **
 
 - Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping#Import_anatomy) in the channel space. The link points directly to the data importation section. You don't need to follow the setup sections of this tutorial since all details should have been covered previously in the current wiki page.
 
