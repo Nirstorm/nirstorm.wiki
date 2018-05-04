@@ -54,7 +54,7 @@ This will install all nirstorm processes into brainstorm.
 
 ## Download data sets and check installation
 
-A dedicated process will take care of downloading all sample data sets required for the tutorials covered during the workshop. It will also download a dedicated template as well as data needed to compute NIRS optical features on this template.
+A dedicated process will take care of downloading all sample data sets required for the tutorials covered during the workshop. It will also download a modified version of the Colin27 template as well as data needed to compute NIRS optical features on this template.
 
 In the main panel of brainstorm, click on "Run" in the lower left corner.
 Then click on the small wheel in the window that popped up and select "NIRS > Workshop PERFORM 2018".
