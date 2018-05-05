@@ -164,10 +164,10 @@ The following .gif figure shows the summed sensitivity profile of the montage (t
 Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, the **Maximum Entropy on the Mean (MEM)** will be used.
 
 The MEM framework was first proposed by (Amblard et al., 2004) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization (Grova et al., 2006; Chowdhury et al., 2013). Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM.
-This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – "Brain Entropy in space and time" **package which is included in the Nirstorm package, as a fork.
+This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – Brain Entropy in space and time** package which is included in the Nirstorm package, as a fork.
 
 To run the NIRS reconstruction using cMEM: 
-* Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Source reconstruction - cMEM**". 
+* Drag and drop **AvgStderr Visual (13)** into the process field and press "Run". In the process menu, select NIRS > **Source reconstruction - cMEM**. 
 
 The parameters of this process are:
 
