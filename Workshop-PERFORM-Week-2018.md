@@ -68,17 +68,25 @@ This will install all nirstorm processes into brainstorm.
 
 ## Download data sets and check installation
 
-A dedicated process will take care of downloading all sample data sets required for the tutorials covered during the workshop. It will also download a modified version of the Colin27 template as well as data needed to compute NIRS optical features on this template.
+The total disk space required after data download and installation is **~900Mb**. The size is quite large because of optical data which are required for the computation of optimal montages.
 
-In the main panel of brainstorm, click on "Run" in the lower left corner.
-Then click on the small wheel in the window that popped up and select "NIRS > Workshop PERFORM 2018".
+All data required for this session are regrouped in an archive of **~500 Mb**. Download [Nirstorm_workshop_PERFORM_2018.zip](http://thomasvincent.xyz/nst_data/Nirstorm_workshop_PERFORM_2018.zip) and uncompress it to eg your `Document` folder. You should obtain a sub-folder named `Nirstorm_workshop_PERFORM_2018`.
+It contains:
+* a motor sample data set
+* a visual sample data set
+* a modified version of the Colin27 template
+* optical data specific to the Colin27 template
+
+Once data is extracted, you may delete the archive.
+
+A dedicated process will take care of checking downloads, install template data and perform some configuration checks.  
+In the main panel of brainstorm, click on "Run" in the lower left corner. Then click on the small wheel in the window that popped up and select "NIRS > Workshop PERFORM 2018".
 This will display the following panel:
 
-<img src="./images/setup_workshop_perform2018.png" alt="Workshope setup"/>
+<img src="./images/setup_workshop_perform2018.png" alt="Workshop setup"/>
 
-where  **root download directory**: if the folder on your local drive where to store the downloaded sample data. You can choose any location that suits you, eg your `Documents` folder. In the selected directory, the process will create a sub-folder named `Nirstorm_workshop_PERFORM_2018`.
-  
-Click on "Run". The process should download all data sets and perform some checks about the installation. 
+where  **workshop directory** is the folder `Nirstorm_workshop_PERFORM_2018` that you obtained from the downloaded archive.  
+Click on "Run". The process will check data files, install Colin27 template and fluence data into brainstorm data folders.
 
 # Tutorials
 
