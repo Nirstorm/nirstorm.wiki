@@ -124,7 +124,7 @@ The anatomy view should look like:
 
 <img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height:50px;"/>
 
-** Verify that the default MRI, head mesh and cortical surface are the same as in this snapshot**
+**Verify that the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
 #### Pre-processed functional data
 
