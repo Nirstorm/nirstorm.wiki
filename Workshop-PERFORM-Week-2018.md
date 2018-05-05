@@ -26,8 +26,8 @@ For a new installation, Brainstorm requires a user to be registered in order to 
 
 Then use the newly created account to download the latest version of brainstorm [here](http://neuroimage.usc.edu/bst/download.php). On this page under "Software", download the archive named like "brainstorm_180501.zip". 
 
-Uncompress this archive to a folder of your choice on your local drive, eg your `Documents` folder. Then run matlab and **change the current directory of matlab to the one where the archive was uncompressed**. This can be done either via the folder selector or by a command like (replace <current user> with your actual user name):
-   * **Windows**: `cd C:\Users\<current user>\Documents\`   
+Uncompress this archive to a folder of your choice on your local drive, eg your `Documents` folder. Then run matlab and **change the current directory of matlab to the one where the archive was uncompressed**. This can be done either via the folder selector or by a command like (replace `<current user>` with your actual user name):
+   * **Windows**: `cd C:\Users\<current user>\Documents\`   °
    * **Mac OS**: `cd /Users/<current user>/Documents/`
    * **Linux**: `cd /home/<current user>/Documents/`
 
@@ -36,6 +36,8 @@ Once in the correct brainstorm folder, type the command `brainstorm` and agree t
 For the first time it runs, brainstorm asks to specify a database folder. This will be the place where all the data imported by brainstorm will go. Create a folder named `brainstorm_db` in eg your `Documents` folder and specify it as your main brainstorm database. Then, the main brainstorm interface will be displayed. 
 
 Note: you can avoid having to change to the brainstorm directory every time. To do so, while **brainstorm is running**, go to the "Home" tab of matlab then "Set path". There click on "Save" and "Close". Now you're able to run `brainstorm` without changing to the installation directory every time.
+
+No prior knowledge of brainstorm is mandatory for the current workshop session who should cover the basics. However, if one wishes to get familiar with brainstorm features, we refer to the [brainstorm introduction page](http://neuroimage.usc.edu/brainstorm/Introduction).
 
 **Important for mac users:** If the right-click doesn't work anywhere in the Brainstorm interface and you cannot get to see the popup menus in the database explorer, try to change the configuration of your trackpad in the system preferences and enable left-click.
 Alternatively, connect a standard external mouse with two buttons. Some Apple pointing devices do not interact very well with Java/Matlab.
@@ -46,18 +48,18 @@ CPLEX is a set of tools to perform functional optimization edited by IBM. It is 
 For license concern, we cannot bundle the CPLEX library within nirstorm. One can purchase a **free** copy of CPLEX if they are students or academics. To do so, [register on the IBM website](https://ibm.onthehub.com/WebStore/Account/VerifyEmailDomain.aspx). It will ask for your institutional information. Then from this [page](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex), get the version of CPLEX that corresponds to your status (student or faculty) and system configuration.
 Once installed, the location of the CPLEX matlab bindings that are needed for nirstorm depends on your system:
    * **On windows**: `C:\Program Files\IBM\ILOG\CPLEX_Studio128\cplex\matlab\x64_win64` 
-   * **On Mac OS**: **`Applications`**`/CPLEX_Studio128/cplex/matlab/x86-64_osx`
+   * **On Mac OS**: `Applications/CPLEX_Studio128/cplex/matlab/x86-64_osx`
    * **On linux** (from the folder where you installed CPLEX studio): `cplex_studio_128/cplex/matlab/x86-64_linux`
  
-Note that the whole CPLEX studio package takes around 700 Gb to download and requires around 3 Gb of drive space for installation. However, if disk space is an issue, one can extract only the matlab bindings needed by nirstorm (less than 25 Mb). To do so, copy the path specified above in eg your `Documents` folder. After that, you can uninstall CPLEX studio.
+Note that the whole CPLEX studio package takes around 700 Gb to download and requires around 3 Gb of drive space for installation. However, if disk space is an issue, one can extract only the matlab bindings needed by nirstorm (less than 25 Mb). To do so, copy the content of the path specified above into eg your `Documents` folder. After that, you can uninstall CPLEX studio.
 
-Finally, add the path of the CPLEX matlab bindings to the matlab path: go to the "Home" tab -- "Set path" -- click on "Add with subfolders" and select the folder of the CPLEX matlab bindings.
+Finally, add the path to the CPLEX matlab bindings to the matlab path: go to the "Home" tab, click "Set path" (yellow folder icon) then click on "Add with subfolders" and select the folder of the CPLEX matlab bindings.
 
 ## Nirstorm
 
 Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version.
 
-Uncompress the archive in the folder of your choice, eg your `Documents` folder. Then change the matlab directory to the folder where you uncrompressed the archive, eg `Documents/nirstorm-0.4`. Make sure brainstorm is running and run the following command in the matlab prompt:
+Uncompress the archive in the folder of your choice, eg your `Documents` folder. Then change the matlab directory to the folder where you uncrompressed the archive, eg `Documents/nirstorm-0.4`. **Make sure brainstorm is running** and run the following command in the matlab prompt:
 ```
 nst_install('copy');
 ```
@@ -72,9 +74,9 @@ In the main panel of brainstorm, click on "Run" in the lower left corner.
 Then click on the small wheel in the window that popped up and select "NIRS > Workshop PERFORM 2018".
 This will display the following panel:
 
-** ADD SNAPSHOT **
+<img src="./images/setup_workshop_perform2018.png" alt="Workshope setup"/>
 
-  * ** Sample data folder **: directory on your local drive where to store the downloaded sample data. You can choose any location that suits you, eg your `Documents` folder. In the selected directory, the process will create a sub-folder named `Nirstorm_workshop_PERFORM_2018`.
+where  **root download directory**: if the folder on your local drive where to store the downloaded sample data. You can choose any location that suits you, eg your `Documents` folder. In the selected directory, the process will create a sub-folder named `Nirstorm_workshop_PERFORM_2018`.
   
 Click on "Run". The process should download all data sets and perform some checks about the installation. 
 
@@ -82,27 +84,29 @@ Click on "Run". The process should download all data sets and perform some check
 
 ## Channel-space analysis: extraction of the motor response
 
-** ADD SNAPSHOT **
+<img src="./images/tuto_nirs_tapping_averaged_response.png" alt="Tapping result"/>
 
-- Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping#Import_anatomy) in the channel space. The link points directly to the data importation section. You don't need to follow the setup sections of this tutorial since all details should have been covered previously in the current wiki page.
+Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping#Import_anatomy) in the channel space. This link points directly to the data importation section and skips the first parts. You don't need to follow the setup sections of this tutorial since all details should have been covered previously in the current wiki page.
 
-**Important:** you will find the data set required required for this tutorial in `Nirstorm_workshop_PERFORM_2018/channel_space_analysis/sample_nirs`. 
+**Important:** you will find the data set required required for this tutorial in the downloaded sample data folder:  `Nirstorm_workshop_PERFORM_2018/channel_space_analysis/sample_nirs`. 
 
 ## Cortical reconstruction using cMEM
 
-This tutorial illustrates how to perform NIRS reconstruction using Maximum Entropy on the Mean (MEM).
+This tutorial illustrates how to perform NIRS reconstruction: estimate NIRS signals in the cortical layer that were at the origin of the signals measured in the channel-space on the scalp.
 
 ### Presentation of the experiment
 
-* Visual checkerboard task: 13 blocks of 20 seconds each, with rest period of 15 to 25 seconds
 * One subject, one run of 17 minutes acquired with a sampling rate of 5Hz
+* Visual checkerboard task: 13 blocks of 20 seconds each, with rest period of 15 to 25 seconds
 * 2 sources and 10 detectors
 * 2 wavelengths: 685nm and 830nm
-* 3T MRI anatomy process by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/)
+* 3T MRI anatomy processed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/)
 
-###  setup
+###  Setup
 
-* From the menu of the Brainstorm main panel:
+A complete data set with already pre-processed signals was downloaded in the sample data.
+
+* To load this data into brainstorm, from the menu of the Brainstorm main panel:
 
   **File**  > **Load protocol** > **Load from zip file** > Select the downloaded protocol file: `Nirstorm_workshop_PERFORM_2018/cortical_reconstruction/protocol_nirs_reconstruction.zip`
 
@@ -110,21 +114,21 @@ This tutorial illustrates how to perform NIRS reconstruction using Maximum Entro
 
 Switch to the "anatomy" view of the protocol. The anatomy data of subject **Demo** consists of:
    - **MRI**: 3T MRI image of the subject
-   - **Segmentation_5tissues**: anatomical segmentation performed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) tissues types contains scalp (labeled as 1), skull (labeled as 2), CSF (labeled as 3), gray matter (labeled as 4) and white matter (labeled as 5). In general, one could use segmentations calculated by other software. Note that the segmentation file was imported into Brainstorm as a MRI file, please make sure the label values are correct by double clicking on the segmentation file and reviewing by MRIViewer of Brainstorm. 
-   - **Voronoi interpolator for MRI onto mid**: interpolators to project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. 
+   - **Segmentation_5tissues**: anatomical segmentation performed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) tissues types contains scalp (labeled as 1), skull (labeled as 2), CSF (labeled as 3), gray matter (labeled as 4) and white matter (labeled as 5). In general, one could use segmentations calculated by other software. Note that the segmentation file was imported into Brainstorm as an MRI file, please make sure the label values are correct by double clicking on the segmentation file and reviewing using the tool MRIViewer of Brainstorm. 
+   - **Voronoi interpolator for MRI onto mid**: interpolators to project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. It has been computed using the nirstorm process "Compute Voronoi volume-to-cortex interpolator".
   - **scalp**: scalp mesh calculated and remeshed by Brainstorm. To reduce the NIRS montage registration error, it is always better to remesh the head mesh so that two projected optodes do not end up on vertices that are too close. 
-  - **mid**: mid-surface calculated by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) which is in the middle of the pial and white surface. This is a resampled version of the original file provided by freesurfer, with a lower number of voxels to reduce the computation burden of the reconstruction. The signal spatial resolution is quite coarse anyway so we don't need many vertices. 25000 vertices is a fine recommendation for MEM.
-Besides, note that the quality of this mesh is critical since it will the support of the reconstruction. Some mesh inconsistencies (crossing edges, non-manifolds, zero-length edges...) can occur during segmentation. See the last section of this tutorial to address this issue. 
+  - **mid**: mid-surface calculated by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) which is in the middle of the pial and white surface. This is a resampled version of the original file provided by freesurfer, with a lower number of voxels to reduce the computation burden of the reconstruction. The NIRS signal spatial resolution is quite coarse anyway so we don't need many vertices. 25000 vertices is a fine recommendation for the reconstruction algorithm considered here.  
+Besides, note that the quality of this mesh is critical since it will the support of the reconstruction. Some mesh inconsistencies (crossing edges, non-manifolds, zero-length edges...) can occur during segmentation and have to been avoided or fixed.
 
 The anatomy view should look like:
 
 <img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height:50px;"/>
 
-** Make sure the default MRI, head mesh and cortical surface are the same as in this snapshot**
+** Verify that the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
 #### Pre-processed functional data
 
-Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) for details on how to perform pre-processings.
+The provided functional data is already preprocessed. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) for details on how to perform pre-processings.
 
 <img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height:50px;"/>
 
@@ -132,53 +136,62 @@ The functional view of the protocol should consist of:
    - **VisualTask_BlockDesign**:  contains the raw acquisition data.
    - **VisualTask_BlockDesign_head_proj**: contains raw data that has been projected onto the scalp mesh ("NIRS > Project montage to head mesh").
 
-     Due to digitization and segmentation errors, optode positions may not match the scalp mesh. To fix this issue, they were projected to their nearest vertex on the scalp mesh. Note that the montage registration could have be done more accurately by the Brainstorm process "[Refine registration with head points](http://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile)". This process requires at least 100 digitized head points. 
-   - **VisualTask_BlockDesign_head_proj**: contains pre-porcessed data: 
+     Due to digitization and segmentation errors, optode positions may not match the scalp mesh. To fix this issue, they were projected to their nearest vertex on the scalp mesh.   
+     **VisualTask_BlockDesign_head_proj**: contains pre-porcessed data: 
 	 - _NIRS-BRS channels (48)_: NIRS channel file 
 	 - _NIRS data_: imported raw NIRS data 
-	 - _NIRS data | IIP-filtered(0.005-0.5Hz)_: band-pass filtered raw data in between 0.005 and 0.5 Hz. This process should remove any low frequency drift.
+	 - _NIRS data | IIP-filtered(0.005-0.5Hz)_: band-pass filtered raw data in between 0.005 and 0.5 Hz. This process should have removed any low frequency drift.
 	 - _NIRS dOD_: delta optical density (obtained by normalizing raw data and applying log)
-	 - _NIRS dOD | low(0.1Hz)_: low-pass (0.1Hz high cut-off) filtered dOD to remove cardiac and respiratory artifact 
-	 - _Visual (13 files)_:  13 block trials exported from NIRS dOD | low(0.1Hz) with a window size of -10 seconds to 40 seconds 
-	 - _AvgStderr Visual (13)_: block-average of visual trials (13 files), with standard error. This data trial will be the input of the reconstruction.
+	 - _NIRS dOD | low(0.1Hz)_: low-pass (0.1Hz high cut-off) filtered dOD to remove cardiac and respiratory artifacts 
+	 - _Visual (13 files)_:  13 block trials exported from NIRS dOD | low(0.1Hz) with a window size of -10 seconds to 40 seconds. These are peri-stimuli signal chunks. 
+	 - _AvgStderr Visual (13)_: block-average of visual trials (13 files), with standard error. This pre-processed signal will be the input of the reconstruction.
 
 <img src="./images/nirs_tuto_reconstruction_functional_data.png" alt="Functional plots" style="height:150px;"/>
 
 ### Forward problem
 
-The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set. We refer to this tutorial (TODO) for details about head model computation. 
+The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set (this is the item `NIRS head model`).
 
-The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage.
-To go into more details, the head model can be explored channel-wise. Double click **Sensitivites - WL1** and **Sensitivites - WL2**. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So t=101 corresponds to S1D1. With the same logic, t=210 will be used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map will then be empty.
+The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage. Double-click on **Summed sensitivies WL1**.
+
+To go into more details, the head model can be explored channel-wise. Double click on **Sensitivites - WL1** and **Sensitivites - WL2**. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So time=101 corresponds to S1D1. With the same logic, time=210 is used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map is then empty at these positions.
 The following .gif figure shows the summed sensitivity profile of the montage (top) and the sensitivity map of each channel (bottom).
 
 <img src="./images/nirs_tuto_reconstruction_sensitivities.gif" alt="Functional plots" style="height: 150px;"/>
 
 ### Inverse problem
 
-Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, the Maximum Entropy on the Mean (MEM) will be used.
+Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, the **Maximum Entropy on the Mean (MEM)** will be used.
 
-The MEM framework was first proposed by (Amblard et al., 2004) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization (Grova et al., 2006; Chowdhury et al., 2013).  We have adapted, improved and evaluated NIRS reconstruction using MEM. Using realistic simulations and well-controlled finger tapping data, we demonstrated excellent accuracy and stability of DOT using MEM, when recovering the locations of the underlying hemodynamic responses together with their spatial extent along the cortical surface. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM. Note that performing MEM requires the **BEst – "Brain Entropy in space and time" **package which is included in the Nirstorm package. 
+The MEM framework was first proposed by (Amblard et al., 2004) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization (Grova et al., 2006; Chowdhury et al., 2013). Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM.
+This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – "Brain Entropy in space and time" **package which is included in the Nirstorm package, as a fork.
+
+To run the NIRS reconstruction using cMEM: 
 * Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Source reconstruction - cMEM**". 
 
+The parameters of this process are:
+
 **Depth weighting factor for MNE** and **Depth weighting factor for MEM**
-0.5 for wMNE and 0.3 for MEM in most of the cases. If needed, only tune the MEM one to be lower values for deeper regions.
+0.5 for wMNE and 0.3 for MEM in most of the cases. These factors take into account that NIRS measurement have larger sensitivity in the superficial layer and are used to correct for signal sources that may be deeper.  
+MNE stands for "Minimum Norm Estimation" and correspond to a basic non-regularized reconstruction algorithm whose solution is used as a starting point for MEM.  
 
 **Set neighborhood order automatically**. This will automatically define the clustering parameter (neighborhood order) in MEM. Otherwise please make sure to set one in the MEM options panel during next step. 
+ 
 <img src="./images/nirs_tuto_reconstruction_cMEM_parameters.png" alt="cMEM parameters" style="height:150px;"/>
 
-* Select "**cMEM"** in the "**MEM options"** panel. Keep most of the parameters by default and set other parameters as following: 
+* Select **cMEM** in the **MEM options** panel. Keep most of the parameters by default and set the other parameters as: 
  - Data definition > **Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
- - Data definition > **Baseline > within data > Window: **-5-0s which defines the baseline window that will be used to calculate the noise covariance matrix in MEM
- - Clustering > **Neighborhood order**: If "**Set neighborhood order automatically" **is not checked in the previous step, please give a number such as **"8" **for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If "**Set neighborhood order automatically"**is checked in the previous step, this number will not be considered during MEM computation.
- - CPU parallel computation is allowed in MEM computation. To do so, click Expert and check Matlab parallel computing and make sure the parallel pool of Matlab is opened. This could save the time almost # of CPU cluster fold.  
+ - Data definition > **Baseline > within data > Window**: -5 -0s which defines the baseline window that will be used to calculate the noise covariance matrix.
+ - Clustering > **Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If "**Set neighborhood order automatically"**is checked in the previous step, this number will not be considered during MEM computation.
+ - CPU parallel computation is allowed in MEM computation. To do so, click Expert and check Matlab parallel computing and make sure the parallel pool of Matlab is opened. 
 
-* After around 15 minutes, the resonstruction will be finished. Unfold **AvgStderrL Visual(13)** MEM reconstruction results will be showed. To check the reconstruction map, just double click the file such as **"cMEM sources - HbO"** and **"cMEM sources - HbO". **Multiple results using different parameters can be listed under the same file. Since the reconstruction of each wavelength was done independently, the reconstructed map of each wavelength was also available to check. 
-* To check the reconstructed time course of HbO/HbR, one need to manually define a **scout** region and set the **Scout function as "All", **select "**Relative"** in "Time series options > Values". [This tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts) provides all the details about scout manipulation. 
+After around 15 minutes, the reconstruction should be finished. 
+
+Unfold **AvgStderrL Visual(13)** MEM reconstruction results will be showed. To check the reconstruction map, double click the file such as **cMEM sources - HbO** and **cMEM sources - HbO**. Multiple results using different parameters can be listed under the same file. Since the reconstruction of each wavelength was done independently, there is one reconstructed map for each wavelength.
+ 
+To check the reconstructed time course of HbO/HbR, one need to manually define a **scout** region and set the **Scout function** as "All", select **Relative"** in "Time series options > Values". [This tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts) provides all the details about scout manipulation.
+ 
 <img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
-
-* Just for fun, please set the resampled surface as the default cortex and redo the analysis mentioned above. Of course the **Compute Voronoi volume-to-cortex interpolator** and the **Compute head model from fluence **have to be recalculated since the default cortex mesh has been changed. The comparison of the MEM reconstruction using the previous mid-surface (top) and the current one (bottom) is showed below. As one can see, the current one is smoother due the the fact that the mesh is more homogeneous. 
-{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-10-53.png?width=1200}}
 
 ## Optimal montage
 
