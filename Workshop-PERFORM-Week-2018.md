@@ -132,7 +132,7 @@ The provided functional data is already preprocessed. Please refer to [this tuto
 
 <img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height:50px;"/>
 
-The functional view of the protocol should consist of:
+The functional view of the protocol consists of:
    - **VisualTask_BlockDesign**:  contains the raw acquisition data.
    - **VisualTask_BlockDesign_head_proj**: contains raw data that has been projected onto the scalp mesh ("NIRS > Project montage to head mesh").
 
