@@ -51,7 +51,7 @@ Once installed, the location of the CPLEX matlab bindings that are needed for ni
    * **On Mac OS**: `Applications/CPLEX_Studio128/cplex/matlab/x86-64_osx`
    * **On linux** (from the folder where you installed CPLEX studio): `cplex_studio_128/cplex/matlab/x86-64_linux`
  
-Note that the whole CPLEX studio package takes around 700 Gb to download and requires around 3 Gb of drive space for installation. However, if disk space is an issue, one can extract only the matlab bindings needed by nirstorm (less than 25 Mb). To do so, copy the content of the path specified above into eg your `Documents` folder. After that, you can uninstall CPLEX studio.
+Note that the whole CPLEX studio package takes around 700 Mb to download and requires around 3 Gb of drive space for installation. However, if disk space is an issue, one can extract only the matlab bindings needed by nirstorm (less than 25 Mb). To do so, copy the content of the path specified above into eg your `Documents` folder. After that, you can uninstall CPLEX studio.
 
 Finally, add the path to the CPLEX matlab bindings to the matlab path: go to the "Home" tab, click "Set path" (yellow folder icon) then click on "Add with subfolders" and select the folder of the CPLEX matlab bindings.
 
