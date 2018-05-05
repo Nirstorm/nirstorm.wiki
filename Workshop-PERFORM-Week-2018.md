@@ -182,7 +182,7 @@ MNE stands for "Minimum Norm Estimation" and correspond to a basic non-regulariz
 * Select **cMEM** in the **MEM options** panel. Keep most of the parameters by default and set the other parameters as: 
  - Data definition > **Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
  - Data definition > **Baseline > within data > Window**: -5 -0s which defines the baseline window that will be used to calculate the noise covariance matrix.
- - Clustering > **Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If "**Set neighborhood order automatically"**is checked in the previous step, this number will not be considered during MEM computation.
+ - Clustering > **Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If **Set neighborhood order automatically** is checked in the previous step, this number will not be considered during MEM computation.
  - CPU parallel computation is allowed in MEM computation. To do so, click Expert and check Matlab parallel computing and make sure the parallel pool of Matlab is opened. 
 
 After around 15 minutes, the reconstruction should be finished. 
