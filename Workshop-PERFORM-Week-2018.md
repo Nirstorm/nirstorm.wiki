@@ -150,39 +150,48 @@ The functional view of the protocol should consist of:
 
 ### Forward problem
 
-The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set (this is the item ``).
+The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set (this is the item `NIRS head model`).
 
-The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage.
-To go into more details, the head model can be explored channel-wise. Double click **Sensitivites - WL1** and **Sensitivites - WL2**. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So t=101 corresponds to S1D1. With the same logic, t=210 will be used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map will then be empty.
+The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage. Double-click on **Summed sensitivies WL1**.
+
+To go into more details, the head model can be explored channel-wise. Double click on **Sensitivites - WL1** and **Sensitivites - WL2**. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So time=101 corresponds to S1D1. With the same logic, time=210 is used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map is then empty at these positions.
 The following .gif figure shows the summed sensitivity profile of the montage (top) and the sensitivity map of each channel (bottom).
 
 <img src="./images/nirs_tuto_reconstruction_sensitivities.gif" alt="Functional plots" style="height: 150px;"/>
 
 ### Inverse problem
 
-Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, the Maximum Entropy on the Mean (MEM) will be used.
+Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, the **Maximum Entropy on the Mean (MEM)** will be used.
 
-The MEM framework was first proposed by (Amblard et al., 2004) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization (Grova et al., 2006; Chowdhury et al., 2013).  We have adapted, improved and evaluated NIRS reconstruction using MEM. Using realistic simulations and well-controlled finger tapping data, we demonstrated excellent accuracy and stability of DOT using MEM, when recovering the locations of the underlying hemodynamic responses together with their spatial extent along the cortical surface. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM. Note that performing MEM requires the **BEst – "Brain Entropy in space and time" **package which is included in the Nirstorm package. 
+The MEM framework was first proposed by (Amblard et al., 2004) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization (Grova et al., 2006; Chowdhury et al., 2013). Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM.
+This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – "Brain Entropy in space and time" **package which is included in the Nirstorm package, as a fork.
+
+To run the NIRS reconstruction using cMEM: 
 * Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Source reconstruction - cMEM**". 
 
+The parameters of this process are:
+
 **Depth weighting factor for MNE** and **Depth weighting factor for MEM**
-0.5 for wMNE and 0.3 for MEM in most of the cases. If needed, only tune the MEM one to be lower values for deeper regions.
+0.5 for wMNE and 0.3 for MEM in most of the cases. These factors take into account that NIRS measurement have larger sensitivity in the superficial layer and are used to correct for signal sources that may be deeper.  
+MNE stands for "Minimum Norm Estimation" and correspond to a basic non-regularized reconstruction algorithm whose solution is used as a starting point for MEM.  
 
 **Set neighborhood order automatically**. This will automatically define the clustering parameter (neighborhood order) in MEM. Otherwise please make sure to set one in the MEM options panel during next step. 
+ 
 <img src="./images/nirs_tuto_reconstruction_cMEM_parameters.png" alt="cMEM parameters" style="height:150px;"/>
 
-* Select "**cMEM"** in the "**MEM options"** panel. Keep most of the parameters by default and set other parameters as following: 
+* Select **cMEM** in the **MEM options** panel. Keep most of the parameters by default and set the other parameters as: 
  - Data definition > **Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
- - Data definition > **Baseline > within data > Window: **-5-0s which defines the baseline window that will be used to calculate the noise covariance matrix in MEM
- - Clustering > **Neighborhood order**: If "**Set neighborhood order automatically" **is not checked in the previous step, please give a number such as **"8" **for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If "**Set neighborhood order automatically"**is checked in the previous step, this number will not be considered during MEM computation.
- - CPU parallel computation is allowed in MEM computation. To do so, click Expert and check Matlab parallel computing and make sure the parallel pool of Matlab is opened. This could save the time almost # of CPU cluster fold.  
+ - Data definition > **Baseline > within data > Window**: -5 -0s which defines the baseline window that will be used to calculate the noise covariance matrix.
+ - Clustering > **Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If "**Set neighborhood order automatically"**is checked in the previous step, this number will not be considered during MEM computation.
+ - CPU parallel computation is allowed in MEM computation. To do so, click Expert and check Matlab parallel computing and make sure the parallel pool of Matlab is opened. 
 
-* After around 15 minutes, the resonstruction will be finished. Unfold **AvgStderrL Visual(13)** MEM reconstruction results will be showed. To check the reconstruction map, just double click the file such as **"cMEM sources - HbO"** and **"cMEM sources - HbO". **Multiple results using different parameters can be listed under the same file. Since the reconstruction of each wavelength was done independently, the reconstructed map of each wavelength was also available to check. 
-* To check the reconstructed time course of HbO/HbR, one need to manually define a **scout** region and set the **Scout function as "All", **select "**Relative"** in "Time series options > Values". [This tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts) provides all the details about scout manipulation. 
+After around 15 minutes, the reconstruction should be finished. 
+
+Unfold **AvgStderrL Visual(13)** MEM reconstruction results will be showed. To check the reconstruction map, double click the file such as **cMEM sources - HbO** and **cMEM sources - HbO**. Multiple results using different parameters can be listed under the same file. Since the reconstruction of each wavelength was done independently, there is one reconstructed map for each wavelength.
+ 
+To check the reconstructed time course of HbO/HbR, one need to manually define a **scout** region and set the **Scout function** as "All", select **Relative"** in "Time series options > Values". [This tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts) provides all the details about scout manipulation.
+ 
 <img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
-
-* Just for fun, please set the resampled surface as the default cortex and redo the analysis mentioned above. Of course the **Compute Voronoi volume-to-cortex interpolator** and the **Compute head model from fluence **have to be recalculated since the default cortex mesh has been changed. The comparison of the MEM reconstruction using the previous mid-surface (top) and the current one (bottom) is showed below. As one can see, the current one is smoother due the the fact that the mesh is more homogeneous. 
-{{..\Figure_NIRS_Reconstruction\Screenshot from 2018-04-03 16-10-53.png?width=1200}}
 
 ## Optimal montage
 
