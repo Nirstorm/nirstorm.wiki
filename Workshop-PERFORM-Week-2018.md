@@ -223,6 +223,7 @@ Click "Ok". After less than 10  minutes, the reconstruction should be finished.
 Unfold **AvgStderrL Visual(13)** to show the MEM reconstruction results. To review the reconstructed maps, double click on the files **cMEM sources - HbO** and **cMEM sources - HbR**.  
 To show the reconstructed time courses of HbO/HbR, one need to define a region where to extract these time courses.    
 Switch to the "scout" tab in the view control panel. Then click on the scout "Visual". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
+
 <img src="./images/nirs_tuto_reconstruction_cMEM_scout_panel.png" alt="cMEM scout panel" />
 
 By repeating the same process for both HbO and HbR, results should look like:
@@ -230,10 +231,6 @@ By repeating the same process for both HbO and HbR, results should look like:
 <img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
 
 ## Optimal montage
-
-**TODO**: add export of coordinate file. Mention that is works well with brainsight neurovigation system 
-
-### Introduction
 
 This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across  head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
  
