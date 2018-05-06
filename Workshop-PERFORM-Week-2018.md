@@ -211,7 +211,7 @@ The parameters of this process are:
  
 Clicking on "Run" opens another parameter panel:
 
-<img src="./images/nirs_tuto_reconstruction_cMEM_parameters.png" alt="cMEM parameters" style="height:150px;"/>
+<img src="./images/nirs_tuto_reconstruction_cMEM_parameters0.png" alt="cMEM parameters" style="height:150px;"/>
 
 * Select **cMEM** in the **MEM options** panel. Keep most of the parameters by default and set the other parameters as: 
  - **Data definition > Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
