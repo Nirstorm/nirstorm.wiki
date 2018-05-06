@@ -158,7 +158,7 @@ The anatomy view should look like:
 
 #### Pre-processed functional data
 
-The provided functional data is already preprocessed. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) for details on how to perform pre-processings.
+The provided functional data is already preprocessed. Preprocessings were similar to the previous tutorial on channel-space analysis, except for the Modified Beer-Lambert Law (MBLL). The MBLL was here applied only partially without taking into account for the light path length correction. Indeed the cortical reconstruction process will take care of it, by explicitly modeling the light path through the head layers.
 
 <img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height:50px;"/>
 
@@ -167,7 +167,7 @@ The functional view of the protocol consists of:
    - **VisualTask_BlockDesign_head_proj**: contains raw data that has been projected onto the scalp mesh ("NIRS > Project montage to head mesh").
 
      Due to digitization and segmentation errors, optode positions may not match the scalp mesh. To fix this issue, they were projected to their nearest vertex on the scalp mesh.   
-     **VisualTask_BlockDesign_head_proj**: contains pre-porcessed data: 
+     **VisualTask_BlockDesign_head_proj**: contains pre-processed data: 
 	 - _NIRS-BRS channels (48)_: NIRS channel file 
 	 - _NIRS data_: imported raw NIRS data 
 	 - _NIRS data | IIP-filtered(0.005-0.5Hz)_: band-pass filtered raw data in between 0.005 and 0.5 Hz. This process should have removed any low frequency drift.
