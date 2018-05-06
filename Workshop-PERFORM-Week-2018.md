@@ -1,4 +1,5 @@
 Outline:
+- [[Requirements|Workshop-PERFORM-Week-2018#requirements]]
 - [[Setup|Workshop-PERFORM-Week-2018#setup]]
     * [[Matlab|Workshop-PERFORM-Week-2018#matlab]]
     * [[Brainstorm|Workshop-PERFORM-Week-2018#brainstorm]]
