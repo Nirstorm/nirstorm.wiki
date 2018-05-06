@@ -59,7 +59,7 @@ If you cannot get a working version of CPLEX, let us know during the workshop an
 
 ## Nirstorm
 
-Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version.
+Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version. Click on "Source code (zip)" in the Asset section.
 
 Uncompress the archive in the folder of your choice, eg your `Documents` folder. Then change the matlab directory to the folder where you uncrompressed the archive, eg `Documents/nirstorm-0.4`. **Make sure brainstorm is running** and run the following command in the matlab prompt:
 ```
