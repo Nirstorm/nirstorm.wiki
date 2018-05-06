@@ -18,7 +18,7 @@ Outline:
 * **Disk space**: the full installation with dependencies and sample data should take no more than **4Gb**. Some space can be freed by cleaning the CPLEX dependency (saves ~3Gb).
 * **Matlab**: version **> R2015b** is recommended.  
   The matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction. If you don't have it, you may skip this step in the first tutorial. The provided data do not contain too much movement.
-* Please complete the following [[Setup|Workshop-PERFORM-Week-2018#setup]] section **before attending the workshop**.
+* **Before attending the workshop**: Please complete the following [[Setup|Workshop-PERFORM-Week-2018#setup]] section .
 
 # Setup
 
