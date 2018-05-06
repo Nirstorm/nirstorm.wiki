@@ -44,7 +44,7 @@ Alternatively, connect a standard external mouse with two buttons. Some Apple po
 
 ## CPLEX
 
-CPLEX is a set of tools to perform functional optimization edited by IBM. It is used here to solve the integer programming problem within the optimal montage computation.  
+CPLEX is a set of tools to perform functional optimization edited by IBM. It is used here to solve the integer programming problem during the optimal montage computation (last tutorial of this workshop).  
 For license concern, we cannot bundle the CPLEX library within nirstorm. One can purchase a **free** copy of CPLEX if they are students or academics. To do so, [register on the IBM website](https://ibm.onthehub.com/WebStore/Account/VerifyEmailDomain.aspx). It will ask for your institutional information. Then from this [page](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex), get the version of CPLEX that corresponds to your status (student or faculty) and system configuration.
 Once installed, the location of the CPLEX matlab bindings that are needed for nirstorm depends on your system:
    * **On windows**: `C:\Program Files\IBM\ILOG\CPLEX_Studio128\cplex\matlab\x64_win64` 
