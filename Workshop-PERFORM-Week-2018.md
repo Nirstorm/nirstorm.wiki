@@ -1,33 +1,38 @@
 Outline:
-- [[Setup|Workshop-PERFORM-Week-2018#Setup]]
-    * [[Matlab|Workshop-PERFORM-Week-2018#Matlab]]
-    * [[Brainstorm|Workshop-PERFORM-Week-2018#Brainstorm]]
-    * [[IBM CPLEX|Workshop-PERFORM-Week-2018#CPLEX]]
-    * [[Nirstorm|Workshop-PERFORM-Week-2018#Nirstorm]]
+- [[Requirements|Workshop-PERFORM-Week-2018#requirements]]
+- [[Setup|Workshop-PERFORM-Week-2018#setup]]
+    * [[Matlab|Workshop-PERFORM-Week-2018#matlab]]
+    * [[Brainstorm|Workshop-PERFORM-Week-2018#brainstorm]]
+    * [[IBM CPLEX|Workshop-PERFORM-Week-2018#cplex]]
+    * [[Nirstorm|Workshop-PERFORM-Week-2018#nirstorm]]
     * [[Data set download and checks|Workshop-PERFORM-Week-2018#download-data-sets-and-check-installation]]
-- [[Tutorials|Workshop-PERFORM-Week-2018#Tutorials]]
+- [[Tutorials|Workshop-PERFORM-Week-2018#tutorials]]
     * [[Channel-space extraction of a motor response|Workshop-PERFORM-Week-2018#channel-space-analysis-extraction-of-the-motor-response]]
     * [[Cortical reconstruction of visually-induced activity|Workshop-PERFORM-Week-2018#cortical-reconstruction-using-cmem]]
     * [[Optimal arrangement of optodes on the scalp|Workshop-PERFORM-Week-2018#optimal-montage]]
 
+# Requirements 
+
+* **Hardware**: a basic recent laptop should be fine.
+* **An internet connection**. A dedicated wifi connection will be available on site for the participants of the workshop.
+* **Operating system**: linux, windows or Mac OS. Everything should work on all systems though we recommend to use linux since more tests have been done with it.
+* **Disk space**: the full installation with dependencies and sample data should take no more than **4Gb**. Some space can be freed by cleaning the CPLEX dependency (saves ~3Gb).
+* **Matlab**: version **> R2015b** is recommended.  
+  The matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction. If you don't have it, you may skip this step in the first tutorial. The provided data do not contain too much movement.
+* **Before attending the workshop**: Please complete the following [[Setup|Workshop-PERFORM-Week-2018#setup]] section .
+
 # Setup
-
-## Matlab
-
-Having a version of matlab at least R2015b is recommended.
-
-The matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction.
 
 ## Brainstorm
 
-If Brainstorm is already installed, please update to the latest version (Menu bar: Update > Update Brainstorm).
+If Brainstorm is already installed, update to the latest version (Menu bar: Update > Update Brainstorm).
 
 For a new installation, Brainstorm requires a user to be registered in order to download it. This allows their development team to track their usage. You can proceed with the [registration at this page](http://neuroimage.usc.edu/bst/register.php).
 
-Then use the newly created account to download the latest version of brainstorm [here](http://neuroimage.usc.edu/bst/download.php). On this page under "Software", download the archive named like "brainstorm_180501.zip". 
+Then use the newly created account to download the latest version of brainstorm [here](http://neuroimage.usc.edu/bst/download.php). On this page under "Software", download the archive named like "brainstorm_180501.zip" (~60Mb). 
 
-Uncompress this archive to a folder of your choice on your local drive, eg your `Documents` folder. Then run matlab and **change the current directory of matlab to the one where the archive was uncompressed**. This can be done either via the folder selector or by a command like (replace `<current user>` with your actual user name):
-   * **Windows**: `cd C:\Users\<current user>\Documents\`   °
+Uncompress this archive to a folder of your choice on your local drive, eg your `Documents` folder. Then run matlab and **change the current directory of matlab to the one where the archive was uncompressed**. This can be done either via the folder selector or by a command (replace `<current user>` with your actual user name):
+   * **Windows**: `cd C:\Users\<current user>\Documents\` 
    * **Mac OS**: `cd /Users/<current user>/Documents/`
    * **Linux**: `cd /home/<current user>/Documents/`
 
@@ -37,27 +42,29 @@ For the first time it runs, brainstorm asks to specify a database folder. This w
 
 Note: you can avoid having to change to the brainstorm directory every time. To do so, while **brainstorm is running**, go to the "Home" tab of matlab then "Set path". There click on "Save" and "Close". Now you're able to run `brainstorm` without changing to the installation directory every time.
 
-No prior knowledge of brainstorm is mandatory for the current workshop session who should cover the basics. However, if one wishes to get familiar with brainstorm features, we refer to the [brainstorm introduction page](http://neuroimage.usc.edu/brainstorm/Introduction).
+No prior knowledge of brainstorm is mandatory for the current workshop session which should cover the basics. However, if one wishes to get familiar with brainstorm features, we refer to the [brainstorm introduction page](http://neuroimage.usc.edu/brainstorm/Introduction).
 
 **Important for mac users:** If the right-click doesn't work anywhere in the Brainstorm interface and you cannot get to see the popup menus in the database explorer, try to change the configuration of your trackpad in the system preferences and enable left-click.
 Alternatively, connect a standard external mouse with two buttons. Some Apple pointing devices do not interact very well with Java/Matlab.
 
 ## CPLEX
 
-CPLEX is a set of tools to perform functional optimization edited by IBM. It is used here to solve the integer programming problem within the optimal montage computation.  
-For license concern, we cannot bundle the CPLEX library within nirstorm. One can purchase a **free** copy of CPLEX if they are students or academics. To do so, [register on the IBM website](https://ibm.onthehub.com/WebStore/Account/VerifyEmailDomain.aspx). It will ask for your institutional information. Then from this [page](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex), get the version of CPLEX that corresponds to your status (student or faculty) and system configuration.
+CPLEX is a set of tools to perform functional optimization edited by IBM. It is used here to solve the integer programming problem during the optimal montage computation (last tutorial of this workshop).  
+For license concern, we cannot bundle the CPLEX library within nirstorm. One can purchase a **free** copy of CPLEX if they are students or academics. To do so, got to the [IBM webstore](https://ibm.onthehub.com/WebStore/ProductsByMajorVersionList.aspx?cmi_cs=1&cmi_mnuMain=445a8b3f-5765-e611-9420-b8ca3a5db7a1) and click on "register" at the top right. It will ask for your institutional information. Then from this [page](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex), get the version of CPLEX that corresponds to your status (student or faculty) and system configuration.
 Once installed, the location of the CPLEX matlab bindings that are needed for nirstorm depends on your system:
    * **On windows**: `C:\Program Files\IBM\ILOG\CPLEX_Studio128\cplex\matlab\x64_win64` 
    * **On Mac OS**: `Applications/CPLEX_Studio128/cplex/matlab/x86-64_osx`
    * **On linux** (from the folder where you installed CPLEX studio): `cplex_studio_128/cplex/matlab/x86-64_linux`
  
-Note that the whole CPLEX studio package takes around 700 Gb to download and requires around 3 Gb of drive space for installation. However, if disk space is an issue, one can extract only the matlab bindings needed by nirstorm (less than 25 Mb). To do so, copy the content of the path specified above into eg your `Documents` folder. After that, you can uninstall CPLEX studio.
+Note that the whole CPLEX studio package takes around 700 Mb to download and requires around 3 Gb of drive space for installation. However, if disk space is an issue, one can extract only the matlab bindings needed by nirstorm (less than 25 Mb). To do so, copy the content of the path specified above into eg your `Documents` folder. After that, you can uninstall CPLEX studio.
 
-Finally, add the path to the CPLEX matlab bindings to the matlab path: go to the "Home" tab, click "Set path" (yellow folder icon) then click on "Add with subfolders" and select the folder of the CPLEX matlab bindings.
+Finally, **add the path to the CPLEX matlab bindings to the matlab path**: go to the "Home" tab, click "Set path" (yellow folder icon) then click on "Add with subfolders" and select the folder of the CPLEX matlab bindings.
+
+If you cannot get a working version of CPLEX, let us know during the workshop and we'll try to help you.
 
 ## Nirstorm
 
-Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version.
+Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version. Click on "Source code (zip)" in the Asset section.
 
 Uncompress the archive in the folder of your choice, eg your `Documents` folder. Then change the matlab directory to the folder where you uncrompressed the archive, eg `Documents/nirstorm-0.4`. **Make sure brainstorm is running** and run the following command in the matlab prompt:
 ```
@@ -68,17 +75,25 @@ This will install all nirstorm processes into brainstorm.
 
 ## Download data sets and check installation
 
-A dedicated process will take care of downloading all sample data sets required for the tutorials covered during the workshop. It will also download a modified version of the Colin27 template as well as data needed to compute NIRS optical features on this template.
+All data required for this session are regrouped in an archive of **~500 Mb**. The total disk space required after data download and installation is **~900Mb**. The size is quite large because of optical data which are required for the computation of optimal montages.
 
-In the main panel of brainstorm, click on "Run" in the lower left corner.
-Then click on the small wheel in the window that popped up and select "NIRS > Workshop PERFORM 2018".
+Download [Nirstorm_workshop_PERFORM_2018.zip](http://thomasvincent.xyz/nst_data/Nirstorm_workshop_PERFORM_2018.zip) and uncompress it to eg your `Document` folder. You should obtain a sub-folder named `Nirstorm_workshop_PERFORM_2018`.
+It contains:
+* a motor sample data set (for the channel-space analysis tutorial)
+* a visual sample data set (for the cortical reconstruction tutorial)
+* a modified version of the Colin27 template (for the optimal montage tutorial)
+* optical data specific to the Colin27 template (for the optimal montage tutorial)
+
+Once data is extracted, you may delete the archive.
+
+A dedicated process will take care of checking downloads, installing template data and performing some configuration checks.  
+In the main panel of brainstorm, click on "Run" in the lower left corner. Then click on the small wheel in the window that popped up and select "NIRS > Workshop PERFORM 2018".
 This will display the following panel:
 
-<img src="./images/setup_workshop_perform2018.png" alt="Workshope setup"/>
+<img src="./images/setup_workshop_perform2018.png" alt="Workshop setup"/>
 
-where  **root download directory**: if the folder on your local drive where to store the downloaded sample data. You can choose any location that suits you, eg your `Documents` folder. In the selected directory, the process will create a sub-folder named `Nirstorm_workshop_PERFORM_2018`.
-  
-Click on "Run". The process should download all data sets and perform some checks about the installation. 
+for  **workshop directory** select the folder `Nirstorm_workshop_PERFORM_2018` that you obtained from the downloaded archive.  
+Click on "Run". The process will check data files, install Colin27 template and fluence data into brainstorm data folders.
 
 # Tutorials
 
@@ -89,6 +104,8 @@ Click on "Run". The process should download all data sets and perform some check
 Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping#Import_anatomy) in the channel space. This link points directly to the data importation section and skips the first parts. You don't need to follow the setup sections of this tutorial since all details should have been covered previously in the current wiki page.
 
 **Important:** you will find the data set required required for this tutorial in the downloaded sample data folder:  `Nirstorm_workshop_PERFORM_2018/channel_space_analysis/sample_nirs`. 
+
+**Note:** if you don't have the matlab Curve Fitting Toolbox, skip the motion correction step.
 
 ## Cortical reconstruction using cMEM
 
@@ -124,7 +141,7 @@ The anatomy view should look like:
 
 <img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height:50px;"/>
 
-** Verify that the default MRI, head mesh and cortical surface are the same as in this snapshot**
+**Verify that the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
 #### Pre-processed functional data
 
@@ -132,7 +149,7 @@ The provided functional data is already preprocessed. Please refer to [this tuto
 
 <img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height:50px;"/>
 
-The functional view of the protocol should consist of:
+The functional view of the protocol consists of:
    - **VisualTask_BlockDesign**:  contains the raw acquisition data.
    - **VisualTask_BlockDesign_head_proj**: contains raw data that has been projected onto the scalp mesh ("NIRS > Project montage to head mesh").
 
@@ -164,10 +181,10 @@ The following .gif figure shows the summed sensitivity profile of the montage (t
 Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, the **Maximum Entropy on the Mean (MEM)** will be used.
 
 The MEM framework was first proposed by (Amblard et al., 2004) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization (Grova et al., 2006; Chowdhury et al., 2013). Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM.
-This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – "Brain Entropy in space and time" **package which is included in the Nirstorm package, as a fork.
+This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – Brain Entropy in space and time** package which is included in the Nirstorm package, as a fork.
 
 To run the NIRS reconstruction using cMEM: 
-* Drag and drop "**AvgStderr Visual (13)**" into the process field and press "Run". In the process menu, select "NIRS > **Source reconstruction - cMEM**". 
+* Drag and drop **AvgStderr Visual (13)** into the process field and press "Run". In the process menu, select NIRS > **Source reconstruction - cMEM**. 
 
 The parameters of this process are:
 
@@ -182,7 +199,7 @@ MNE stands for "Minimum Norm Estimation" and correspond to a basic non-regulariz
 * Select **cMEM** in the **MEM options** panel. Keep most of the parameters by default and set the other parameters as: 
  - Data definition > **Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
  - Data definition > **Baseline > within data > Window**: -5 -0s which defines the baseline window that will be used to calculate the noise covariance matrix.
- - Clustering > **Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If "**Set neighborhood order automatically"**is checked in the previous step, this number will not be considered during MEM computation.
+ - Clustering > **Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If **Set neighborhood order automatically** is checked in the previous step, this number will not be considered during MEM computation.
  - CPU parallel computation is allowed in MEM computation. To do so, click Expert and check Matlab parallel computing and make sure the parallel pool of Matlab is opened. 
 
 After around 15 minutes, the reconstruction should be finished. 
@@ -195,5 +212,133 @@ To check the reconstructed time course of HbO/HbR, one need to manually define a
 
 ## Optimal montage
 
-- Follow the tutorial on [optimal montage](https://github.com/Nirstorm/nirstorm/wiki/Optimal-montage).
+**TODO**: add export of coordinate file. Mention that is works well with brainsight neurovigation system 
+
+### Introduction
+
+This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across  head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
+ 
+Here, the computation of the optimal NIRS montage consists here of finding the set of optode coordinates whose **sensitivity to a predefined region of interest is maximized**.
+
+To achieve this, this process requires:
+* an antomical MRI,
+* pre-computed fluence data,
+* a target ROI, either on the cortex or on the scalp.
+
+For ease of configuration, the current tutorial relies on the Colin27 template adapted to NIRS (included in the workshop sample data). Indeed, fluence maps have already been pre-computed for this anatomy so that one can directly run the optimal montage process without going through the forward model computation. However, the most accurate results are obtained when using the subject-specific MRI. The current procedure can be straightforwardly transposed to any MRI.   
+
+Note that fluence data available in the downloaded sample data cover only the region of interest considered here. It amounts to around 1/10th of the head and data takes ~500Mb. In order not to have to download the whole head data (~6 Gb), nirstorm provides an on-demand fluence download system (specifically for the Colin27 template). 
+It will download only the fluence data required to cover the considered region, if they are not already available on the local drive (in `BRAINSTORM_USER_DIR/defaults/nirstorm/fluence/MRI__Colin27_4NIRS`).
+
+### Setup
+
+ * Create a new subject, called "Subject_OM"
+ * Go to the anatomy view, right-click on Subject_OM and select "Use template > Colin27_4NIRS"
+
+<img src="./images/OM_data_anatomy_view.png" alt="Data view" />
+
+### ROI definition
+
+For ease of reproducibility, the ROI definition is atlas-based. However, one can define its own ROI but building a [custom cortical scout](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts). 
+
+The first step is to define the scout which represents the region of interest on which the sensitivity of the montage will be optimized. Follow these steps:
+
+  * Open the **mid** cortical mesh by double-clicking on it in the anatomical view of Subject_OM
+  * Select the scout panel and use the drop-down menu to show the Destrieux atlas
+  * Select the scout defining the bottom of the frontopolar gyrus, labeled "RPF G_and_S_transv_frontopol".
+  * Click on "Scout > export to matlab" and name it "scout_frontal"
+  * Use the drop-down menu to show "User scouts"
+  * Click on "Scout > Import" from matlab and select "scout_frontal"
+  * Click on "Scout > Rename" and set the scout name to "scout_OM"
+
+This ROI scout should end-up in the user-specific atlas "User scouts".
+
+**ADD SNAPSHOT**
+
+### Compute the optimal montage
+
+The optimal montage works by searching for the best possible layout of optode pairings withing a given region on the head mesh (search space). Each vertex in this region is a candidate holder on which an optode (source or detector) can be placed.
+A montage is the best if it maximizes the optical sensitivity over a pre-defined cortical region of interest.
+
+Here, to avoid the explicit definition of the head region (search space), we will use the process "Compute optimal from cortex" which constructs the head scout by projecting the target cortical scout onto the head mesh. Alternatively, note that the head scout could be given explicitly while using the process "Compute optimal from head".
+
+Without using any data, click on RUN (bottom left of the main brainstorm panel). Select the process "NIRS > Compute optimal montage from cortex".
+Here are the process parameters to fill in, along with some explanation about them:
+
+<img src="./images/OM_process_parameters_demo.png" alt="OM parameters" style="height: 400px;"/>
+
+  * **Extent of cortex-to-scalp projection**: 3 cm
+
+    This is the maximum distance used to project the cortical scout onto the head mesh to create the head scout (search space). More precisely, a head vertex will be part of the projected head scout if it is at most 3 cm away from the closest vertex in the cortical scout.
+
+  * **Cortical scout (target ROI)**: Subject1 > User scouts > scout_OM
+
+    It defines the target ROI on which the sensitivity is optimized.  
+    **The selector is experimental**. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to:
+         1) Reset process options (see snapshot below)
+         2) Enter `panel_process_select('ParseProcessFolder',1)` in the matlab prompt, 
+         3) restart brainstorm (if the two above did not work).
+
+    <img src="./images/OM_reset_process_options.png" alt="reset process options" style="height: 200px;"/>
+
+    **TODO** PR for brainstorm menu item to reload processes (shortcut to  `panel_process_select('ParseProcessFolder',1)`
+
+    Then restart the process again.
+
+ * **Output condition name**: Optimal_Montage_frontal
+   
+   The name of the condition (output functional folder) which will contain the computed montage.
+
+ * **Wavelength (nm)**: 685
+ 
+   The wavelength of the fluence to load and which will be used to compute the optical sensitivity to the target cortical ROI. Note that optimal montages vary only very slightly across wavelengths. Hence we don't need to use the two actual wavelengths used during acquisitions. This saves some computation time!
+
+  * **Number of sources**: 4
+
+    Maximal number of sources in the optimal montage. The actual number in the resulting montage may be lower. 
+
+  * **Number of detectors**: 8
+    
+    Maximal number of detectors in the optimal montage. The actual number in the resulting montage may be lower.
+   
+  * **Number of adjacent**: 2
+   
+    Minimal number of detectors that must be seen by any given source.
+
+  * **Range of optodes distance**: 20 - 40 mm
+
+    Minimal and maximal distance between two optodes (source or detector). This applies to source-source, detector-dectector and source-detector distances.
+
+### Process execution
+
+In short the optimal montage computations comprises the following steps with their typical execution time in brackets:
+
+   * **Mesh and anatomy loading** [< 5 sec]
+   * **Loading of fluence files** [< 2 min]
+   
+     Fluence files will be first searched for in the folder .brainstorm/default/nirstorm/fluence.
+     If not available, they will be requested from the resource specified previously (online here).
+   
+   * **Computation of the weight table (summed sensitivities)** [< 3 min]
+
+     For every candidate pair, the sensitivity is computed by summation of the normalized fluence products over the cortical target ROI.
+     This is done only for pairs fulfilling the distance constraints.
+
+   * **Linear mixed integer optimization using CPLEX** [< 5 min]   
+
+     This is the main optimization procedure. It explores the search space and iteratively optimizes the combination of optode pairings while guaranteeing model constraints.
+
+   * **Output saving** [< 5 sec] 
+ 
+### Results
+
+** ADD SNAPSHOT **
+
+### To go further
+
+Here is an example of optimal montage with a larger region: the right precentral gyrus.
+
+<img src="./images/OM_cortical_roi_Desikian_precentral_right.png" alt="Cortical scout" style="height: 400px;"/>
+
+![cortical scout](./images/OM_demo_result_precentral_top_view.png) ![cortical scout](./images/OM_demo_result_precentral_side_view.png)
 
