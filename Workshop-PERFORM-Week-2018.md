@@ -10,13 +10,17 @@ Outline:
     * [[Cortical reconstruction of visually-induced activity|Workshop-PERFORM-Week-2018#cortical-reconstruction-using-cmem]]
     * [[Optimal arrangement of optodes on the scalp|Workshop-PERFORM-Week-2018#optimal-montage]]
 
+# Requirements 
+
+* **Hardware**: a basic recent laptop should be fine.
+* **An internet connection**. A dedicated wifi connection will be available on site for the participants of the workshop.
+* **Operating system**: linux, windows or Mac OS. Everything should work on all systems though we recommend to use linux since more tests have been done with it.
+* **Disk space**: the full installation with dependencies and sample data should take no more than **4Gb**. Some space can be freed by cleaning the CPLEX dependency (saves ~3Gb).
+* **Matlab**!: version **> R2015b** is recommended.  
+  The matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction. If you don't have it, you may skip this step in the first tutorial. The provided data do not contain too much movement.
+* Please complete the following "Setup" section **before attending the workshop**.
+
 # Setup
-
-## Matlab
-
-Having a version of matlab at least R2015b is recommended.
-
-The matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction. If you don't have it, you may skip this step in the first tutorial. The provided data do not contain too much movement.
 
 ## Brainstorm
 
