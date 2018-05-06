@@ -285,12 +285,11 @@ Here are the process parameters to fill in, along with some explanation about th
 
 <img src="./images/OM_process_parameters_demo.png" alt="OM parameters" style="height: 400px;"/>
 
-  * **Extent of cortex-to-scalp projection**: 3 cm
+  * **Extent of cortex-to-scalp projection**: 3 cm  
+    This is the maximum distance used to project the cortical scout onto the head mesh to create the head scout (search space). More precisely, a head vertex will be part of the projected head scout if it is at most 3 cm away from the closest vertex in the cortical scout.  
+    Make sure to use an extent of **3 cm** since this value has to be consistent with the installed fluence files. 
 
-    This is the maximum distance used to project the cortical scout onto the head mesh to create the head scout (search space). More precisely, a head vertex will be part of the projected head scout if it is at most 3 cm away from the closest vertex in the cortical scout.
-
-  * **Cortical scout (target ROI)**: Subject1 > User scouts > scout_OM
-
+  * **Cortical scout (target ROI)**: Subject1 > User scouts > scout_OM  
     It defines the target ROI on which the sensitivity is optimized.  
     **The selector is experimental**. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to:
          1) Reset process options (see snapshot below)
@@ -303,28 +302,25 @@ Here are the process parameters to fill in, along with some explanation about th
 
     Then restart the process again.
 
- * **Output condition name**: Optimal_Montage_frontal
-   
+ * **Output condition name**: Optimal_Montage_frontal  
    The name of the condition (output functional folder) which will contain the computed montage.
 
- * **Wavelength (nm)**: 685
- 
+ * **Wavelength (nm)**: 685  
    The wavelength of the fluence to load and which will be used to compute the optical sensitivity to the target cortical ROI. Note that optimal montages vary only very slightly across wavelengths. Hence we don't need to use the two actual wavelengths used during acquisitions. This saves some computation time!
 
-  * **Number of sources**: 4
+ * **Fluence Data Source (URL or path)**: leave default value  
+   Fluence data have already been installed during setup so there is no need to specify a data source here.  
 
+ * **Number of sources**: 4  
     Maximal number of sources in the optimal montage. The actual number in the resulting montage may be lower. 
 
-  * **Number of detectors**: 8
-    
+ * **Number of detectors**: 8  
     Maximal number of detectors in the optimal montage. The actual number in the resulting montage may be lower.
    
-  * **Number of adjacent**: 2
-   
+ * **Number of adjacent**: 2  
     Minimal number of detectors that must be seen by any given source.
 
-  * **Range of optodes distance**: 20 - 40 mm
-
+ * **Range of optodes distance**: 20 - 40 mm  
     Minimal and maximal distance between two optodes (source or detector). This applies to source-source, detector-dectector and source-detector distances.
 
 ### Process execution
@@ -350,6 +346,12 @@ The optimal montage computations comprises the following steps with their typica
  
 ### Results
 
+Switch to the funtional tab of Subject_OM.
+
+Under the newly created folder "Optimal_Montage_frontal", double click on "NIRS-BRS channels (19)". This will display the optimal montage along with some scalp regions. Ignore these regions for now.  
+In the view control panel, switch the "Surface" tab, click on the "+" icon in the top right and select "cortex".
+This will show the cortical mesh with the target frontopolar ROI for which the montage was optimized:
+ 
 <img src="./images/OM_result_frontopolar.png" alt="OM result on frontopolar ROI" />
 
 ### To go further
