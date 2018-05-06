@@ -87,7 +87,7 @@ It contains:
 Once data is extracted, you may delete the archive.
 
 A dedicated process will take care of checking downloads, installing template data and performing some configuration checks.  
-In the main panel of brainstorm, click on "Run" in the lower left corner. Then click on the small wheel in the window that popped up.
+In the main panel of brainstorm, click on "Run" in the lower left corner. Then click on the small wheel at the top left of the window that popped up.
 
 <img src="./images/brainstorm_pipeline_process_select_wheel.png" alt="process selection"/>
 
