@@ -258,9 +258,8 @@ It will download only the fluence data required to cover the considered region, 
 
 ### ROI definition
 
-For ease of reproducibility, the ROI definition is atlas-based. However, one can define its own ROI but building a [custom cortical scout](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts). 
-
-The first step is to define the scout which represents the region of interest on which the sensitivity of the montage will be optimized. Follow these steps:
+For ease of reproducibility, the ROI definition is atlas-based.
+To define the scout which represents this region of interest on which the sensitivity of the montage will be optimized, follow these steps:
 
   * Open the **mid** cortical mesh by double-clicking on it in the anatomical view of Subject_OM
   * Select the scout panel and use the drop-down menu to show the Destrieux atlas
@@ -272,7 +271,7 @@ The first step is to define the scout which represents the region of interest on
 
 This ROI scout should end-up in the user-specific atlas "User scouts".
 
-**ADD SNAPSHOT**
+<img src="./images/OM_cortical_roi_scout_Destrieux_frontopolar.png" alt="OM scout" />
 
 ### Compute the optimal montage
 
