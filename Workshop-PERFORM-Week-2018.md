@@ -329,10 +329,10 @@ Here are the process parameters to fill in, along with some explanation about th
 
 ### Process execution
 
-In short the optimal montage computations comprises the following steps with their typical execution time in brackets:
+The optimal montage computations comprises the following steps with their typical execution time in brackets:
 
-   * **Mesh and anatomy loading** [< 5 sec]
-   * **Loading of fluence files** [< 2 min]
+   * **Mesh and anatomy loading** [< 10 sec]
+   * **Loading of fluence files** [< 1 min]
    
      Fluence files will be first searched for in the folder .brainstorm/default/nirstorm/fluence.
      If not available, they will be requested from the resource specified previously (online here).
@@ -342,7 +342,7 @@ In short the optimal montage computations comprises the following steps with the
      For every candidate pair, the sensitivity is computed by summation of the normalized fluence products over the cortical target ROI.
      This is done only for pairs fulfilling the distance constraints.
 
-   * **Linear mixed integer optimization using CPLEX** [< 5 min]   
+   * **Linear mixed integer optimization using CPLEX** [~ 5 min]   
 
      This is the main optimization procedure. It explores the search space and iteratively optimizes the combination of optode pairings while guaranteeing model constraints.
 
@@ -350,7 +350,7 @@ In short the optimal montage computations comprises the following steps with the
  
 ### Results
 
-** ADD SNAPSHOT **
+<img src="./images/OM_result_frontopolar.png" alt="OM result on frontopolar ROI" />
 
 ### To go further
 
