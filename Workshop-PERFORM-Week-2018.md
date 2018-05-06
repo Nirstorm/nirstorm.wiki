@@ -136,7 +136,7 @@ A complete data set with already pre-processed signals was downloaded in the sam
 
 * To load this data into brainstorm, from the menu of the Brainstorm main panel:
 
-  **File**  > **Load protocol** > **Load from zip file** > Select the downloaded protocol file: `Nirstorm_workshop_PERFORM_2018/cortical_reconstruction/protocol_nirs_reconstruction.zip`
+  **File**  > **Load protocol** > **Import subject from zip** and select the downloaded protocol file: `Nirstorm_workshop_PERFORM_2018/cortical_reconstruction/protocol_nirs_reconstruction.zip`
 
 ### Anatomy
 
