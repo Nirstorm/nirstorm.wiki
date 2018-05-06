@@ -348,7 +348,8 @@ The optimal montage computations comprises the following steps with their typica
 
 Switch to the funtional tab of Subject_OM.
 
-Under the newly created folder "Optimal_Montage_frontal", double click on "NIRS-BRS channels (19)". This will display the optimal montage along with some scalp regions. Ignore these regions for now.  
+Under the newly created folder "Optimal_Montage_frontal", double click on "**NIRS-BRS channels (19)**". This will display the optimal montage along with some scalp regions. Ignore these regions for now.  
+
 In the view control panel, switch the "Surface" tab, click on the "+" icon in the top right and select "cortex".
 This will show the cortical mesh with the target frontopolar ROI for which the montage was optimized:
  
