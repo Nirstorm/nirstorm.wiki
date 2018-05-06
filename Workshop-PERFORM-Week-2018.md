@@ -138,9 +138,11 @@ A complete data set with already pre-processed signals was downloaded in the sam
 
   **File**  > **Load protocol** > **Import subject from zip** and select the downloaded protocol file: `Nirstorm_workshop_PERFORM_2018/cortical_reconstruction/protocol_nirs_reconstruction.zip`
 
+  This will create the subject "Subject_Reconstruction" in the current protocol.
+
 ### Anatomy
 
-Switch to the "anatomy" view of the protocol. The anatomy data of subject **Demo** consists of:
+Switch to the "anatomy" view of the protocol. The anatomy data of subject **Subject_Reconstruction** mainly consists of:
    - **MRI**: 3T MRI image of the subject
    - **Segmentation_5tissues**: anatomical segmentation performed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) tissues types contains scalp (labeled as 1), skull (labeled as 2), CSF (labeled as 3), gray matter (labeled as 4) and white matter (labeled as 5). In general, one could use segmentations calculated by other software. Note that the segmentation file was imported into Brainstorm as an MRI file, please make sure the label values are correct by double clicking on the segmentation file and reviewing using the tool MRIViewer of Brainstorm. 
    - **Voronoi interpolator for MRI onto mid**: interpolators to project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. It has been computed using the nirstorm process "Compute Voronoi volume-to-cortex interpolator".
