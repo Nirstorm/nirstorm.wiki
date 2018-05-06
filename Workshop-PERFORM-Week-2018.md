@@ -220,9 +220,15 @@ Clicking on "Run" opens another parameter panel:
 
 Click "Ok". After less than 10  minutes, the reconstruction should be finished. 
 
-Unfold **AvgStderrL Visual(13)** to show the MEM reconstruction results. To review the reconstructed maps, double click the file such as **cMEM sources - HbO** and **cMEM sources - HbR**.
+Unfold **AvgStderrL Visual(13)** to show the MEM reconstruction results. To review the reconstructed maps, double click on the files **cMEM sources - HbO** and **cMEM sources - HbR**.  
+To show the reconstructed time courses of HbO/HbR, one need to define a region where to extract these time courses.
+
+<img src="./images/nirs_tuto_reconstruction_cMEM_scout_panel.png" alt="cMEM scout panel" />
+  
+Switch to the "scout" tab in the view control panel. Then click on the scout "Visual". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
+
  
-To check the reconstructed time courses of HbO/HbR, one need to manually define a **scout** region and set the **Scout function** as "All", select **Relative"** in "Time series options > Values". [This tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts) provides all the details about scout manipulation.
+
  
 <img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
 
