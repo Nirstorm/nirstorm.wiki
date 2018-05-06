@@ -16,7 +16,7 @@ Outline:
 
 Having a version of matlab at least R2015b is recommended.
 
-The matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction.
+The matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction. If you don't have it, you may skip this step in the first tutorial. The provided data do not contain too much movement.
 
 ## Brainstorm
 
@@ -97,6 +97,8 @@ Click on "Run". The process will check data files, install Colin27 template and 
 Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping#Import_anatomy) in the channel space. This link points directly to the data importation section and skips the first parts. You don't need to follow the setup sections of this tutorial since all details should have been covered previously in the current wiki page.
 
 **Important:** you will find the data set required required for this tutorial in the downloaded sample data folder:  `Nirstorm_workshop_PERFORM_2018/channel_space_analysis/sample_nirs`. 
+
+**Note:** if you don't have the matlab Curve Fitting Toolbox, skip the motion correction step.
 
 ## Cortical reconstruction using cMEM
 
