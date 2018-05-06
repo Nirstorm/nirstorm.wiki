@@ -216,55 +216,59 @@ To achieve this, this process requires:
 * pre-computed fluence data,
 * a target ROI, either on the cortex or on the scalp.
 
-For ease of configuration, the current tutorial relies on the Colin27 template adapted to NIRS [Colin27_4NIRS](http://thomasvincent.xyz/nst_data/template/Colin27_4NIRS.zip). Indeed, fluence maps have already been pre-computed for this anatomy so that one can directly run the optimal montage process without going through the forward model computation. However, the most accurate results are obtained when using the subject-specific MRI. The current procedure can be straightforwardly transposed to any MRI.   
+For ease of configuration, the current tutorial relies on the Colin27 template adapted to NIRS (included in the workshop sample data). Indeed, fluence maps have already been pre-computed for this anatomy so that one can directly run the optimal montage process without going through the forward model computation. However, the most accurate results are obtained when using the subject-specific MRI. The current procedure can be straightforwardly transposed to any MRI.   
 
-## Setup
+Note that fluence data available in the downloaded sample data cover only the region of interest considered here. It amounts to around 1/10th of the head and data takes ~500Mb. In order not to have to download the whole head data (~6 Gb), nirstorm provides an on-demand fluence download system (specifically for the Colin27 template). 
+It will download only the fluence data required to cover the considered region, if they are not already available on the local drive (in `BRAINSTORM_USER_DIR/defaults/nirstorm/fluence/MRI__Colin27_4NIRS`).
+
+### Setup
 
  * Create a new subject, called "Subject_OM"
  * Go to the anatomy view, right-click on Subject_OM and select "Use template > Colin27_4NIRS"
 
-<img src="./images/OM_data_anatomy_view.png" alt="Data view" style="height: 150px;"/>
+<img src="./images/OM_data_anatomy_view.png" alt="Data view" />
 
-## ROI definition
+### ROI definition
 
 For ease of reproducibility, the ROI definition is atlas-based. However, one can define its own ROI but building a [custom cortical scout](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts). 
 
-The first step is to define scout which represents the region of interest on which the sensitivity of the montage will be optimized.
+The first step is to define the scout which represents the region of interest on which the sensitivity of the montage will be optimized. Follow these steps:
 
-  * Open the **mid** cortical mesh by double-clicking on it in the anatomical view of subject1
+  * Open the **mid** cortical mesh by double-clicking on it in the anatomical view of Subject_OM
   * Select the scout panel and use the drop-down menu to show the Destrieux atlas
-  * Select the scout defining the right frontal transverse gyrus, labeled "RPF G_and_S_transv_frontopol".
-  * Click on Scout > export to matlab and name it "scout_frontal"
+  * Select the scout defining the bottom of the frontopolar gyrus, labeled "RPF G_and_S_transv_frontopol".
+  * Click on "Scout > export to matlab" and name it "scout_frontal"
   * Use the drop-down menu to show "User scouts"
-  * Click on Scout > Import from matlab and select "scout_frontal"
-  * Click on Scout > Rename and set the scout name to "scout_OM"
+  * Click on "Scout > Import" from matlab and select "scout_frontal"
+  * Click on "Scout > Rename" and set the scout name to "scout_OM"
 
 This ROI scout should end-up in the user-specific atlas "User scouts".
 
 **ADD SNAPSHOT**
 
-Note that this cortical scout comprises **XXXX** vertices and has an area of **XXXX** cm2. 
-The scout size will matter while deciding how many sources and detectors to put in the montage.   
+### Compute the optimal montage
 
-## Compute the optimal montage
+The optimal montage works by searching for the best possible layout of optode pairings withing a given region on the head mesh (search space). Each vertex in this region is a candidate holder on which an optode (source or detector) can be placed.
+A montage is the best if it maximizes the optical sensitivity over a pre-defined cortical region of interest.
 
-The optimal montage works by searching for the best possible layout of optode pairings withing a given scout on the head mesh (search space). Each vertex in this head scout is a candidate holder on which an optode (source or detector) can be placed.
-A montage is the best if it maximizes the optical sensitivity over a pre-defined cortical scout (region of interest).
-Here, to avoid the explicit definition of the head scout (search space), we will use the process "Comoute optimal from cortex" which constructs the head scout by projecting the target cortical scout onto the head mesh. Alternatively, the  head scout could be given explicitly while using the process "Comoute optimal from head".
+Here, to avoid the explicit definition of the head region (search space), we will use the process "Compute optimal from cortex" which constructs the head scout by projecting the target cortical scout onto the head mesh. Alternatively, note that the head scout could be given explicitly while using the process "Compute optimal from head".
 
-Without using any data, click on RUN. Select process NIRS > Compute optimal montage from cortex.
-Here are the process parameters to fill, along with some explanation about them:
+Without using any data, click on RUN (bottom left of the main brainstorm panel). Select the process "NIRS > Compute optimal montage from cortex".
+Here are the process parameters to fill in, along with some explanation about them:
 
 <img src="./images/OM_process_parameters_demo.png" alt="OM parameters" style="height: 400px;"/>
 
-  * **Extent of cortex-to-scalp projection**: 2.5 cm
+  * **Extent of cortex-to-scalp projection**: 3 cm
 
-    This is the maximum distance used to project the cortical scout onto the head mesh to create the head scout (search space). More precisely, a head vertex will be part of the projected head scout if it at most eg 3.OOcm away from the closest vertex in the cortical scout.
+    This is the maximum distance used to project the cortical scout onto the head mesh to create the head scout (search space). More precisely, a head vertex will be part of the projected head scout if it is at most 3 cm away from the closest vertex in the cortical scout.
 
   * **Cortical scout (target ROI)**: Subject1 > User scouts > scout_OM
 
     It defines the target ROI on which the sensitivity is optimized.  
-    **The selector is experimental**. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to 1) call `panel_process_select('ParseProcessFolder',1)` from the matlab prompt, 2) Reset process options (see snapshot below) 3) restart brainstorm.
+    **The selector is experimental**. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to:
+         1) Reset process options (see snapshot below)
+         2) Enter `panel_process_select('ParseProcessFolder',1)` in the matlab prompt, 
+         3) restart brainstorm (if the two above did not work).
 
     <img src="./images/OM_reset_process_options.png" alt="reset process options" style="height: 200px;"/>
 
@@ -272,23 +276,21 @@ Here are the process parameters to fill, along with some explanation about them:
 
     Then restart the process again.
 
- * **Output condition name**: Optimal_Montage
+ * **Output condition name**: Optimal_Montage_frontal
    
-   The name of the condition which will contained the computed montage.
+   The name of the condition (output functional folder) which will contain the computed montage.
 
  * **Wavelength (nm)**: 685
  
-   The wavelength of the fluence to load and which will be used to compute the optical sensitivity to the target cortical ROI.
+   The wavelength of the fluence to load and which will be used to compute the optical sensitivity to the target cortical ROI. Note that optimal montages vary only very slightly across wavelengths. Hence we don't need to use the two actual wavelengths used during acquisitions. This saves some computation time!
 
-  * **Number of sources**: 8
+  * **Number of sources**: 4
 
-    Maximal number of sources in the optimal montage. The actual number in the resulting montage may be lower.
-    The recommendation is 
+    Maximal number of sources in the optimal montage. The actual number in the resulting montage may be lower. 
 
-  * **Number of detectors**: 12
-
+  * **Number of detectors**: 8
+    
     Maximal number of detectors in the optimal montage. The actual number in the resulting montage may be lower.
-    The recommendation is 
    
   * **Number of adjacent**: 2
    
@@ -296,9 +298,9 @@ Here are the process parameters to fill, along with some explanation about them:
 
   * **Range of optodes distance**: 20 - 40 mm
 
-    Minimal and maximal distance between two optodes (source or detector). This applies to source-source and detector-dectector distances.
+    Minimal and maximal distance between two optodes (source or detector). This applies to source-source, detector-dectector and source-detector distances.
 
- ## Process execution
+### Process execution
 
 In short the optimal montage computations comprises the following steps with their typical execution time in brackets:
 
@@ -319,17 +321,13 @@ In short the optimal montage computations comprises the following steps with the
 
    * **Output saving** [< 5 sec] 
  
-## Results
+### Results
 
 ** ADD SNAPSHOT **
 
-## To go further
+### To go further
 
-Example with precentral gyrus.
-
-ROI size: 
-
-Computation time:
+Here is an example of optimal montage with a larger region: the right precentral gyrus.
 
 <img src="./images/OM_cortical_roi_Desikian_precentral_right.png" alt="Cortical scout" style="height: 400px;"/>
 
