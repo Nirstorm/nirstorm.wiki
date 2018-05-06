@@ -197,29 +197,32 @@ The MEM framework was first proposed by (Amblard et al., 2004) and then applied 
 This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – Brain Entropy in space and time** package which is included in the Nirstorm package, as a fork.
 
 To run the NIRS reconstruction using cMEM: 
-* Drag and drop **AvgStderr Visual (13)** into the process field and press "Run". In the process menu, select NIRS > **Source reconstruction - cMEM**. 
+* Drag and drop **AvgStderr Visual (13)** into the process field
+* Click "Run". In the process menu, select NIRS > **Source reconstruction - cMEM**. 
+
+<img src="./images/nirs_tuto_reconstruction_cMEM_parameters.png" alt="cMEM parameters" style="height:150px;"/>
 
 The parameters of this process are:
-
-**Depth weighting factor for MNE** and **Depth weighting factor for MEM**
-0.5 for wMNE and 0.3 for MEM in most of the cases. These factors take into account that NIRS measurement have larger sensitivity in the superficial layer and are used to correct for signal sources that may be deeper.  
-MNE stands for "Minimum Norm Estimation" and correspond to a basic non-regularized reconstruction algorithm whose solution is used as a starting point for MEM.  
-
-**Set neighborhood order automatically**. This will automatically define the clustering parameter (neighborhood order) in MEM. Otherwise please make sure to set one in the MEM options panel during next step. 
+ * **Depth weighting factor for MNE**: 0.5  
+ * **Depth weighting factor for MEM**: 0.3  
+   These factors take into account that NIRS measurement have larger sensitivity in the superficial layer and are used to correct for signal sources that may be deeper. **MNE** stands for "Minimum Norm Estimation" and corresponds to a basic non-regularized reconstruction algorithm whose solution is used as a starting point for **MEM**.  
+ * **Set neighborhood order automatically**: checked  
+   This will automatically define the clustering parameter (neighborhood order) in MEM. Otherwise please make sure to set one in the MEM options panel during the next step. 
  
+Clicking on "Run" opens another parameter panel:
+
 <img src="./images/nirs_tuto_reconstruction_cMEM_parameters.png" alt="cMEM parameters" style="height:150px;"/>
 
 * Select **cMEM** in the **MEM options** panel. Keep most of the parameters by default and set the other parameters as: 
- - Data definition > **Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
- - Data definition > **Baseline > within data > Window**: -5 -0s which defines the baseline window that will be used to calculate the noise covariance matrix.
- - Clustering > **Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If **Set neighborhood order automatically** is checked in the previous step, this number will not be considered during MEM computation.
- - CPU parallel computation is allowed in MEM computation. To do so, click Expert and check Matlab parallel computing and make sure the parallel pool of Matlab is opened. 
+ - **Data definition > Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
+ - **Data definition > Baseline > within data** checked, with **Window**: -5 to -0s which defines the baseline window that will be used to calculate the noise covariance matrix.
+ - **Clustering > Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If **Set neighborhood order automatically** is checked in the previous step, this number will not be considered during MEM computation.
 
-After around 15 minutes, the reconstruction should be finished. 
+Click "Ok". After less than 10  minutes, the reconstruction should be finished. 
 
-Unfold **AvgStderrL Visual(13)** MEM reconstruction results will be showed. To check the reconstruction map, double click the file such as **cMEM sources - HbO** and **cMEM sources - HbO**. Multiple results using different parameters can be listed under the same file. Since the reconstruction of each wavelength was done independently, there is one reconstructed map for each wavelength.
+Unfold **AvgStderrL Visual(13)** to show the MEM reconstruction results. To review the reconstructed maps, double click the file such as **cMEM sources - HbO** and **cMEM sources - HbR**.
  
-To check the reconstructed time course of HbO/HbR, one need to manually define a **scout** region and set the **Scout function** as "All", select **Relative"** in "Time series options > Values". [This tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts) provides all the details about scout manipulation.
+To check the reconstructed time courses of HbO/HbR, one need to manually define a **scout** region and set the **Scout function** as "All", select **Relative"** in "Time series options > Values". [This tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/Scouts) provides all the details about scout manipulation.
  
 <img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
 
