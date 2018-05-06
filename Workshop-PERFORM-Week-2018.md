@@ -87,8 +87,11 @@ It contains:
 Once data is extracted, you may delete the archive.
 
 A dedicated process will take care of checking downloads, installing template data and performing some configuration checks.  
-In the main panel of brainstorm, click on "Run" in the lower left corner. Then click on the small wheel in the window that popped up and select "NIRS > Workshop PERFORM 2018".
-This will display the following panel:
+In the main panel of brainstorm, click on "Run" in the lower left corner. Then click on the small wheel in the window that popped up.
+
+<img src="./images/brainstorm_pipeline_process_select_wheel.png" alt="process selection"/>
+
+Select "NIRS > Workshop PERFORM 2018". This will display the following panel:
 
 <img src="./images/setup_workshop_perform2018.png" alt="Workshop setup"/>
 
