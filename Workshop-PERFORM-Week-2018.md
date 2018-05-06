@@ -136,11 +136,13 @@ A complete data set with already pre-processed signals was downloaded in the sam
 
 * To load this data into brainstorm, from the menu of the Brainstorm main panel:
 
-  **File**  > **Load protocol** > **Load from zip file** > Select the downloaded protocol file: `Nirstorm_workshop_PERFORM_2018/cortical_reconstruction/protocol_nirs_reconstruction.zip`
+  **File**  > **Load protocol** > **Import subject from zip** and select the downloaded protocol file: `Nirstorm_workshop_PERFORM_2018/cortical_reconstruction/protocol_nirs_reconstruction.zip`
+
+  This will create the subject "Subject_Reconstruction" in the current protocol.
 
 ### Anatomy
 
-Switch to the "anatomy" view of the protocol. The anatomy data of subject **Demo** consists of:
+Switch to the "anatomy" view of the protocol. The anatomy data of subject **Subject_Reconstruction** mainly consists of:
    - **MRI**: 3T MRI image of the subject
    - **Segmentation_5tissues**: anatomical segmentation performed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) tissues types contains scalp (labeled as 1), skull (labeled as 2), CSF (labeled as 3), gray matter (labeled as 4) and white matter (labeled as 5). In general, one could use segmentations calculated by other software. Note that the segmentation file was imported into Brainstorm as an MRI file, please make sure the label values are correct by double clicking on the segmentation file and reviewing using the tool MRIViewer of Brainstorm. 
    - **Voronoi interpolator for MRI onto mid**: interpolators to project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. It has been computed using the nirstorm process "Compute Voronoi volume-to-cortex interpolator".
@@ -156,7 +158,7 @@ The anatomy view should look like:
 
 #### Pre-processed functional data
 
-The provided functional data is already preprocessed. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) for details on how to perform pre-processings.
+The provided functional data is already preprocessed. Preprocessings were similar to the previous tutorial on channel-space analysis, except for the Modified Beer-Lambert Law (MBLL). The MBLL was here applied only partially without taking into account for the light path length correction. Indeed the cortical reconstruction process will take care of it, by explicitly modeling the light path through the head layers.
 
 <img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height:50px;"/>
 
@@ -165,7 +167,7 @@ The functional view of the protocol consists of:
    - **VisualTask_BlockDesign_head_proj**: contains raw data that has been projected onto the scalp mesh ("NIRS > Project montage to head mesh").
 
      Due to digitization and segmentation errors, optode positions may not match the scalp mesh. To fix this issue, they were projected to their nearest vertex on the scalp mesh.   
-     **VisualTask_BlockDesign_head_proj**: contains pre-porcessed data: 
+     **VisualTask_BlockDesign_head_proj**: contains pre-processed data: 
 	 - _NIRS-BRS channels (48)_: NIRS channel file 
 	 - _NIRS data_: imported raw NIRS data 
 	 - _NIRS data | IIP-filtered(0.005-0.5Hz)_: band-pass filtered raw data in between 0.005 and 0.5 Hz. This process should have removed any low frequency drift.
