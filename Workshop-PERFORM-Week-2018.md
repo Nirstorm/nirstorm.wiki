@@ -346,7 +346,7 @@ The optimal montage computations comprises the following steps with their typica
  
 ### Results
 
-Switch to the funtional tab of Subject_OM.
+Switch to the functional tab of Subject_OM.
 
 Under the newly created folder "Optimal_Montage_frontal", double click on "**NIRS-BRS channels (19)**". This will display the optimal montage along with some scalp regions. Ignore these regions for now.  
 
@@ -355,6 +355,31 @@ This will show the cortical mesh with the target frontopolar ROI for which the m
  
 <img src="./images/OM_result_frontopolar.png" alt="OM result on frontopolar ROI" />
 
+In order to use the optode coordinates in a neuronavigation, they can be exported as a CSV file. 
+Right-click on "**NIRS-BRS channels (19)**", select "**File > Export to File**" then for "Files of Type:" select "NIRS: Brainsight (*.txt)". Go to the folder `Documents\Nirstorm_workshop_PERFORM_2018` and enter filename "optimal_montage_frontal.txt".
+
+Here is the content of the exported coordinate file, whose format can directly be used with the Brainsight neuronavigation system:
+```
+# Version: 5
+# Coordinate system: NIftI-Aligned
+# Created by: Brainstorm (nirstorm plugin)
+# units: millimetres, degrees, milliseconds, and microvolts
+# Encoding: UTF-8
+# Notes: Each column is delimited by a tab. Each value within a column is delimited by a semicolon.
+# Sample Name	Index	Loc. X	Loc. Y	Loc. Z	Offset
+S1	1	61.801026	53.794879	20.827570	0.0
+S2	2	58.614179	65.147586	-12.996690	0.0
+S3	3	18.340509	84.492701	3.992621	0.0
+S4	4	0.721182	85.338992	16.268421	0.0
+D1	5	52.653816	67.712105	8.169515	0.0
+D2	6	36.819009	72.131463	32.357219	0.0
+D3	7	35.263908	77.335821	12.195818	0.0
+D4	8	30.828533	79.924480	-26.315089	0.0
+D5	9	43.354290	77.996386	-9.680977	0.0
+D6	10	8.060217	87.471897	-13.272658	0.0
+D7	11	-17.384161	84.440003	4.209488	0.0
+D8	12	14.779627	78.451950	37.003541	0.0
+```
 ### To go further
 
 Here is an example of optimal montage with a larger region: the right precentral gyrus.
