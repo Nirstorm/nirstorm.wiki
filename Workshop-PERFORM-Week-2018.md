@@ -95,7 +95,7 @@ Select "NIRS > Workshop PERFORM 2018". This will display the following panel:
 
 <img src="./images/setup_workshop_perform2018.png" alt="Workshop setup"/>
 
-for  **workshop directory** select the folder `Nirstorm_workshop_PERFORM_2018` that you obtained from the downloaded archive.  
+Under "Path to the downloaded and uncrompressed archive", select the folder `Nirstorm_workshop_PERFORM_2018` that you obtained from the downloaded archive.  
 Click on "Run". The process will check data files, install Colin27 template and fluence data into brainstorm data folders.
 
 # Tutorials
