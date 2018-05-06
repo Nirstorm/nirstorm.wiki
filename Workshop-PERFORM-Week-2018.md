@@ -55,6 +55,8 @@ Note that the whole CPLEX studio package takes around 700 Mb to download and req
 
 Finally, add the path to the CPLEX matlab bindings to the matlab path: go to the "Home" tab, click "Set path" (yellow folder icon) then click on "Add with subfolders" and select the folder of the CPLEX matlab bindings.
 
+If you cannot get a working version of CPLEX, let us know during the workshop and we'll try to help you.
+
 ## Nirstorm
 
 Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version.
