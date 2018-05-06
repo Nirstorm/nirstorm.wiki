@@ -96,7 +96,15 @@ Select "NIRS > Workshop PERFORM 2018". This will display the following panel:
 <img src="./images/setup_workshop_perform2018.png" alt="Workshop setup"/>
 
 Under "Path to the downloaded and uncrompressed archive", select the folder `Nirstorm_workshop_PERFORM_2018` that you obtained from the downloaded archive.  
-Click on "Run". The process will check data files, install Colin27 template and fluence data into brainstorm data folders.
+Click on "Run". The process will:
+* Create the procotol `nirstorm_perform_2018` where all tutorials will be executed
+* check data files
+* install the Colin27 template specific to nirstorm 
+* install fluence data 
+
+At the end, a process report is displayed. If everything went fine, it looks like:
+
+<img src="./images/setup_workshop_perform2018_report.png" alt="Workshop setup report"/>
 
 # Tutorials
 
