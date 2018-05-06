@@ -37,7 +37,7 @@ For the first time it runs, brainstorm asks to specify a database folder. This w
 
 Note: you can avoid having to change to the brainstorm directory every time. To do so, while **brainstorm is running**, go to the "Home" tab of matlab then "Set path". There click on "Save" and "Close". Now you're able to run `brainstorm` without changing to the installation directory every time.
 
-No prior knowledge of brainstorm is mandatory for the current workshop session who should cover the basics. However, if one wishes to get familiar with brainstorm features, we refer to the [brainstorm introduction page](http://neuroimage.usc.edu/brainstorm/Introduction).
+No prior knowledge of brainstorm is mandatory for the current workshop session which should cover the basics. However, if one wishes to get familiar with brainstorm features, we refer to the [brainstorm introduction page](http://neuroimage.usc.edu/brainstorm/Introduction).
 
 **Important for mac users:** If the right-click doesn't work anywhere in the Brainstorm interface and you cannot get to see the popup menus in the database explorer, try to change the configuration of your trackpad in the system preferences and enable left-click.
 Alternatively, connect a standard external mouse with two buttons. Some Apple pointing devices do not interact very well with Java/Matlab.
