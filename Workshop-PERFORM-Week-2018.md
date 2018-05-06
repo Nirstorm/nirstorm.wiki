@@ -24,7 +24,7 @@ If Brainstorm is already installed, please update to the latest version (Menu ba
 
 For a new installation, Brainstorm requires a user to be registered in order to download it. This allows their development team to track their usage. You can proceed with the [registration at this page](http://neuroimage.usc.edu/bst/register.php).
 
-Then use the newly created account to download the latest version of brainstorm [here](http://neuroimage.usc.edu/bst/download.php). On this page under "Software", download the archive named like "brainstorm_180501.zip". 
+Then use the newly created account to download the latest version of brainstorm [here](http://neuroimage.usc.edu/bst/download.php). On this page under "Software", download the archive named like "brainstorm_180501.zip" (~60Mb). 
 
 Uncompress this archive to a folder of your choice on your local drive, eg your `Documents` folder. Then run matlab and **change the current directory of matlab to the one where the archive was uncompressed**. This can be done either via the folder selector or by a command like (replace `<current user>` with your actual user name):
    * **Windows**: `cd C:\Users\<current user>\Documents\` 
