@@ -79,10 +79,10 @@ All data required for this session are regrouped in an archive of **~500 Mb**. T
 
 Download [Nirstorm_workshop_PERFORM_2018.zip](http://thomasvincent.xyz/nst_data/Nirstorm_workshop_PERFORM_2018.zip) and uncompress it to eg your `Document` folder. You should obtain a sub-folder named `Nirstorm_workshop_PERFORM_2018`.
 It contains:
-* a motor sample data set
-* a visual sample data set
-* a modified version of the Colin27 template
-* optical data specific to the Colin27 template
+* a motor sample data set (for the channel-space analysis tutorial)
+* a visual sample data set (for the cortical reconstruction tutorial)
+* a modified version of the Colin27 template (for the optimal montage tutorial)
+* optical data specific to the Colin27 template (for the optimal montage tutorial)
 
 Once data is extracted, you may delete the archive.
 
