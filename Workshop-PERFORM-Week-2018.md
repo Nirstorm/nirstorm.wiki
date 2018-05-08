@@ -95,7 +95,10 @@ Select "NIRS > Workshop PERFORM 2018". This will display the following panel:
 
 <img src="./images/setup_workshop_perform2018.png" alt="Workshop setup"/>
 
-Under "Path to the downloaded and uncrompressed archive", select the folder `Nirstorm_workshop_PERFORM_2018` that you obtained from the downloaded archive.  
+Under "Path to the downloaded and uncrompressed archive", select the folder `Nirstorm_workshop_PERFORM_2018` that you obtained from the downloaded archive. 
+
+**Warning:** the unzipping tool you used (especially under windows) may have created an extra directory level like  `Nirstorm_workshop_PERFORM_2018\Nirstorm_workshop_PERFORM_2018`. Make sure to select the deepest folder.
+
 Click on "Run". The process will:
 * Create the procotol `nirstorm_perform_2018` where all tutorials will be executed
 * check data files
@@ -104,9 +107,13 @@ Click on "Run". The process will:
 
 At the end, a process report is displayed. If everything went fine, it looks like:
 
-<img src="./images/setup_workshop_perform2018_report.png" alt="Workshop setup report"/>
+<img src="./images/brainstorm_cheat_sheet_panels.png" alt="Brainstorm cheat sheet"/>
 
 # Tutorials
+
+Here is a cheat sheet on the main brainstorm features that will be used during the tutorials:
+
+<img src="./images/brainstorm_cheat_sheet_panels.png" alt="Workshop setup report"/>
 
 ## Channel-space analysis: extraction of the motor response
 
@@ -163,7 +170,8 @@ The provided functional data is already preprocessed. Preprocessings were simila
 <img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height:50px;"/>
 
 The functional view of the protocol consists of:
-   - **VisualTask_BlockDesign**:  contains the raw acquisition data.
+   - **VisualTask_BlockDesign**:  contains the raw acquisition data.  
+     **Note**: The "Link to raw file" will not be available (broken link error). Indeed, this data is not meant to be stored in the brainstorm data base and so it points to the original file on our machine.
    - **VisualTask_BlockDesign_head_proj**: contains raw data that has been projected onto the scalp mesh ("NIRS > Project montage to head mesh").
 
      Due to digitization and segmentation errors, optode positions may not match the scalp mesh. To fix this issue, they were projected to their nearest vertex on the scalp mesh.   
@@ -223,6 +231,7 @@ Click "Ok". After less than 10  minutes, the reconstruction should be finished.
 Unfold **AvgStderrL Visual(13)** to show the MEM reconstruction results. To review the reconstructed maps, double click on the files **cMEM sources - HbO** and **cMEM sources - HbR**.  
 To show the reconstructed time courses of HbO/HbR, one need to define a region where to extract these time courses.    
 Switch to the "scout" tab in the view control panel. Then click on the scout "Visual". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
+
 <img src="./images/nirs_tuto_reconstruction_cMEM_scout_panel.png" alt="cMEM scout panel" />
 
 By repeating the same process for both HbO and HbR, results should look like:
@@ -230,10 +239,6 @@ By repeating the same process for both HbO and HbR, results should look like:
 <img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
 
 ## Optimal montage
-
-**TODO**: add export of coordinate file. Mention that is works well with brainsight neurovigation system 
-
-### Introduction
 
 This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across  head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
  
