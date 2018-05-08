@@ -107,13 +107,13 @@ Click on "Run". The process will:
 
 At the end, a process report is displayed. If everything went fine, it looks like:
 
-<img src="./images/setup_workshop_perform2018_report.png" alt="Workshop setup report"/>
+<img src="./images/brainstorm_cheat_sheet_panels.png" alt="Workshop setup report"/>
 
 # Tutorials
 
 Here is a cheat sheet on the main brainstorm features that will be used during the tutorials:
 
-<img src="./images/setup_workshop_perform2018_report.png" alt="Workshop setup report"/>
+<img src="./images/brainstorm_cheat_sheet_panels.png" alt="Workshop setup report"/>
 
 ## Channel-space analysis: extraction of the motor response
 
