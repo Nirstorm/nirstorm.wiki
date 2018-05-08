@@ -241,7 +241,7 @@ By repeating the same process for both HbO and HbR, results should look like:
 <img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
 
 
-## NIRSTORM also includes classical depth weighted Minimum Norm Estimate (MNE) to perform the reconstitution. Please refer to **OPTIONAL 2** in the end of this tutorial for details.   
+# NIRSTORM also includes classical depth weighted Minimum Norm Estimate (MNE) to perform the reconstitution. Please refer to **OPTIONAL 2** in the end of this tutorial for details.   
 
 ## Optimal montage
 
