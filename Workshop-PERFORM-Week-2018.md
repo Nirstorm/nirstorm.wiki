@@ -190,7 +190,7 @@ The functional view of the protocol consists of:
 
 The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set (this is the item `NIRS head model`). 
 
-**In this tutorial, considering that we will focusing on reconstruction, a pre-calculated head model is already included. NIRSTORM enables users to calculate the head model from sketch. For details of it, please refer to the OPTIONAL 1 in the end of this tutorial.** 
+**In this tutorial, considering that we will focusing more on the reconstruction, a pre-calculated head model is already included. NIRSTORM enables users to calculate the head model from the sketch. For details of it, please refer to the _OPTIONAL 1_ in the end of this tutorial.** 
 
 The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage. Double-click on **Summed sensitivies WL1**.
 
@@ -399,9 +399,9 @@ Here is an example of optimal montage with a larger region: the right precentral
 
 ### OPTIONAL 1 - Forward problem calculation
 
-Fluences of light for each optode (i.e. source and detector) was estimated by Monte Carlo simulations using MCXLAB developed by (Fang and Boas, 2009, http://mcx.space/wiki/index.cgi?Doc/MCXLAB). Sensitivity values in each voxel of each channel were computed by multiplication of fluence rate distributions using the adjoint method according to the Rytov approximation as described in (Boas et al., 2002). NIRSTORM can call MCXLAB and calculate the fluences for each optode. To do so, one has to set the MCXLAB folder path in matlab and has a dedicated graphics card since MCXLAB is running by parallel computation using GPU. 
+Fluences of light for each optode (i.e. source and detector) was estimated by Monte Carlo simulations using MCXLAB developed by (Fang and Boas, 2009, http://mcx.space/wiki/index.cgi?Doc/MCXLAB). Sensitivity values in each voxel of each channel were be computed by multiplication of fluence rate distributions using the adjoint method according to the Rytov approximation as described in (Boas et al., 2002). NIRSTORM can call MCXLAB and calculate the fluences for each optode. To do so, one has to set the MCXLAB folder path in matlab and **has a dedicated graphics card** since MCXLAB is running by parallel computation using GPU. 
  
-* Drag and drop "AvgStderr Visual (13)" into the process field and press "Run". In the process menu, select **"NIRS > Compute fluences for optodes by MCXlab"**. Enter the fluences output path as set the parameters as the
+* Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Compute fluences for optodes by MCXlab"**. Enter the fluences output path as set the parameters as the
 following snapshot. 
 
 **ADD IMAGE: MCXlab.png**
@@ -410,33 +410,33 @@ All these parameters are described in detail on [MCXLAB wiki page](http://mcx.sp
 
 * The important ones are **cfg.gpuid** which indicate which GPU one would like to use for calculation and **cfg.nphoton** which assigns the number of photon will be launched in the Monte Carlo simulations. 
 * If you have multiple GPUs, it is always better to use the one that is not working for displaying purpose. 
-* Swep GPU allows users to launch the computation one GPU by another only when the cooling system is not able to maintain a good temperature for graphic card during heavy computations. 
-* To reduce the output file size, one could check the * "Set threshold for fluences" and specify the threshold value.
+* **Swep GPU allows** users to launch the computation one GPU by another only when the cooling system is not able to maintain a good temperature for graphic card during heavy computations. 
+* To reduce the output file size, one could check the **"Set threshold for fluences"** and specify the threshold value.
 
-Once you hit the "Run" button, NIRSTORM will call MCXlab and calculate all the fluences of the optodes and save the fluences results in the assigned folder. The next step is to calculate the head model - the sensitivity of each channel using fluences.
+Once you hit the "Run" button, NIRSTORM will call MCXLAB and calculate all the fluences of the optodes and save the fluences results in the assigned folder. The next step is to calculate the head model - the sensitivity of each channel using fluences.
 
-* Drag and drop "AvgStderr Visual (13)" into the process field and press "Run". In the process menu, select **"NIRS > Compute head model from fluence"**. 
+* Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Compute head model from fluence"**. 
 
 **ADD IMAGE: HeadModel.png**
 
 * Copy and paste the fluences file path into the Fluence Data Source. 
 * Checkbox **"Mask sensitivity projection in gray matter"** allows to only project the sensitivity values within gray matter to the cortex surface. 
-* "Smooth the surface based sensitivity map" will spatially smooth the sensitivity arrording to the FWHM value. 
+* **"Smooth the surface based sensitivity map"** will spatially smooth the sensitivity according to the FWHM value. 
 
-After running this process, a NIRS head model file called **"NIRS head model from fluence"** will be showed in the functional folder. Note that in NIRSTORM, the sensitivity values within the gray matter volume were be projected onto the cortical surface using the Voronoi based method proposed by (Grova et al., 2006). This volume to surface interpolation method has the ability to preserve sulco-gyral morphology. After the interpolation, the sensitivity value of each vertex of the cortex mesh (default mesh in the anatomical view of Brainstorm) represents the mean sensitivity of a corresponding set of voxles that have closest distances to a certain vertex than to all other verties.
+After running this process, a NIRS head model file called **"NIRS head model from fluence"** will be showed in the functional folder. Note that in NIRSTORM, the sensitivity values within the gray matter volume were be projected onto the cortical surface using the Voronoi based method proposed by (Grova et al., 2006). This volume to surface interpolation method has the ability to preserve sulco-gyral morphology. After the interpolation, the sensitivity value of each vertex of the cortex mesh (default mesh in the anatomical view of Brainstorm) represents the mean sensitivity of a corresponding set of voxles that have closest distances to a certain vertex than all the other verties.
 
-To visualize the sensitivity or head model on the cortical space, one need to Drag and drop "AvgStderr Visual (13)" into the process field and press "Run". In the process menu, select **"NIRS > Extract sensitivity surfaces from head model"**. The sensitivity profile of each wavelength of the whole montage will be listed as **"Summed sensitivites -WL1"** and **"Summed sensitivites -WL1"**. Users are also able to check the channel wised sensitivity map. Double click **"Sensitivites - WL1"** and **"Sensitivites - WL2"** and enter the number for instance "101" in the **"Time panel"** to show the sensitivity map of S1D1. With the same logic, 210 will be used for S2D10.
+To visualize the sensitivity or head model on the cortical space, one need to Drag and drop **"AvgStderr Visual (13)"** into the process field and press "Run". In the process menu, select **"NIRS > Extract sensitivity surfaces from head model"**. The sensitivity profile of each wavelength of the whole montage will be listed as **"Summed sensitivites -WL1"** and **"Summed sensitivites -WL1"**. Users are also able to check the channel wised sensitivity map. Double click **"Sensitivites - WL1"** and **"Sensitivites - WL2"** and enter the number for instance "101" in the **"Time panel"** to show the sensitivity map of S1D1. With the same logic, 210 will be used for S2D10.
 
 ### OPTIONAL 2 - Reconstruction using depth weighted Minimum Norm Estimate (MNE)
 
 Minimum norm estimation is one of the most widely used reconstruction method in NIRS tomography. It minimizes the l2-norm of the reconstruction error along with Tikhonov regularization (Boas et al., 2004b). 
 
-Drag and drop "AvgStderr Visual (13)" into the process field and press "Run". In the process menu, select **"NIRS > Source reconstruction - wMNE"**.
-
-**ADD IMAGE: MNE.png**
+Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Source reconstruction - wMNE"**.
 
 All the parameter definitions have the same meanning as ones in MEM panel. Compute noise covariance of the baseline MNE will compute the noise covariance matrix according to the baseline window defined below. Otherwise, identity matrix will be used to model the noise covariance.
 
-Note that standard L-Curve method (Hansen, 2000) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter so that it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. And the reconstruction results will be listed under "AvgStderr Visual (13)". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.
+**ADD IMAGE: MNE.png**
+
+Note that standard L-Curve method (Hansen, 2000) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter. That's why it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. Reconstruction results will be listed under "AvgStderr Visual (13)". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.
 
 **ADD IMAGE: MENResults.png**
