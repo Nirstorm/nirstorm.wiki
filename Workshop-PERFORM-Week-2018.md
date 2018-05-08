@@ -188,7 +188,9 @@ The functional view of the protocol consists of:
 
 ### Forward problem
 
-The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set (this is the item `NIRS head model`).
+The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set (this is the item `NIRS head model`). 
+
+**In this tutorial, considering that we will focusing on reconstruction, a pre-calculated head model is already included. NIRSTORM enables users to calculate the head model from sketch. For details of it, please refer to the OPTIONAL 1 in the end of this tutorial.** 
 
 The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage. Double-click on **Summed sensitivies WL1**.
 
@@ -392,4 +394,29 @@ Here is an example of optimal montage with a larger region: the right precentral
 <img src="./images/OM_cortical_roi_Desikian_precentral_right.png" alt="Cortical scout" style="height: 400px;"/>
 
 ![cortical scout](./images/OM_demo_result_precentral_top_view.png) ![cortical scout](./images/OM_demo_result_precentral_side_view.png)
+
+### OPTIONAL 1 - Forward problem calculation
+
+Fluences of light for each optode (i.e. source and detector) was estimated by Monte Carlo simulations using MCXLAB developed by (Fang and Boas, 2009, http://mcx.space/wiki/index.cgi?Doc/MCXLAB). Sensitivity values in each voxel of each channel were computed by multiplication of fluence rate distributions using the adjoint method according to the Rytov approximation as described in (Boas et al., 2002). NIRSTORM can call MCXLAB and calculate the fluences for each optode. To do so, one has to set the MCXLAB folder path in matlab and has a dedicated graphics card since MCXLAB is running by parallel computation using GPU. 
+ 
+* Drag and drop "AvgStderr Visual (13)" into the process field and press "Run". In the process menu, select **"NIRS > Compute fluences for optodes by MCXlab"**. Enter the fluences output path as set the parameters as the
+following snapshot. 
+
+All these parameters are described in detail on [MCXLAB wiki page](http://mcx.space/wiki/index.cgi?Doc/README). 
+
+* The important ones are **cfg.gpuid** which indicate which GPU one would like to use for calculation and **cfg.nphoton** which assigns the number of photon will be launched in the Monte Carlo simulations. 
+* If you have multiple GPUs, it is always better to use the one that is not working for displaying purpose. 
+* * Swep GPU allows users to launch the computation one GPU by another only when the cooling system is not able to maintain a good temperature for graphic card during heavy computations. 
+* To reduce the output file size, one could check the * "Set threshold for fluences" and specify the threshold value.
+
+Once you hit the "Run" button, NIRSTORM will call MCXlab and calculate all the fluences of the optodes and save the fluences results in the assigned folder. The next step is to calculate the head model - the sensitivity of each channel using fluences.
+
+* Drag and drop "AvgStderr Visual (13)" into the process field and press "Run". In the process menu, select **"NIRS > Compute head model from fluence"**. 
+* Copy and paste the fluences file path into the Fluence Data Source. 
+* Checkbox **"Mask sensitivity projection in gray matter"** allows to only project the sensitivity values within gray matter to the cortex surface. 
+* * "Smooth the surface based sensitivity map" will spatially smooth the sensitivity arrording to the FWHM value. 
+
+After running this process, a NIRS head model file called **"NIRS head model from fluence"** will be showed in the functional folder. Note that in NIRSTORM, the sensitivity values within the gray matter volume were be projected onto the cortical surface using the Voronoi based method proposed by (Grova et al., 2006). This volume to surface interpolation method has the ability to preserve sulco-gyral morphology. After the interpolation, the sensitivity value of each vertex of the cortex mesh (default mesh in the anatomical view of Brainstorm) represents the mean sensitivity of a corresponding set of voxles that have closest distances to a certain vertex than to all other verties.
+
+To visualize the sensitivity or head model on the cortical space, one need to Drag and drop "AvgStderr Visual (13)" into the process field and press "Run". In the process menu, select **"NIRS > Extract sensitivity surfaces from head model"**. The sensitivity profile of each wavelength of the whole montage will be listed as **"Summed sensitivites -WL1"** and **"Summed sensitivites -WL1"**. Users are also able to check the channel wised sensitivity map. Double click **"Sensitivites - WL1"** and **"Sensitivites - WL2"** and enter the number for instance "101" in the **"Time panel"** to show the sensitivity map of S1D1. With the same logic, 210 will be used for S2D10.
 
