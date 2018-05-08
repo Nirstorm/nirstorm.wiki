@@ -240,6 +240,8 @@ By repeating the same process for both HbO and HbR, results should look like:
 
 <img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
 
+NIRSTORM also includes classical depth weighted Minimum Norm Estimate (MNE) to perform the reconstitution. Please refer to **OPTIONAL 2** in the end of this tutorial for details.   
+
 ## Optimal montage
 
 This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across  head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
@@ -402,21 +404,39 @@ Fluences of light for each optode (i.e. source and detector) was estimated by Mo
 * Drag and drop "AvgStderr Visual (13)" into the process field and press "Run". In the process menu, select **"NIRS > Compute fluences for optodes by MCXlab"**. Enter the fluences output path as set the parameters as the
 following snapshot. 
 
+**ADD IMAGE: MCXlab.png**
+
 All these parameters are described in detail on [MCXLAB wiki page](http://mcx.space/wiki/index.cgi?Doc/README). 
 
 * The important ones are **cfg.gpuid** which indicate which GPU one would like to use for calculation and **cfg.nphoton** which assigns the number of photon will be launched in the Monte Carlo simulations. 
 * If you have multiple GPUs, it is always better to use the one that is not working for displaying purpose. 
-* * Swep GPU allows users to launch the computation one GPU by another only when the cooling system is not able to maintain a good temperature for graphic card during heavy computations. 
+* Swep GPU allows users to launch the computation one GPU by another only when the cooling system is not able to maintain a good temperature for graphic card during heavy computations. 
 * To reduce the output file size, one could check the * "Set threshold for fluences" and specify the threshold value.
 
 Once you hit the "Run" button, NIRSTORM will call MCXlab and calculate all the fluences of the optodes and save the fluences results in the assigned folder. The next step is to calculate the head model - the sensitivity of each channel using fluences.
 
 * Drag and drop "AvgStderr Visual (13)" into the process field and press "Run". In the process menu, select **"NIRS > Compute head model from fluence"**. 
+
+**ADD IMAGE: HeadModel.png**
+
 * Copy and paste the fluences file path into the Fluence Data Source. 
 * Checkbox **"Mask sensitivity projection in gray matter"** allows to only project the sensitivity values within gray matter to the cortex surface. 
-* * "Smooth the surface based sensitivity map" will spatially smooth the sensitivity arrording to the FWHM value. 
+* "Smooth the surface based sensitivity map" will spatially smooth the sensitivity arrording to the FWHM value. 
 
 After running this process, a NIRS head model file called **"NIRS head model from fluence"** will be showed in the functional folder. Note that in NIRSTORM, the sensitivity values within the gray matter volume were be projected onto the cortical surface using the Voronoi based method proposed by (Grova et al., 2006). This volume to surface interpolation method has the ability to preserve sulco-gyral morphology. After the interpolation, the sensitivity value of each vertex of the cortex mesh (default mesh in the anatomical view of Brainstorm) represents the mean sensitivity of a corresponding set of voxles that have closest distances to a certain vertex than to all other verties.
 
 To visualize the sensitivity or head model on the cortical space, one need to Drag and drop "AvgStderr Visual (13)" into the process field and press "Run". In the process menu, select **"NIRS > Extract sensitivity surfaces from head model"**. The sensitivity profile of each wavelength of the whole montage will be listed as **"Summed sensitivites -WL1"** and **"Summed sensitivites -WL1"**. Users are also able to check the channel wised sensitivity map. Double click **"Sensitivites - WL1"** and **"Sensitivites - WL2"** and enter the number for instance "101" in the **"Time panel"** to show the sensitivity map of S1D1. With the same logic, 210 will be used for S2D10.
 
+### OPTIONAL 2 - Reconstruction using depth weighted Minimum Norm Estimate (MNE)
+
+Minimum norm estimation is one of the most widely used reconstruction method in NIRS tomography. It minimizes the l2-norm of the reconstruction error along with Tikhonov regularization (Boas et al., 2004b). 
+
+Drag and drop "AvgStderr Visual (13)" into the process field and press "Run". In the process menu, select **"NIRS > Source reconstruction - wMNE"**.
+
+**ADD IMAGE: MNE.png**
+
+All the parameter definitions have the same meanning as ones in MEM panel. Compute noise covariance of the baseline MNE will compute the noise covariance matrix according to the baseline window defined below. Otherwise, identity matrix will be used to model the noise covariance.
+
+Note that standard L-Curve method (Hansen, 2000) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter so that it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. And the reconstruction results will be listed under "AvgStderr Visual (13)". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.
+
+**ADD IMAGE: MENResults.png**
