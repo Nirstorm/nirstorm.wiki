@@ -107,7 +107,7 @@ Click on "Run". The process will:
 
 At the end, a process report is displayed. If everything went fine, it looks like:
 
-<img src="./images/brainstorm_cheat_sheet_panels.png" alt="Brainstorm cheat sheet"/>
+<img src="./images/setup_workshop_perform2018_report.png" alt="Workshop setup report"/>
 
 # Tutorials
 
