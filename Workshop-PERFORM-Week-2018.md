@@ -111,6 +111,10 @@ At the end, a process report is displayed. If everything went fine, it looks lik
 
 # Tutorials
 
+Here is a cheat sheet on the main brainstorm features that will be used during the tutorials:
+
+<img src="./images/setup_workshop_perform2018_report.png" alt="Workshop setup report"/>
+
 ## Channel-space analysis: extraction of the motor response
 
 <img src="./images/tuto_nirs_tapping_averaged_response.png" alt="Tapping result"/>
