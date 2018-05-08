@@ -440,4 +440,6 @@ All the parameter definitions have the same meanning as ones in MEM panel. Compu
 
 Note that standard L-Curve method (Hansen, 2000) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter. That's why it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. Reconstruction results will be listed under "AvgStderr Visual (13)". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.
 
-**ADD IMAGE: MENResults.png**
+<img src="./images/nirs_tuto_reconstruction_wMNE_Lcurves.png" alt="MNE L-curves" style="height: 150px;"/>
+<img src="./images/nirs_tuto_reconstruction_wMNE_results.png" alt="MNE results" style="height: 150px;"/>
+
