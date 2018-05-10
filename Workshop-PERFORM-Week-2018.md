@@ -427,13 +427,15 @@ Once you hit the "Run" button, Nirstorm will call MCXlab and calculate all the f
 * Checkbox **"Mask sensitivity projection in gray matter"** allows to constrain sensitivity values to the gray matter to the cortex surface. 
 * **"Smooth the surface based sensitivity map"** will spatially smooth the sensitivity according to the FWHM value. 
 
-After running this process, a NIRS head model file called **"NIRS head model from fluence"** will be showed in the functional folder. Note that in Nirstorm, volumic sensitivity values were interpolated onto the cortical surface using the Voronoi based method proposed by (Grova et al., 2006). This volume to surface interpolation method has the ability to preserve sulco-gyral morphology. After the interpolation, the sensitivity value of each vertex of the cortex mesh (default mesh in the anatomical view of Brainstorm) represents the mean sensitivity of a corresponding set of voxles that have closest distances to a certain vertex than all the other verties.
+After running this process, a NIRS head model file called **"NIRS head model from fluence"** will be showed in the functional folder. Note that in Nirstorm, volumic sensitivity values were interpolated onto the cortical surface using the Voronoi based method proposed by ([Grova et al., 2006(#ref_grova2006)]). This volume to surface interpolation method has the ability to preserve sulco-gyral morphology.
 
-To visualize the sensitivity or head model on the cortical space, one need to Drag and drop **"AvgStderr Visual (13)"** into the process field and press "Run". In the process menu, select **"NIRS > Extract sensitivity surfaces from head model"**. The sensitivity profile of each wavelength of the whole montage will be listed as **"Summed sensitivites -WL1"** and **"Summed sensitivites -WL1"**. Users are also able to check the channel wised sensitivity map. Double click **"Sensitivites - WL1"** and **"Sensitivites - WL2"** and enter the number for instance "101" in the **"Time panel"** to show the sensitivity map of S1D1. With the same logic, 210 will be used for S2D10.
+To visualize the sensitivity or head model on the cortical space, one need to first extract the sensitivity data as functional data mapped onto the cortical mesh. 
+
+To do so, drag and drop **"AvgStderr Visual (13)"** into the process field and press "Run". In the process menu, select **"NIRS > Extract sensitivity surfaces from head model"**. The sensitivity profile of each wavelength of the whole montage will be listed as **"Summed sensitivites -WL1"** and **"Summed sensitivites -WL1"**. Users are also able to check the channel wised sensitivity map. Double click **"Sensitivites - WL1"** and **"Sensitivites - WL2"** and enter the number for instance "101" in the **"Time panel"** to show the sensitivity map of S1D1. With the same logic, 210 will be used for S2D10.
 
 ## Optional - MNE
 
-Minimum norm estimation (MNE) is one of the most widely used reconstruction method in NIRS tomography. It minimizes the l2-norm of the reconstruction error along with Tikhonov regularization (Boas et al., 2004b). 
+Minimum norm estimation (MNE) is one of the most widely used reconstruction method in NIRS tomography. It minimizes the l2-norm of the reconstruction error along with Tikhonov regularization ([Boas et al., 2004)[#ref_boas2004]. 
 
 Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Source reconstruction - wMNE"**.
 
@@ -441,7 +443,7 @@ All the parameter definitions have the same meanning as in the MEM panel. Comput
 
 <img src="./images/nirs_tuto_reconstruction_wMNE_parameters.png" alt="MNE params" style="height: 150px;"/>
 
-Note that standard L-Curve method (Hansen, 2000) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter. That's why it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. Reconstruction results will be listed under "AvgStderr Visual (13)". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.
+Note that standard L-Curve method ([Hansen, 2000](#ref_hansen2000)) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter. That's why it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. Reconstruction results will be listed under "AvgStderr Visual (13)". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.
 
 <img src="./images/nirs_tuto_reconstruction_wMNE_Lcurves.png" alt="MNE L-curves" style="height: 150px;"/>
 <img src="./images/nirs_tuto_reconstruction_wMNE_results.png" alt="MNE results" style="height: 150px;"/>
@@ -450,6 +452,11 @@ Note that standard L-Curve method (Hansen, 2000) was applied to optimize the reg
 
 <a name="ref_boas2002"></a>
 Boas D, Culver J, Stott J, Dunn A. _Three dimensional Monte Carlo code for photon migration through complex heterogeneous media including the adult human head_. Opt Express. 2002 Feb 11;10(3):159-70 [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/19424345)
+
+<a name="ref_boas2004"></a>
+
+<a name="ref_hansen2000"></a>
+Hansen C. and O’Leary DP., _The Use of the L-Curve in the Regularization of Discrete Ill-Posed Problems_. SIAM J. Sci. Comput., 14(6), 1487–1503 [SIAM](https://doi.org/10.1137/0914086)
 
 <a name="ref_arridge2001"></a>
 Arridge SR, _Methods in diffuse optical imaging_. Philos Trans A Math Phys Eng Sci. 2011 Nov 28;369(1955):4558-76  [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/22006906)
