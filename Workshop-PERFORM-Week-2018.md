@@ -10,6 +10,7 @@ Outline:
     * [[Channel-space extraction of a motor response|Workshop-PERFORM-Week-2018#channel-space-analysis-extraction-of-the-motor-response]]
     * [[Cortical reconstruction of visually-induced activity|Workshop-PERFORM-Week-2018#cortical-reconstruction-using-cmem]]
     * [[Optimal arrangement of optodes on the scalp|Workshop-PERFORM-Week-2018#optimal-montage]]
+- [[References|Workshop-PERFORM-Week-2018#references]]
 
 # Requirements 
 
@@ -201,9 +202,9 @@ The following .gif figure shows the summed sensitivity profile of the montage (t
 
 ### Inverse problem
 
-Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements (Arridge, 2011). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, the **Maximum Entropy on the Mean (MEM)** will be used.
+Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements ([Arridge, 2011](#ref_arridge2001)). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, the **Maximum Entropy on the Mean (MEM)** will be used.
 
-The MEM framework was first proposed by (Amblard et al., 2004) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization (Grova et al., 2006; Chowdhury et al., 2013). Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM.
+The MEM framework was first proposed by ([Amblard et al., 2004](#ref_amblard2004)) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization ([Grova et al., 2006](#ref_grova2006); [Chowdhury et al., 2013](#ref_chowdhury2013)). Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM.
 This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – Brain Entropy in space and time** package which is included in the Nirstorm package, as a fork.
 
 To run the NIRS reconstruction using cMEM: 
@@ -442,4 +443,15 @@ Note that standard L-Curve method (Hansen, 2000) was applied to optimize the reg
 
 <img src="./images/nirs_tuto_reconstruction_wMNE_Lcurves.png" alt="MNE L-curves" style="height: 150px;"/>
 <img src="./images/nirs_tuto_reconstruction_wMNE_results.png" alt="MNE results" style="height: 150px;"/>
+
+# References
+
+<a name="ref_arridge2001"></a>
+Arridge SR, _Methods in diffuse optical imaging_. Philos Trans A Math Phys Eng Sci. 2011 Nov 28;369(1955):4558-76  [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/22006906)
+
+<a name="ref_amblard2004"></a>
+Amblard C,, Lapalme E. and Jean-Marc Lina JM, _Biomagnetic source detection by maximum entropy and graphical models_. IEEE Trans Biomed Eng. 2004 Mar;51(3):427-42 [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/15000374) 
+
+<a name="ref_chowdhury2013"></a>
+Chowdhury RA, Lina JM, Kobayashi E, Grova C., _MEG source localization of spatially extended generators of epileptic activity: comparing entropic and hierarchical bayesian approaches_. PLoS One. 2013;8(2):e55969. doi: 10.1371/journal.pone.0055969. Epub 2013 Feb 13. [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/23418485)
 
