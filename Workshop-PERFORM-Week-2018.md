@@ -1,15 +1,6 @@
 NIRSTORM is a Brainstorm plugin for fNIRS data analysis.
-
-# Authors
-
-* Thomas Vincent, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
-* Zhengchen Cai, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
-* Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada
-* Louis Bherer, Centre de recherche EPIC, Institut de Cardiologie de Montréal, Montréal, Canada
-* Jean-Marc Lina, Electrical Engineering Dpt, Ecole de Technologie Supérieure, Montréal, Canada
-* Christophe Grova, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
-
 # Outline:
+- [[Authors|Workshop-PERFORM-Week-2018#authors]]
 - [[Requirements|Workshop-PERFORM-Week-2018#requirements]]
 - [[Setup|Workshop-PERFORM-Week-2018#setup]]
     * [[Matlab|Workshop-PERFORM-Week-2018#matlab]]
@@ -25,6 +16,15 @@ NIRSTORM is a Brainstorm plugin for fNIRS data analysis.
     * [[Optional - MNE|Workshop-PERFORM-Week-2018#optional---MNE]]
 
 - [[References|Workshop-PERFORM-Week-2018#references]]
+
+# Authors
+
+* Thomas Vincent, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
+* Zhengchen Cai, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
+* Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada
+* Louis Bherer, Centre de recherche EPIC, Institut de Cardiologie de Montréal, Montréal, Canada
+* Jean-Marc Lina, Electrical Engineering Dpt, Ecole de Technologie Supérieure, Montréal, Canada
+* Christophe Grova, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
 
 # Requirements 
 
