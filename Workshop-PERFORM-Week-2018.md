@@ -10,6 +10,9 @@ Outline:
     * [[Channel-space extraction of a motor response|Workshop-PERFORM-Week-2018#channel-space-analysis-extraction-of-the-motor-response]]
     * [[Cortical reconstruction of visually-induced activity|Workshop-PERFORM-Week-2018#cortical-reconstruction-using-cmem]]
     * [[Optimal arrangement of optodes on the scalp|Workshop-PERFORM-Week-2018#optimal-montage]]
+    * [[Optional - forward problem|Workshop-PERFORM-Week-2018#optional---forward-problem]]
+    * [[Optional - MNE|Workshop-PERFORM-Week-2018#optional---MNE]]
+
 - [[References|Workshop-PERFORM-Week-2018#references]]
 
 # Requirements 
