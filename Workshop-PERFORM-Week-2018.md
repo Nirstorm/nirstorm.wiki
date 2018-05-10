@@ -403,7 +403,7 @@ Here is an example of optimal montage with a larger region: the right precentral
 
 ## Optional - Forward problem
 
-Fluences of light for each optode (i.e. source and detector) was estimated by Monte Carlo simulations using MCXLAB developed by (Fang and Boas, 2009, http://mcx.space/wiki/index.cgi?Doc/MCXLAB). Sensitivity values in each voxel of each channel were be computed by multiplication of fluence rate distributions using the adjoint method according to the Rytov approximation as described in (Boas et al., 2002). NIRSTORM can call MCXLAB and calculate the fluences for each optode. To do so, one has to set the MCXLAB folder path in matlab and **has a dedicated graphics card** since MCXLAB is running by parallel computation using GPU. 
+Fluences of light for each optode (i.e. source and detector) was estimated by Monte Carlo simulations using [MCXlab](http://mcx.space/wiki/index.cgi?Doc/MCXLAB) developed by ([Fang and Boas, 2009](#ref_fang2009)). Sensitivity values in each voxel of each channel were be computed by multiplication of fluence rate distributions using the adjoint method according to the Rytov approximation as described in ([Boas et al., 2002](#ref_boas2002)). NIRSTORM can call MCXLAB and calculate the fluences for each optode. To do so, one has to set the MCXLAB folder path in matlab and **has a dedicated graphics card** since MCXLAB is running by parallel computation using GPU. 
  
 * Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Compute fluences for optodes by MCXlab"**. Enter the fluences output path as set the parameters as the
 following snapshot. 
@@ -462,3 +462,6 @@ Chowdhury RA, Lina JM, Kobayashi E, Grova C., _MEG source localization of spatia
 
 <a name="ref_machado2014"></a>
 Machado A, Marcotte O, Lina JM, Kobayashi E, Grova C., _Optimal optode montage on electroencephalography/functional near-infrared spectroscopy caps dedicated to study epileptic discharges_. J Biomed Opt. 2014 Feb;19(2):026010 [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/24525860)
+
+<a name="ref_fang2009"></a>
+Fang Q. and Boas DA., _Monte Carlo simulation of photon migration in 3D turbid media accelerated by graphics processing units_, Opt. Express 17, 20178-20190 (2009) [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/19997242)
