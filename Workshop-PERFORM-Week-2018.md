@@ -466,6 +466,8 @@ Note that standard L-Curve method ([Hansen, 2000](#ref_hansen2000)) was applied 
 Boas D, Culver J, Stott J, Dunn A. _Three dimensional Monte Carlo code for photon migration through complex heterogeneous media including the adult human head_. Opt Express. 2002 Feb 11;10(3):159-70 [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/19424345)
 
 <a name="ref_boas2004"></a>
+Boas D.A., Dale A.M., Franceschini M.A., 2004b. Diffuse optical imaging of brain activation: approaches to optimizing image sensitivity, resolution, and accuracy. NeuroImage, Academic Press. pp. S275-S288
+[pubmed](https://www.ncbi.nlm.nih.gov/pubmed/15501097)
 
 <a name="ref_hansen2000"></a>
 Hansen C. and O’Leary DP., _The Use of the L-Curve in the Regularization of Discrete Ill-Posed Problems_. SIAM J. Sci. Comput., 14(6), 1487–1503 [SIAM](https://doi.org/10.1137/0914086)
