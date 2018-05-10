@@ -192,7 +192,7 @@ The functional view of the protocol consists of:
 
 ### Forward problem
 
-The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set (this is the item `NIRS head model`). 
+The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel ([Boas et al., 2002](#ref_boas2002)). Akin to EEG, this is called here the **head model** and is already provided in the given data set (this is the item `NIRS head model`). 
 
 Note that Nirstorm offers head model computation by a calling a photon propagation simulation software: MCXlab. For additional details, please refer to this [optional tutorial](#optional---forward-problem). 
 
@@ -447,6 +447,9 @@ Note that standard L-Curve method (Hansen, 2000) was applied to optimize the reg
 <img src="./images/nirs_tuto_reconstruction_wMNE_results.png" alt="MNE results" style="height: 150px;"/>
 
 # References
+
+<a name="ref_boas2002"></a>
+Boas D, Culver J, Stott J, Dunn A. _Three dimensional Monte Carlo code for photon migration through complex heterogeneous media including the adult human head_. Opt Express. 2002 Feb 11;10(3):159-70 [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/19424345)
 
 <a name="ref_arridge2001"></a>
 Arridge SR, _Methods in diffuse optical imaging_. Philos Trans A Math Phys Eng Sci. 2011 Nov 28;369(1955):4558-76  [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/22006906)
