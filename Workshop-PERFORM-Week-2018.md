@@ -427,7 +427,7 @@ Once you hit the "Run" button, Nirstorm will call MCXlab and calculate all the f
 * Checkbox **"Mask sensitivity projection in gray matter"** allows to constrain sensitivity values to the gray matter to the cortex surface. 
 * **"Smooth the surface based sensitivity map"** will spatially smooth the sensitivity according to the FWHM value. 
 
-After running this process, a NIRS head model file called **"NIRS head model from fluence"** will be showed in the functional folder. Note that in Nirstorm, volumic sensitivity values were interpolated onto the cortical surface using the Voronoi based method proposed by ([Grova et al., 2006(#ref_grova2006)]). This volume to surface interpolation method has the ability to preserve sulco-gyral morphology.
+After running this process, a NIRS head model file called **"NIRS head model from fluence"** will be showed in the functional folder. Note that in Nirstorm, volumic sensitivity values were interpolated onto the cortical surface using the Voronoi based method proposed by ([Grova et al., 2006](#ref_grova2006)). This volume to surface interpolation method has the ability to preserve sulco-gyral morphology.
 
 To visualize the sensitivity or head model on the cortical space, one need to first extract the sensitivity data as functional data mapped onto the cortical mesh. 
 
