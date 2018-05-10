@@ -191,7 +191,7 @@ The functional view of the protocol consists of:
 
 The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel (Boas et al., 2002). Akin to EEG, this is called here the **head model** and is already provided in the given data set (this is the item `NIRS head model`). 
 
-**In this tutorial, considering that we will focusing more on the reconstruction, a pre-calculated head model is already included. NIRSTORM enables users to calculate the head model from the sketch. For details of it, please refer to the _OPTIONAL 1_ in the end of this tutorial.** 
+Note that Nirstorm offers head model computation by a calling a photon propagation simulation software: MCXlab. For additional details, please refer to this [optional tutorial](#optional-forward-problem). 
 
 The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage. Double-click on **Summed sensitivies WL1**.
 
@@ -241,14 +241,13 @@ By repeating the same process for both HbO and HbR, results should look like:
 
 <img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
 
-
-#### NIRSTORM also includes classical depth weighted Minimum Norm Estimate (MNE) to perform the reconstitution. Please refer to _**OPTIONAL 2**_ in the end of this tutorial for details.   
+Nirstom also includes classical depth weighted Minimum Norm Estimate (MNE) to perform reconstitution. Please refer to [this optional tutorial](#optional-mne) for details.   
 
 ## Optimal montage
 
-This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across  head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
+This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
  
-Here, the computation of the optimal NIRS montage consists here of finding the set of optode coordinates whose **sensitivity to a predefined region of interest is maximized**.
+Here, the computation of the optimal NIRS montage consists here of finding the set of optode coordinates whose **sensitivity to a predefined region of interest is maximized** ([Machado et al., 2014](#ref_machado2014)).
 
 To achieve this, this process requires:
 * an antomical MRI,
@@ -399,7 +398,7 @@ Here is an example of optimal montage with a larger region: the right precentral
 
 ![cortical scout](./images/OM_demo_result_precentral_top_view.png) ![cortical scout](./images/OM_demo_result_precentral_side_view.png)
 
-### OPTIONAL 1 - Forward problem calculation
+## Optional - Forward problem
 
 Fluences of light for each optode (i.e. source and detector) was estimated by Monte Carlo simulations using MCXLAB developed by (Fang and Boas, 2009, http://mcx.space/wiki/index.cgi?Doc/MCXLAB). Sensitivity values in each voxel of each channel were be computed by multiplication of fluence rate distributions using the adjoint method according to the Rytov approximation as described in (Boas et al., 2002). NIRSTORM can call MCXLAB and calculate the fluences for each optode. To do so, one has to set the MCXLAB folder path in matlab and **has a dedicated graphics card** since MCXLAB is running by parallel computation using GPU. 
  
@@ -429,13 +428,13 @@ After running this process, a NIRS head model file called **"NIRS head model fro
 
 To visualize the sensitivity or head model on the cortical space, one need to Drag and drop **"AvgStderr Visual (13)"** into the process field and press "Run". In the process menu, select **"NIRS > Extract sensitivity surfaces from head model"**. The sensitivity profile of each wavelength of the whole montage will be listed as **"Summed sensitivites -WL1"** and **"Summed sensitivites -WL1"**. Users are also able to check the channel wised sensitivity map. Double click **"Sensitivites - WL1"** and **"Sensitivites - WL2"** and enter the number for instance "101" in the **"Time panel"** to show the sensitivity map of S1D1. With the same logic, 210 will be used for S2D10.
 
-### OPTIONAL 2 - Reconstruction using depth weighted Minimum Norm Estimate (MNE)
+## Optional - MNE
 
-Minimum norm estimation is one of the most widely used reconstruction method in NIRS tomography. It minimizes the l2-norm of the reconstruction error along with Tikhonov regularization (Boas et al., 2004b). 
+Minimum norm estimation (MNE) is one of the most widely used reconstruction method in NIRS tomography. It minimizes the l2-norm of the reconstruction error along with Tikhonov regularization (Boas et al., 2004b). 
 
 Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Source reconstruction - wMNE"**.
 
-All the parameter definitions have the same meanning as ones in MEM panel. Compute noise covariance of the baseline MNE will compute the noise covariance matrix according to the baseline window defined below. Otherwise, identity matrix will be used to model the noise covariance.
+All the parameter definitions have the same meanning as in the MEM panel. Compute noise covariance of the baseline MNE will compute the noise covariance matrix according to the baseline window defined below. Otherwise, the identity matrix will be used to model the noise covariance.
 
 <img src="./images/nirs_tuto_reconstruction_wMNE_parameters.png" alt="MNE params" style="height: 150px;"/>
 
@@ -455,3 +454,5 @@ Amblard C,, Lapalme E. and Jean-Marc Lina JM, _Biomagnetic source detection by m
 <a name="ref_chowdhury2013"></a>
 Chowdhury RA, Lina JM, Kobayashi E, Grova C., _MEG source localization of spatially extended generators of epileptic activity: comparing entropic and hierarchical bayesian approaches_. PLoS One. 2013;8(2):e55969. doi: 10.1371/journal.pone.0055969. Epub 2013 Feb 13. [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/23418485)
 
+<a name="ref_machado2014"></a>
+Machado A, Marcotte O, Lina JM, Kobayashi E, Grova C., _Optimal optode montage on electroencephalography/functional near-infrared spectroscopy caps dedicated to study epileptic discharges_. J Biomed Opt. 2014 Feb;19(2):026010 [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/24525860)
