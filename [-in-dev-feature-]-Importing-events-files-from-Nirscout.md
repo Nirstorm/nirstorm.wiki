@@ -15,4 +15,8 @@ For example, the two first lines mean that Event1 coded by XXXX starts after sam
 # How to use it ? 
 
 
+Keep in mind that you can rename events after giving them a name. 
+
 # Merging Events 
+
+If related events are coded by difference codes in the .evt file, you can merged them by giving them the same name. 
