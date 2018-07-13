@@ -10,12 +10,13 @@ A threshold of SCI > 0.75 is recommended by the authors in [1].
 
 # Implementation
 
-Input: fNIRS time-series
-Parameters:
-   * bandpass window to extract the cardiac band
-Ouput: SCI map
+**Input**: fNIRS time-series
 
-[TODO: process parameter panel]
+**Parameters**: bandpass window to extract the cardiac band
+
+**Ouput**: SCI map
+
+[TODO: snapshot process parameter panel]
 [TODO: SCI map from finger tapping data]
 
 The the SCI map can be thresholded by [TODO FIND Brainstorm tool] and applied to the channelFlags by [TODO FIND Brainstorm tool]
