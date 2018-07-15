@@ -10,7 +10,7 @@ It should specify at least:
 - the authors
 
 After that, unit tests can be written and put in [nirstorm/test](https://github.com/Nirstorm/nirstorm/tree/master/test).
-All tests regarding one process should be put in the same file. Each unit tests in this file should be as minimal as possible and involve the smallest possible data set. It is highly recommended to forge test data within unit tests (as opposed to expect data to be downloaded or provided by the user). Refer to these [matlab guidelines on unit testing](https://www.mathworks.com/help/matlab/matlab-unit-test-framework.html).
+All tests regarding one process should be put in the same file. Each unit test in this file should be as minimal as possible and involve the smallest possible data set. It is highly recommended to forge test data within unit tests (as opposed to expect data to be downloaded or provided by the user). Refer to these [matlab guidelines on unit testing](https://www.mathworks.com/help/matlab/matlab-unit-test-framework.html).
 
 # Naming conventions
 
