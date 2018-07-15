@@ -1,5 +1,3 @@
-# Coding approach
-
 We try to follow a doc-driven and test-driven development approach. 
 A good start is to write a dedicated wiki page describing the process one is about to code. 
 It should specify at least:
