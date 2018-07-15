@@ -1,16 +1,18 @@
-# Coding workflow
+# Coding approach
 
 We try to follow a doc-driven and test-driven development approach. 
 A good start is to write a dedicated wiki page describing the process one is about to code. 
 It should specify at least:
 - what the process is doing
 - the reference publications if any
-- the description of data inputs and outputs
 - the description of input parameters
+- the description of data inputs and outputs
 - the authors
 
 After that, unit tests can be written and put in [nirstorm/test](https://github.com/Nirstorm/nirstorm/tree/master/test).
 All tests regarding one process should be put in the same file. Each unit test in this file should be as minimal as possible and involve the smallest possible data set. It is highly recommended to forge test data within unit tests (as opposed to expect data to be downloaded or provided by the user). Refer to these [matlab guidelines on unit testing](https://www.mathworks.com/help/matlab/matlab-unit-test-framework.html).
+
+See []() for a more details about the development process.
 
 # Naming conventions
 
@@ -44,17 +46,33 @@ my_enum.CHOICE_2 = 1
   `nst_install` to ensure that only one version of nirtorm is installed.
 - `run_tests.m` -- to run unit tests available in **`test`**
 
-# Write a process
+# Development workflow
 
 1. Write a wiki page with a tentative specification of the process. It is better to ask for someone's review.
-This page can be hosted in the wiki of your own github space.
-2. Create a dedicated git branch with a name relfecting the feature to be implemented
+This page should be hosted in the nirstorm wiki if you have access or else  in your own github fork of nirstorm.
+The name of the page should start with '[WIP]' while it's being developed.
+2. Create a dedicated git branch with a name reflecting the feature to be implemented
 3. Write a test and put it in **`test`**`/MyProcessTest.m`. See how other processes are coded and check [this brainstorm tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping)
 4. Write the actual process in **`bst_plugin`**`/process_nst_my_process.m`
-5. If the process is meant to be part of the main nirstorm installation, add this file name to **`bst_plugin`**`/MANIFEST`.
-Alternatively, you can tag this file to be part of a dedicated installation scenario by creating eg MANIFEST.my_wip_feature then it will be only installed if `my_wip_feature` is specified as an extra installation scenario, eg using `nst_install('link', 'my_wip_feature')`.
+5. While it's in development stage, add the process filename to **`bst_plugin`**`/MANIFEST.wip`. Then it can be
+installed by `nst_install('link', 'wip')`
+5. Alternatively, you can tag this file to be part of a dedicated installation scenario by creating eg MANIFEST.my_wip_feature then it will be only installed if `my_wip_feature` is specified as an extra installation scenario, eg using `nst_install('link', 'my_wip_feature')`.
 6. Push your feature branch to your upstream 
-7. Make a pull request into the master branch of the nirstorm project
+7. Once it's ready, make a pull request into the master branch of the nirstorm project
 8. Wait for review and merge
 9. Pull changes from origin into your local master
 10. You can delete the feature branch in local and upstream repos
+11. When a process is finalized and considered stable, move its filename to the main MANIFEST file.
+
+# Brainstorm process API
+
+Refer to [this brainstorm tutorial](https://neuroimage.usc.edu/brainstorm/Tutorials/TutUserProcess) for the basic API.
+
+# NIRS data model
+
+# Unit testing
+
+
+
+
+ 
