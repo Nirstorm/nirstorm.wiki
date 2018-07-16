@@ -49,17 +49,17 @@ my_enum.CHOICE_2 = 1
 1. Write a wiki page with a tentative specification of the process. It is better to ask for someone's review.
 This page should be hosted in the nirstorm wiki if you have access or else  in your own github fork of nirstorm.
 The name of the page should start with '[WIP]' while it's being developed.
-2. Create a dedicated git branch with a name reflecting the feature to be implemented
-3. Write a test and put it in **`test`**`/MyProcessTest.m`. See how other processes are coded and check [this brainstorm tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping)
+2. Create a dedicated git branch (locally) with a name reflecting the feature to be implemented
+3. Write a test and put it in **`test`**`/MyProcessTest.m`.
 4. Write the actual process in **`bst_plugin`**`/process_nst_my_process.m`
 5. While it's in development stage, add the process filename to **`bst_plugin`**`/MANIFEST.wip`. Then it can be
 installed by `nst_install('link', 'wip')`
 5. Alternatively, you can tag this file to be part of a dedicated installation scenario by creating eg MANIFEST.my_wip_feature then it will be only installed if `my_wip_feature` is specified as an extra installation scenario, eg using `nst_install('link', 'my_wip_feature')`.
 6. Push your feature branch to your upstream 
-7. Once it's ready, make a pull request into the master branch of the nirstorm project
+7. Once it's ready, make a pull request into the master branch of the nirstorm project on github
 8. Wait for review and merge
-9. Pull changes from origin into your local master
-10. You can delete the feature branch in local and upstream repos
+9. Pull changes from origin into your local master to get the merged changes
+10. You can delete the feature branch in local and upstream repository
 11. When a process is finalized and considered stable, move its filename to the main MANIFEST file.
 
 # Brainstorm process API
@@ -68,6 +68,21 @@ Refer to [this brainstorm tutorial](https://neuroimage.usc.edu/brainstorm/Tutori
 
 # NIRS data model
 
+Brainstorm separates the channel definition from the measured signals. 
+
+The channel definition mainly holds the sensor positions, head points and a processing history. In brainstorm, there is only one channel per sensor whereas NIRS requires several channels per sensor pair. Brainstorm is able to recognize NIRS channels using a convention for the channel name.
+The channel editor of brainstorm gives a good overview:
+![channel table](https://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping?action=AttachFile&do=get&target=NIRSTORM_tut_nirs_tapping_channel_table.png)
+
+
+Programmatically, the channel definition is stored in a channelmat structure that can be initialized by:
+```matlab
+ChannelMat = db_template('channelmat');
+ChannelMat.Channel = repmat(db_template('channeldesc'), 1, nb_channels);
+```
+
+You can review how NIRS data are loaded into brainstorm by checking the file [in_fopen_nirs_brs.m](brainstorm3/toolbox/io/in_fopen_nirs_brs.m) from Brainstorm. 
+ 
 # Unit testing
 
 
