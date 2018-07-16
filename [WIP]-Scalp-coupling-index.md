@@ -1,6 +1,6 @@
 # Method
 
-The scalp coupling index is a quality check to assess the correlation between the two wavelength channels in the cardiac band. It is originally described in [1]. It is applied to a given pair and comprises the following steps:
+The scalp coupling index is a quality check to assess the correlation between the two wavelength channels in the cardiac band. It is originally described in [1]. It is applied separately to each pair and comprises the following steps:
 * the signal is bandpass-filtered to keep only the cardiac band. In [1], they use a rather wide band of [0.5 - 2.5] Hz, but this can be left to the user to define.
 * amplitude normalization
 * SCI computation = absolute cross-correlation value at 0-time lag
