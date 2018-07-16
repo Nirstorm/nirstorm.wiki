@@ -89,7 +89,7 @@ Chapter 12. Random Effects Analysis. Academic Press, 2007
 
 # Implementation
 
-## process_nst_compute_design_matrix
+## process_nst_compute_design_matrix (deleted) 
 
 ![](http://i65.tinypic.com/qswor7.png)
 
@@ -120,20 +120,27 @@ This process aimed to determine the weight for the B matrix. Such as Y = XB +e. 
 
 Inputs : 
 * Hb data
-* Design matrix or a design_matrix_mat structure. 
+* Basis function ( Hrf, Gamma ...) 
+* Trend function ( Constant ) 
 
-Output : 
+Outputs : 
+The process creates 3/4 files : 
+* (optional) The design matrix 
+* B and its covariance covB
+* the residual error e = Y - XB 
 
-* B and the standard error e
-or a ChannelStats structure 
+## process_nst_compute_ttest
 
-> **TV**
+Inputs : 
+* B and its covariance 
+* spm-like contrast vector
+Outputs : 
+* A pmap of activation
 
-> Let's just output the results (effect maps and residuals) for now.
 
-> the data structure of Huppert is useful for them for prototyping purpose but it contains too many redundant data. Let's try to have only one instance of each piece of data at a time.
 
-> Then we have to add a process to compute stats from the GLM fitting. 
+
+
 
 ## Data Structure
 Our first process works by saving our data into a 'matrixmat' structure but for a better implementation we propose to implement new data structure in order to hold GLM parameters and data. having our own data structure will also let us define our own visualisation process ( eg visualisation of the design matrix, or the B parameters )  
