@@ -48,17 +48,17 @@ _Is this interface with SPM mandatory? Maybe we should review the [recent paper 
 
 ## Version breakdown
 
-### v1 (draft)
-- rely on band-passed filtered data
-- design matrix specification from the events, convolved with the canonical HRF
-- OLS fit
-- mapping of estimated beta values on the montage (channel-space)
-- SPM-like contrast vector
-- Bonferroni correction
-- second-level as a simple test on the average
+### v1 (draft) - Progress : 80%
+- rely on band-passed filtered data - DONE
+- design matrix specification from the events, convolved with the canonical HRF - DONE
+- OLS fit - DONE 
+- mapping of estimated beta values on the montage (channel-space) - Todo
+- SPM-like contrast vector - DONE
+- Bonferroni correction - DONE by brainstorm
+- second-level as a simple test on the average - Todo
 
-### v2 (draft)
-- output of statistics with p-value thresholding mechanism
+### v2 (draft) - Progress : DONE
+- output of statistics with p-value thresholding mechanism  - DONE by brainstorm
 
 ### v3
 - flexible design matrix definition with external regressors (use AUX channels, define proper external format if needed)
