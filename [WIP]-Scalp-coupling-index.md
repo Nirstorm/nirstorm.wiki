@@ -18,13 +18,31 @@ A threshold of SCI > 0.75 is recommended by the authors in [1].
 
 <img src="./images/nst_SCI_process_panel.png" alt="SCI process panel"/>
 
+# Result interpretation
+
+The following SCI map could be obtained from the sample NIRS finger tapping data set:
+
 <img src="./images/nst_SCI_motor_map.png" alt="SCI motor"/>
+
+Here are the signals for the pair S1D5, associated with an SCI of 0.7:
 
 <img src="./images/nst_SCI_motor_signal_high.png" alt="SCI signal motor"/>
 
+The signal wavelength 685nm has a rather low SNR with not clear heart beats. This means that the SCI will be low even if the other wavelength (680nm) has high SNR and clear heart beats. This is the main concern in this data set: most of the information is carried by the 830nm.  
+
+Here are the signals for the pair S1D6, associated with an SCI of 0.1:
+
 <img src="./images/nst_SCI_motor_signal_low.png" alt="SCI signal motor"/>
 
-The the SCI map can be thresholded by [TODO FIND Brainstorm tool] and applied to the channelFlags by [TODO FIND Brainstorm tool]
+SNR is comparable across wavelengths, but heart beats are not very clear. This is why SCI is very low.
+
+Lastly, not that a lot of channels have low SCI (<0.1) but some of these channels do contain hemodynamics activity with a clear HRF. Scalp coupling index is hence not an absolute quality check and should be supplemented with other measures and manual inspections.
+
+# Channel filtering based on SCI:
+
+Scalp coupling index computation is integrated in the process that tags bad channels, see [this page](https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-Preprocessing---channel-filtering)
+
+# References
 
 [1] [Pollonini L., Olds C., Abaya H., Bortfeld H., Beauchamp M.S., Oghalai J.S., _Auditory cortex activation to natural speech and simulated cochlear implant speech measured with functional near-infrared spectroscopy._, Hear Res. 2014 Mar;309:84-93. doi: 10.1016/j.heares.2013.11.007. Epub 2013 Dec 14.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3939048/)
 
