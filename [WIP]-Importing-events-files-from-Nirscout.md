@@ -13,6 +13,11 @@ The first column indicate when events start ( and stop ). The others columns ide
 For example, the two first lines mean that Event1 coded by XXXX starts after sample1 samples and end after sample2 samples. We also know that Event2 coded by YYYY stars after sample2 events.
 
 # How to use it ? 
+![](http://i65.tinypic.com/125582g.png)
 
+First you have to select the .evt file that contain your events. Then you have to input a name for each condition.
+Keep in mind that you can rename events after giving them a name. 
 
 # Merging Events 
+
+If related events are coded by difference codes in the .evt file, you can merged them by giving them the same name. 

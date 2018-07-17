@@ -1,4 +1,6 @@
-Outline:
+NIRSTORM is a Brainstorm plugin for fNIRS data analysis.
+# Outline:
+- [[Authors|Workshop-PERFORM-Week-2018#authors]]
 - [[Requirements|Workshop-PERFORM-Week-2018#requirements]]
 - [[Setup|Workshop-PERFORM-Week-2018#setup]]
     * [[Matlab|Workshop-PERFORM-Week-2018#matlab]]
@@ -14,6 +16,16 @@ Outline:
     * [[Optional - MNE|Workshop-PERFORM-Week-2018#optional---MNE]]
 
 - [[References|Workshop-PERFORM-Week-2018#references]]
+
+# Authors
+
+* Thomas Vincent, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada  
+  Centre EPIC, Institut de Cardiologie de Montréal, Montréal, Canada
+* Zhengchen Cai, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
+* Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada
+* Louis Bherer, Centre EPIC, Institut de Cardiologie de Montréal, Montréal, Canada
+* Jean-Marc Lina, Electrical Engineering Dpt, Ecole de Technologie Supérieure, Montréal, Canada
+* Christophe Grova, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
 
 # Requirements 
 
@@ -250,7 +262,7 @@ Nirstom also includes classical depth weighted Minimum Norm Estimate (MNE) to pe
 
 This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
  
-Here, the computation of the optimal NIRS montage consists here of finding the set of optode coordinates whose **sensitivity to a predefined region of interest is maximized** ([Machado et al., 2014](#ref_machado2014)).
+Here, the computation of the optimal NIRS montage consists here of finding the set of optode coordinates whose **sensitivity to a predefined region of interest is maximized** ([Machado et al., 2014](#ref_machado2014); [Pellegrino et al., 2016](#ref_pellegrino2016)).
 
 To achieve this, this process requires:
 * an antomical MRI,
@@ -435,7 +447,7 @@ To do so, drag and drop **"AvgStderr Visual (13)"** into the process field and p
 
 ## Optional - MNE
 
-Minimum norm estimation (MNE) is one of the most widely used reconstruction method in NIRS tomography. It minimizes the l2-norm of the reconstruction error along with Tikhonov regularization ([Boas et al., 2004)[#ref_boas2004]. 
+Minimum norm estimation (MNE) is one of the most widely used reconstruction method in NIRS tomography. It minimizes the l2-norm of the reconstruction error along with Tikhonov regularization ([Boas et al., 2004](#ref_boas2004)).
 
 Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Source reconstruction - wMNE"**.
 
@@ -455,6 +467,8 @@ Note that standard L-Curve method ([Hansen, 2000](#ref_hansen2000)) was applied 
 Boas D, Culver J, Stott J, Dunn A. _Three dimensional Monte Carlo code for photon migration through complex heterogeneous media including the adult human head_. Opt Express. 2002 Feb 11;10(3):159-70 [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/19424345)
 
 <a name="ref_boas2004"></a>
+Boas D.A., Dale A.M., Franceschini M.A. _Diffuse optical imaging of brain activation: approaches to optimizing image sensitivity, resolution, and accuracy_. NeuroImage. 2004. Academic Press. pp. S275-S288
+[pubmed](https://www.ncbi.nlm.nih.gov/pubmed/15501097)
 
 <a name="ref_hansen2000"></a>
 Hansen C. and O’Leary DP., _The Use of the L-Curve in the Regularization of Discrete Ill-Posed Problems_. SIAM J. Sci. Comput., 14(6), 1487–1503 [SIAM](https://doi.org/10.1137/0914086)
@@ -473,6 +487,9 @@ Chowdhury RA, Lina JM, Kobayashi E, Grova C., _MEG source localization of spatia
 
 <a name="ref_machado2014"></a>
 Machado A, Marcotte O, Lina JM, Kobayashi E, Grova C., _Optimal optode montage on electroencephalography/functional near-infrared spectroscopy caps dedicated to study epileptic discharges_. J Biomed Opt. 2014 Feb;19(2):026010 [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/24525860)
+
+<a name="ref_pellegrino2016"></a>
+Pellegrino G, Machado A, von Ellenrieder N, Watanabe S, Hall JA, Lina JM, Kobayashi E, Grova C., _Hemodynamic Response to Interictal Epileptiform Discharges Addressed by Personalized EEG-fNIRS Recordings_ Front Neurosci. 2016 Mar 22;10:102. [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/27047325)
 
 <a name="ref_fang2009"></a>
 Fang Q. and Boas DA., _Monte Carlo simulation of photon migration in 3D turbid media accelerated by graphics processing units_, Opt. Express 17, 20178-20190 (2009) [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/19997242)
