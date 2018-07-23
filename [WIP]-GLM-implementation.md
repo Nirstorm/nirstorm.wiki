@@ -116,9 +116,7 @@ Outputs :
 
 ## process_nst_compute_group_stat
 
-This process compute ttest at a groupe level.  This first implementation implement a test on the mean of the B : 
-
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;\hat{\beta}=\frac{1}{n}%20\sum%20\beta" title="\Large https://latex.codecogs.com/svg.latex?\Large&space;\hat{\beta}=\frac{1}{n}%20\sum%20\beta" /> 
+This process compute ttest at a groupe level.  This first implementation implement a test on the mean of the B : <img src="https://latex.codecogs.com/svg.latex?\Large&space;\hat{\beta}=\frac{1}{n}%20\sum%20\beta" title="\Large https://latex.codecogs.com/svg.latex?\Large&space;\hat{\beta}=\frac{1}{n}%20\sum%20\beta" /> 
 
 As every B are independent,<img src="https://latex.codecogs.com/svg.latex?\Large&space;\hat{\beta}=\frac{1}{n^2}%20\sum%20cov(\beta)" title="\Large https://latex.codecogs.com/svg.latex?\Large&space;\hat{\beta}=\frac{1}{n^2}%20\sum%20cov(\beta)" /> 
 
