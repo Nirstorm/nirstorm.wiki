@@ -27,7 +27,7 @@
 [tuto_workshop_perform_2018]: https://github.com/Nirstorm/nirstorm/wiki/Workshop-PERFORM-Week-2018
 [dev_guidelines]: https://github.com/Nirstorm/nirstorm/wiki/Development-guidelines
 [git_workflow]: https://github.com/Nirstorm/nirstorm/wiki/Git-workflow
-[matlab_vesion_support]: https://github.com/Nirstorm/nirstorm/wiki/Support-different-matlab-versions
+[matlab_version_support]: https://github.com/Nirstorm/nirstorm/wiki/Support-different-matlab-versions
 [wip_glm_implementation]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-GLM-implementation
 [wip_glm_stats]: https://github.com/Nirstorm/nirstorm/wiki/%5Bwip%5D-Statistical-inference-using-GLM
 [nirscout_event_import]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-Importing-events-files-from-Nirscout
