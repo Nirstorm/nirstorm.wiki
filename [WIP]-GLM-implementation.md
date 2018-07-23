@@ -48,11 +48,11 @@ _Is this interface with SPM mandatory? Maybe we should review the [recent paper 
 
 ## Version breakdown
 
-### v1 (draft) - Progress : 80%
+### v1 (draft) - Progress : 90%
 - rely on band-passed filtered data - DONE
 - design matrix specification from the events, convolved with the canonical HRF - DONE
 - OLS fit - DONE 
-- mapping of estimated beta values on the montage (channel-space) - Todo
+- mapping of estimated beta values on the montage (channel-space) - DONE
 - SPM-like contrast vector - DONE
 - Bonferroni correction - DONE by brainstorm
 - second-level as a simple test on the average - Todo
@@ -67,8 +67,8 @@ _Is this interface with SPM mandatory? Maybe we should review the [recent paper 
 - F-test contrasts
 
 ### v4
-- semantic contrast definition
-- advanced multiple comparison correction methods
+- semantic contrast definition DONE
+- advanced multiple comparison correction methods Check Brainstorm implementation
 
 ### v5
 - add cortical projection (before or after GLM, to work out)
