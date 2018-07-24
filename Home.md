@@ -28,8 +28,8 @@ Some processes require external dependencies:
 # Team
 
 Main developers:
- * ''Thomas Vincent, PERFORM Centre and physics dpt., Concordia University -- EPIC Center, Montreal Heart Institute, Montreal, Canada''
- * ''Zhengchen Cai, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada'
+ * ''Thomas Vincent, EPIC Center, Montreal Heart Institute, Montreal, Canada -- PERFORM Centre and physics dpt., Concordia University, Monreal, Canada''
+ * ''Zhengchen Cai, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
  * ''Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada''
  
 Collaborators:

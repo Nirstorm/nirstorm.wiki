@@ -48,11 +48,11 @@ _Is this interface with SPM mandatory? Maybe we should review the [recent paper 
 
 ## Version breakdown
 
-### v1 (draft) - Progress : 80%
+### v1 (draft) - Progress : 90%
 - rely on band-passed filtered data - DONE
 - design matrix specification from the events, convolved with the canonical HRF - DONE
 - OLS fit - DONE 
-- mapping of estimated beta values on the montage (channel-space) - Todo
+- mapping of estimated beta values on the montage (channel-space) - DONE
 - SPM-like contrast vector - DONE
 - Bonferroni correction - DONE by brainstorm
 - second-level as a simple test on the average - Todo
@@ -67,8 +67,8 @@ _Is this interface with SPM mandatory? Maybe we should review the [recent paper 
 - F-test contrasts
 
 ### v4
-- semantic contrast definition
-- advanced multiple comparison correction methods
+- semantic contrast definition DONE
+- advanced multiple comparison correction methods Check Brainstorm implementation
 
 ### v5
 - add cortical projection (before or after GLM, to work out)
@@ -87,33 +87,11 @@ NeuroImage
 Statistical Parametric Mapping: The Analysis of Functional Brain Images
 Chapter 12. Random Effects Analysis. Academic Press, 2007
 
+
+
+***
+
 # Implementation
-
-## process_nst_compute_design_matrix (deleted) 
-
-![](http://i65.tinypic.com/qswor7.png)
-
-This process return the design matrix specification from the events, convolved with the canonical HRF.
-Inputs : 
-* Hb data
-* Basis function ( Hrf, Gamma ...) 
-* Trend function ( Constant ) 
-
-Output : 
-* Design matrix
-
-> **TV**
-> Let's use the `matrixmat` data type of brainstorm for this, see toolbox/io/import_matrix.m
-
-> to test it, create a random matrix: `my_mat = randn(10, 100);`
-
-> Warning: convention is nb vectors x nb samples (time is in the 2nd axis whereas the convention of SPM is 1st axis).
-
-> Then right-click on a functional data folder. File > Import Data Matrix and select `my_mat`
-> now you have an object "Imported matrix" that you can view as an image or signals, use the embedded features
-> of brainstorm. So we don't have to code our own display ;)
-
-> Looking at the code, there are fields to indicate signal labels that we can set. They will be our regressor names for the design matrix.
 
 ## process_nst_compute_glm
 This process aimed to determine the weight for the B matrix. Such as Y = XB +e. This process also return the error e that is made when using this model.
@@ -130,16 +108,23 @@ The process creates 3/4 files :
 * the residual error e = Y - XB 
 
 ## process_nst_compute_ttest
-
 Inputs : 
 * B and its covariance 
 * spm-like contrast vector
 Outputs : 
 * A pmap of activation
 
+## process_nst_compute_group_stat
 
+This process compute ttest at a groupe level.  This first implementation implement a test on the mean of the B : oups
 
+Degree of freedom is the mean of the degree of freedom used in subject analysis. 
 
+Inputs : 
+Every Subject's B and covB that you want to include in the group analysis.
+
+Output : 
+* A pmap of activation
 
 
 ## Data Structure

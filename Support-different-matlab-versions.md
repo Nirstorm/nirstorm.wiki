@@ -1,6 +1,6 @@
 Maintaing compatibility with different matlab versions can be tricky. Only in the latest version 2017b, there is a tool  to help on that: [codeCompatibilityReport](https://www.mathworks.com/help/matlab/ref/codecompatibilityreport.html).
 
-If you work with an earlier version of matlab than R2017b and so codeCompatibilityReport is not available, the python script dist_tools/check_backward_compatibility.py can list matlab functions used in the nirstorm package and display their release date.
+If you work with an earlier version of matlab than R2017b and so codeCompatibilityReport is not available, the python script [dist_tools/check_backward_compatibility.py](https://github.com/Nirstorm/nirstorm/blob/master/dist_tools/check_backward_compatibility.py) can list matlab functions used in the nirstorm package and display their release date.
 It works by parsing the matlab reference documentation available on the local installation (automatically resolved using [matlabroot](https://www.mathworks.com/help/matlab/ref/matlabroot.html)).
 
 The script `check_backward_compatibility.py` does not take any argument. Its output should look like:
