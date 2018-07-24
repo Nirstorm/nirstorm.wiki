@@ -5,7 +5,7 @@ Distances between sources and detectors involved in the same channels can be use
 
 # Main process
 
-This process is available in NIRS > compute separations. It takes NIRS data as input and compute all channels separations based on the channel definition. It takes no additional parameters.
+This process is available in NIRS > Compute separations. It takes NIRS data as input and compute all channels separations based on the channel definition. It takes no additional parameters.
 
 The output is a map of separation distances in millimeters.
 
