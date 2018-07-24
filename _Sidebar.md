@@ -6,6 +6,7 @@
     - [Optimal montage][tuto_optimal_montage]
     - [Workshop Perform 2018][tuto_workshop_perform_2018]
 * Manual:
+    - [Optode separations][optodes_separations]
     - [Scalp coupling index][scalp_coupling_index]
 * Contribute:
     - [Development-guidelines][dev_guidelines]
@@ -21,6 +22,7 @@
 [home]: https://github.com/Nirstorm/nirstorm/wiki
 [installation]: https://github.com/Nirstorm/nirstorm/wiki/Installation
 [scalp_coupling_index]: https://github.com/Nirstorm/nirstorm/wiki/Scalp-coupling-index
+[optodes_separations]: https://github.com/Nirstorm/nirstorm/wiki/Optode-separations
 [tuto_finger_tapping]: https://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping
 [tuto_cortical_reconstruction]: https://github.com/Nirstorm/nirstorm/wiki/Cortical-reconstruction-with-MNE-and-MEM
 [tuto_optimal_montage]: https://github.com/Nirstorm/nirstorm/wiki/Optimal-montage
