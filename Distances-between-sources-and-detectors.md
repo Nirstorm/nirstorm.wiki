@@ -9,19 +9,21 @@ This process is available in NIRS > Compute separations. It takes NIRS data as i
 
 The output is a map of separation distances in centimeters.
 
-TODO: add snapshot on finger tapping.
+Here are the separations for the finger tapping data set:
+ 
+![separation_tapping](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/nst_separations_tapping.png)
 
 # Compute function
 
 The core function can be called via:
 ```matlab
-separations = process_compute_separations('Compute', ChannelDefs);
+separations = process_nst_separations('Compute', ChannelDefs);
 ```
 where:
    * `ChannelDefs` is the channel descriptions as loaded by brainstorm (cf `db_template('channeldesc')`)
    * `separations` is a **column** vector (nb_channels x 1)
 
 **Important**: output unit of the Compute function is the same as in the channel definition (meters).
-This is different from the output of the process which is in cm (better for display of NIRS channels) 
+This is different from the output of the process which is in centimeters (better for display of NIRS channels) 
 
  
