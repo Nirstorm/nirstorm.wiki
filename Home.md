@@ -30,6 +30,7 @@ Some processes require external dependencies:
 Main developers:
  * ''Thomas Vincent, EPIC Center, Montreal Heart Institute, Montreal, Canada -- PERFORM Centre and physics dpt., Concordia University, Monreal, Canada''
  * ''Zhengchen Cai, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
+ * ''Edouard Delaire, Laboratoire d'Imagerie Biomédicale et CENIR-ICM, Paris, France''
  * ''Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada''
  
 Collaborators:
