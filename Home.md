@@ -1,8 +1,12 @@
 Welcome to the nirstorm wiki!
 
-# Matlab version and dependencies
+# Installation requirements
+
+## Matlab version
 
 Development is currently done under **matlab versions 2015a and 2017a** so these are more likely to be compatible than other matlab versions. However, we try to support backward compatibility as much as possible. If an error occurs with your installation, please [post the issue](https://github.com/Nirstorm/nirstorm/issues).
+
+## External dependencies
 
 Some processes require external dependencies:
  - [Cplex version >= 12.3](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex): for optimal montage
