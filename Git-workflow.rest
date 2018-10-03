@@ -12,6 +12,8 @@ Initialize local repository (once)
 Remotes
 -------
 
+To create a fork of nirstorm in your Github space, go to the `main project page<https://github.com/Nirstorm/nirstorm>`_ and click on the "Fork" button on the top right. Refer to this `help page<https://help.github.com/articles/fork-a-repo/>`_ to know more about the fork process.
+
 Configure remote repos::
 
   git remote -v # show all remote repo
