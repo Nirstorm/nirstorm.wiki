@@ -8,7 +8,7 @@ To create a fork of nirstorm in your Github space, go to the `main project page 
 
 Your fork repository of nirstorm will be where you upload the modifications you have made locally. Then you issue a pull request to the main nirstorm repository which has to be reviewed before being incorporated (see section "Normal workflow").
 
-The main repository and your fork version are called remotes.
+The main repository and your fork version are called "remotes".
 
 Initialize local repository (once)
 ----------------------------------
@@ -17,7 +17,7 @@ The following will get the current version of nirstorm from the main github repo
 
   git clone git@github.com:Nirstorm/nirstorm.git nirstorm_trunk 
 
-Under gitkraken, click on File > Clone repo. Specify the target location on your hard drive and fill the URL field with: git@github.com:Nirstorm/nirstorm.git. 
+Under gitkraken, click on File > Clone repo. Specify the target location on your hard drive and fill the URL field with: ``git@github.com:Nirstorm/nirstorm.git``. 
 
 Remotes
 -------
