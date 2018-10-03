@@ -6,7 +6,7 @@ Create a fork on github (once)
 
 To create a fork of nirstorm in your Github space, go to the `main project page <https://github.com/Nirstorm/nirstorm>`_ and click on the "Fork" button on the top right. Refer to this `help page <https://help.github.com/articles/fork-a-repo/>`_ to know more about the fork process.
 
-Your fork repository of nirstorm will be where you upload the modifications you have made locally. Then you issue a pull request to the main nirstorm repository which has to be reviewed before being incorporated.
+Your fork repository of nirstorm will be where you upload the modifications you have made locally. Then you issue a pull request to the main nirstorm repository which has to be reviewed before being incorporated (see section "Normal workflow").
 
 The main repository and your fork version are called remotes.
 
