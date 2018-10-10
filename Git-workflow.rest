@@ -1,6 +1,9 @@
 Configuration
 *************
 
+The following explains how to synchronize a local copy of nirstorm with git. It can be done using the command line or using gitkraken (free for non-commercial use) which is the recommended GUI for git. You can read the `getting-started-guide <https://support.gitkraken.com/getting-started/guide>`_, which gives a very concise presentation of how git works. To use gitkraken, `download <https://www.gitkraken.com/download>`_, install it and create an account as requested. 
+ 
+
 Create a fork on github (once)
 ----------------------------------
 
