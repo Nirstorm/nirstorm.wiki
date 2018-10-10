@@ -18,9 +18,9 @@ Initialize local repository (once)
 
 The following will get the current version of nirstorm from the main github repository and store in a folder called nirstorm_trunk in the current directory::
 
-  git clone git@github.com:Nirstorm/nirstorm.git nirstorm_trunk 
+  git clone https://github.com/Nirstorm/nirstorm.git nirstorm_trunk 
 
-Under gitkraken, click on File > Clone repo. Specify the target location on your hard drive and fill the URL field with: ``git@github.com:Nirstorm/nirstorm.git``. 
+Under gitkraken, click on File > Clone repo. Specify the target location on your hard drive (field "Where to clone to") and fill the URL field with: ``https://github.com/Nirstorm/nirstorm.git``. 
 
 Remotes
 -------
@@ -28,12 +28,16 @@ Remotes
 Configure remote repos::
 
   git remote -v # show all remote repo
-  git remote add origin git@github.com:Nirstorm/nirstorm.git #official repo (rarely push directly)
+
+The origin repository (main nirstorm github repository) should already bet set to https://github.com/Nirstorm/nirstorm.git.
+
+Add your fork repository as the upstream remote (replace `user_name` with your user name).
+
+Using ssh::
   git remote add upstream git@github.com:user_name/nirstorm.git #my fork of repo (forked on github), uses ssh
 
-May be needed to interact with another contributor::
-
-  git remote add otheruser git@github.com:other_user_name/nirstorm.git #my friend's fork
+Using https::
+  git remote add upstream https://github.com/user_name/nirstorm.git git@github.com:user_name/nirstorm.git 
 
 Under gitkraken, use the plus sign (+) located in the left panel under the section "REMOTE".
 
