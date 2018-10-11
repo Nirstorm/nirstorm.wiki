@@ -1,0 +1,1 @@
+convert Selection_333.png -resize 1000 -depth 8 -colors 255 OM_cortical_roi_Desikian_precentral_right.png
