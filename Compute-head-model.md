@@ -21,8 +21,7 @@ In practice, M is computed as the product of the source fluence and the detector
 
 # Process parameters
 
-<img src="./images/process_import_head_model_parameters.png" alt="Parameters for head model importation"/>
-
+![https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/process_import_head_model_parameters.png](Parameters for head model importation)
 
 
 # Ouputs
