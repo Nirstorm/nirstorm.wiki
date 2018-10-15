@@ -8,7 +8,11 @@ In practice, M is computed as the product of the source fluence and the detector
 
 # Inputs
 
-* NIRS data (montage definition)
+* NIRS data (montage definition): on which the process is applied (dragged-and-dropped in the process panel).
+* 5-layers segmentation: 
+
+  The segmentation volume used to compute fluence data must be available in the anatomy folder and labeled **"segmentation_5tissue"**. It is a volume of tissue indexes (integer from 0 to 4) with the same shape as the MRI, typically produced by freesurfer.
+
 * fluences computed at each vertex in the field of view:
 
   Fluence volumes can be computed for a given anatomy using **refer to ...**. Alternatively, if you are using a nirstorm anatomical template (eg Colin27_4NIRS), precomputed fluences are available online and can be downloaded on demand from this process.
@@ -18,6 +22,8 @@ In practice, M is computed as the product of the source fluence and the detector
 # Process parameters
 
 <img src="./images/process_import_head_model_parameters.png" alt="Parameters for head model importation"/>
+
+
 
 # Ouputs
 
