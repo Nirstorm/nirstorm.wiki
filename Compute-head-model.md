@@ -39,7 +39,25 @@ In practice, M is computed as the product of the source fluence and the detector
 
 ![head model parameters](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/head_model_computation_output_db.png)
 
+The process create a head model brainstorm object (in green in the above figure), that can be used for source reconstruction of signal projection [TODO: link to doc].
+
 # Example
 
+The sensitivity maps can be extracted from the head model as brainstorm cortical functional mappings. To do so, drag-and-drop the same NIRS data on which the head model was computed, then use the process "Extract sensitivity surfaces from head model".
+
+It will produce :
+- the sum of all sensitivity values across pairs, for each wavelength
+- the sensitivity maps for each pair and each wavelength.
+
+Here is an example produced on the motor sample data:
  
-  
+![head model parameters](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/sensitivity_map_output_db.png)
+
+The following image shows the summed sensitivity map for wavelength 685nm:
+ 
+![head model parameters](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/sensitivity_map_sum.png)
+
+For the pairwise sensitivity maps, we used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So time=101 corresponds to S1D1. With the same logic, time=210 is used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map is then empty at these positions. 
+
+Here is the sensitivity map for source S2 and detector D4 (note the temporal marker at 204 s):
+![head model parameters](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/sensitivity_map_S2D4.png)
