@@ -1,10 +1,10 @@
 A head model describes how a given montage "illuminates" the brain. The term "head model" comes from the MEG/EEG literature, but the term "lead field matrix" is used in the NIRS setting.
   
-This matrix is of size `nb_pairs x nb_wavelength x nb_vertices` and comprises the sensitivity of each cortical vertex with respect to a given optode pairs at a given wavelength. More precisely, for a given pair of source-detector, the sensitivity is proportional to the amount of light emitted by the source that is able to reach a given cortical point and scattered back to the detector.
+This matrix is of size `nb_pairs x nb_wavelength x nb_vertices` and comprises the sensitivity of each cortical vertex with respect to a given optode pair at a given wavelength. For a given pair of source-detector, the sensitivity is proportional to the amount of light emitted by the source that is able to reach a given cortical point and scattered back to the detector. This sensitivity value is the product of the source fluence and the detector fluence (up to a normalization factor).  
 
 It is involved in the forward model that links cortical hemodynamic signals to the optical signals measured by the montage: `y_scalp(lambda) = M(lambda) * y_cortex(lambda)`.
 
-In practice, M is computed as the product of the source fluence and the detector fluence.   
+The process "Compute head model from fluence" computes the lead field matrix based on a given montage and pre-computed fluences.
 
 # Inputs
 
@@ -49,7 +49,7 @@ It will produce :
 - the sum of all sensitivity values across pairs, for each wavelength
 - the sensitivity maps for each pair and each wavelength.
 
-Here is an example produced on the motor sample data:
+Here is an example produced on motor data:
  
 ![head model parameters](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/sensitivity_map_output_db.png)
 
