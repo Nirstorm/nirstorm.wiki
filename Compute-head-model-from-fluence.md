@@ -1,4 +1,4 @@
-A head model describes how a given montage "illuminates" the brain. The term "head model" comes from the MEG/EEG literature, but the term "lead field matrix" is used in the NIRS setting.
+A head model describes how a given montage "illuminates" the brain. The term "head model" comes from the MEG/EEG literature, however the term "lead field matrix" is more often used in the NIRS setting.
   
 This matrix is of size `nb_pairs x nb_wavelength x nb_vertices` and comprises the sensitivity of each cortical vertex with respect to a given optode pair at a given wavelength. For a given pair of source-detector, the sensitivity is proportional to the amount of light emitted by the source that is able to reach a given cortical point and scattered back to the detector. This sensitivity value is the product of the source fluence and the detector fluence (up to a normalization factor).  
 
