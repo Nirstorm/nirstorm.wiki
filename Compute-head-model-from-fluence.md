@@ -39,11 +39,11 @@ The process "Compute head model from fluence" computes the lead field matrix bas
 
 ![head model parameters](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/head_model_computation_output_db.png)
 
-The process create a head model brainstorm object (in green in the above figure), that can be used for source reconstruction of signal projection [TODO: link to doc].
+The process create a head model brainstorm object (in green in the above figure), that can be used for [source reconstruction](https://github.com/Nirstorm/nirstorm/wiki/Workshop-PERFORM-Week-2018#cortical-reconstruction-using-cmem) or signal projection.
 
 # Example
 
-The sensitivity maps can be extracted from the head model as brainstorm cortical functional mappings. To do so, drag-and-drop the same NIRS data on which the head model was computed, then use the process "Extract sensitivity surfaces from head model".
+Sensitivity maps can be extracted from the head model as brainstorm cortical functional mappings. To do so, drag-and-drop the same NIRS data on which the head model was computed, then use the process "Extract sensitivity surfaces from head model".
 
 It will produce :
 - the sum of all sensitivity values across pairs, for each wavelength
