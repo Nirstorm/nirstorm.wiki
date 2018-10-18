@@ -15,7 +15,7 @@ The process "Compute head model from fluence" computes the lead field matrix bas
 
 * fluences computed at each vertex in the field of view:
 
-  Fluence volumes can be computed for a given anatomy using **refer to ...**. Alternatively, if you are using a nirstorm anatomical template (eg Colin27_4NIRS), precomputed fluences are available on-line and will be downloaded on demand from this process.
+  Fluence volumes can be computed for a given anatomy using **refer to ...**. Alternatively, if you are using a nirstorm anatomical template (eg Colin27_4NIRS), precomputed fluences are available on-line and can be downloaded automatically by this process.
 
   **Warning:** fluence data take a lot of disk space (~1Mb per vertex, ~6Gb for a whole cortex - per wavelength). However, the download process will only fetch the fluence data that are required for the input montage. Expect between 200 Mb -- 500 Mb of fluence data for a typical NIRS montage. 
 
