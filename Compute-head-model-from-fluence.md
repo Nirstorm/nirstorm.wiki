@@ -31,9 +31,9 @@ The process "Compute head model from fluence" computes the lead field matrix bas
 
 * **Grey matter masking**: constrain fluence data to the grey matter, to avoid partial volume effects.
 
-* **Spatial smoothing**: smooth the output cortical sensitivity maps.
+* **Spatial smoothing FWHM**: full at half maximum of the spatial smoothing. If 0, then smoothing is not applied.
 
-* **Smoothing FWHM**: full at half maximum of the spatial smoothing.
+* **Threshold below percentile**: threshold sensitivity values based on given percentile. The percentile is computed on all values (all pairs and wavelengths). If 0, then no thresholding is applied. 
 
 # Ouputs
 
