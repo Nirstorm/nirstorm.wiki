@@ -31,25 +31,25 @@ The process "Compute head model from fluence" computes the lead field matrix bas
 
 * **Grey matter masking**: constrain fluence data to the grey matter, to avoid partial volume effects.
 
-* **Spatial smoothing FWHM**: full at half maximum of the spatial smoothing. If 0, then smoothing is not applied.
+* **Spatial smoothing FWHM**: full width at half maximum of the spatial smoothing. If 0, then smoothing is not applied.
 
-* **Threshold below percentile**: threshold sensitivity values based on given percentile. The percentile is computed on all values (all pairs and wavelengths). If 0, then no thresholding is applied. 
+* **Threshold below percentile**: Set to 0 the sensitivity values below the given percentile. The percentile is computed on all values (all pairs and wavelengths). If given percentile is 0, then no thresholding is applied. 
 
-# Ouputs
+# Outputs
 
 ![head model parameters](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/head_model_computation_output_db.png)
 
-The process create a head model brainstorm object (in green in the above figure), that can be used for [source reconstruction](https://github.com/Nirstorm/nirstorm/wiki/Workshop-PERFORM-Week-2018#cortical-reconstruction-using-cmem) or signal projection.
+The process creates a head model brainstorm object (in green in the above figure), that can be used for [source reconstruction](https://github.com/Nirstorm/nirstorm/wiki/Workshop-PERFORM-Week-2018#cortical-reconstruction-using-cmem) or signal projection.
 
 # Example
 
 Sensitivity maps can be extracted from the head model as brainstorm cortical functional mappings. To do so, drag-and-drop the same NIRS data on which the head model was computed, then use the process "Extract sensitivity surfaces from head model".
 
-It will produce :
+It will produce:
 - the sum of all sensitivity values across pairs, for each wavelength
 - the sensitivity maps for each pair and each wavelength.
 
-Here is an example produced on motor data:
+Here is an example produced on some motor data:
  
 ![head model parameters](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/sensitivity_map_output_db.png)
 
@@ -57,7 +57,7 @@ The following image shows the summed sensitivity map for wavelength 685nm:
  
 ![head model parameters](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/sensitivity_map_sum.png)
 
-For the pairwise sensitivity maps, we used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So time=101 corresponds to S1D1. With the same logic, time=210 is used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map is then empty at these positions. 
+For the pairwise sensitivity maps, we used a trick to store pair information in the temporal axis. The two first digits of the time value (from the right) correspond to the detector index and the remaining digits to the source index. So time=101 corresponds to S1D1. With the same logic, time=210 is used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map is then empty at these positions. 
 
 Here is the sensitivity map for source S2 and detector D4 (note the temporal marker at 204 s):
 ![head model parameters](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/sensitivity_map_S2D4.png)
