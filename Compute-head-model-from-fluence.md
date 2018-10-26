@@ -33,7 +33,7 @@ The process "Compute head model from fluence" computes the lead field matrix bas
 
 * **Spatial smoothing FWHM**: full width at half maximum of the spatial smoothing. If 0, then smoothing is not applied.
 
-* **Threshold below percentile**: Set to 0 the sensitivity values below the given percentile. The percentile is computed on all values (all pairs and wavelengths). If given percentile is 0, then no thresholding is applied. 
+* **Threshold (% of max-min)**: Set to 0 the sensitivity values below the given percentage of value amplitude. The threshold is computed as `min + thresh_%/100 * (max - min)`, where `max` and `min` are evaluated over sensitivity values for all pairs and wavelengths. If this parameter is 0, then no thresholding is applied. 
 
 # Outputs
 
