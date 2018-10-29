@@ -33,7 +33,10 @@ The process "Compute head model from fluence" computes the lead field matrix bas
 
 * **Spatial smoothing FWHM**: full width at half maximum of the spatial smoothing. If 0, then smoothing is not applied.
 
-* **Threshold (% of max-min)**: Set to 0 the sensitivity values below the given percentage of value amplitude. The threshold is computed as `min + thresh_%/100 * (max - min)`, where `max` and `min` are evaluated over sensitivity values for all pairs and wavelengths. If this parameter is 0, then no thresholding is applied. 
+* **Threshold (% of max-min)**: Set to 0 the sensitivity values below the given percentage of value amplitude. The threshold is computed as `min + thresh_%/100 * (max - min)`, where `max` and `min` are evaluated over sensitivity values for all pairs and wavelengths. If this parameter is 0, then no thresholding is applied.
+
+* ** Use all possible pairs **: use all combinations of source/detector instead of actual montage. This is useful in the case of multiple subject acquisitions, where pairings vary but the optode coordinates remain the same. It happens when filtering channels based on measured signals: some subjects may discard some pairs while others may keep them.
+To save time, compute the head model on all pairs once and then use process "Extract sub head model" [TODO: add link]. 
 
 # Outputs
 
