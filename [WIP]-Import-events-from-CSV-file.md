@@ -1,4 +1,4 @@
-Stimulation events may not have been transmitted via TTL signals that get recorded in the AUX channels. In this case, synchronization between event timings has to be performed externally. For example, the experimenter can manually note the starting time of the stimulations. Temporal imprecision of around half a second is still acceptable since hemodynamic fluctuations are quite slow. A common and easy way to store stimulation events is to use the Coma Separated Value (CSV) Format. For example, it can be produced by saving events collected by [[http://psychtoolbox.org/|psychtoobox]] via the csvwrite matlab function.  [[http://docs.expyriment.org/Tutorial.html|Expyriment]] automatically saves event data as XPD files which are CSV files with an extra header.
+Stimulation events may not have been transmitted via TTL signals that get recorded in the AUX channels. In this case, synchronization between event timings has to be performed externally. For example, the experimenter can manually note the starting time of the stimulations. Temporal imprecision of around half a second is still acceptable since hemodynamic fluctuations are quite slow. A common and easy way to store stimulation events is to use the Coma Separated Value (CSV) Format. For example, it can be produced by saving events collected by [psychtoobox](http://psychtoolbox.org/) via the csvwrite matlab function. [Expyriment](http://docs.expyriment.org/Tutorial.html) automatically saves event data as XPD files which are CSV files with an extra header.
 
 The process "Events > Import from CSV table file" can import such tabular data which is assumed to be organized as follows:
 
@@ -9,14 +9,14 @@ The process "Events > Import from CSV table file" can import such tabular data w
  * one optional column can indicate the ending time or the duration
 
 Here is an example of such table CSV file:
-
-{{{
+```
 event_label, onset, duration
 audio, 1.5, 5
 audio, 11, 5
 visual, 20, 3
 visual, 25, 3
-}}}
+```
+
 Column headers are (1srt row): "event_label", "onset", "duration".  There are 4 event trials (ie 4 rows) and 2 event types: "visual" and "audio" which are stored in the first column. The second column, labelled "onset" gives the starting times of the event. The third column labelled "duration" gives their durations. Here the time unit is in second but one can use its own unit and specify it during the importation. Lastly, let's assume that the paradigm started at t=13 sec. after the beginning of the NIRS recording, ie the first event was "audio" at t=14.5 sec.
 
 With a basic text editor (notepad, gedit...), copy and save this example in a file called "paradigm.csv". Assuming the data in "sample_nirs.zip" has been imported (see NIRS finger tapping tutorial), drag and drop the item "Subject01 |- S01_Block_FO_LH_Run01 |- Link to raw file" in the process panel. Select the process "Events > Import from CSV table file" and fill the options as in the following picture. Note that the time origin has an offset of 13 sec.
