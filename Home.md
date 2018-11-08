@@ -14,7 +14,8 @@ Some processes require external dependencies:
  - [Cplex version >= 12.3](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex): for optimal montage
  - [MCXlab](http://mcx.space/wiki/index.cgi?Doc/MCXLAB): for computation of fluences (Cuda GPU is strongly recommended)
  - The matlab **Curve Fitting Toolbox** is required to perform motion correction  
-
+ - The matlab **Signal Processing Toolbox** is required to perform filtering
+  
 # Tutorials
 
   - [Optimal montage](https://github.com/Nirstorm/nirstorm/wiki/Optimal-montage) (experiment planning -- optimal sensor arrangement on the scalp)
