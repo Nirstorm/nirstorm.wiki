@@ -43,6 +43,6 @@ Main developers:
  
 Collaborators:
  * ''Amanda Spilkin, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
- * ''Louis Bherer, Centre de recherche, Institut de Cardiologie de Montréal, Montréal, Canada''
  * ''Jean-Marc Lina, Electrical Engineering Dpt, Ecole de Technologie Supérieure, Montréal, Canada''
  * ''Christophe Grova, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
+ * ''Louis Bherer, EPIC Center, Montreal Heart Institute, Montreal, Canada''
