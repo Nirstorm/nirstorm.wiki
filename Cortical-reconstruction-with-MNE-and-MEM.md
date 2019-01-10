@@ -15,7 +15,7 @@ Authors:
 # Requirements
 * you have already completed the [brainstorm introduction tutorials #1 to #6](http://neuroimage.usc.edu/brainstorm/Tutorials) and the [basic Nirstorm tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping)
 * The [nirstorm plugin](https://github.com/Nirstorm/nirstorm#installation) has been installed.
-* Download and uncompress the file: [sample_nirs_reconstruction.zip](http://thomasvincent.xyz/nst_data/tutorials/sample_nirs_reconstruction.zip). It contains a Brainstorm protocol file with NIRS data and anatomy for one subject, as well as pre-computed fluence data for the same subject in a separate folder.
+* Download and uncompress the file: [sample_nirs_reconstruction.zip](http://thomasvincent.xyz/nst_data/tutorials/sample_NIRS_Reconstruction.zip). It contains a Brainstorm protocol file with NIRS data and anatomy for one subject, as well as pre-computed fluence data for the same subject in a separate folder.
 * Start Brainstorm
 
 # Data setup
