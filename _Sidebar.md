@@ -8,6 +8,7 @@
 * Manual:
     - [Optode separations][optodes_separations]
     - [Scalp coupling index][scalp_coupling_index]
+    - [Remove glitch artifacts][remove_glitches]
     - [Compute head model from fluence][compute_head_model_from_fluence]
 * Contribute:
     - [Development-guidelines][dev_guidelines]
@@ -24,6 +25,7 @@
 [installation]: https://github.com/Nirstorm/nirstorm/wiki/Installation
 [scalp_coupling_index]: https://github.com/Nirstorm/nirstorm/wiki/Scalp-coupling-index
 [optodes_separations]: https://github.com/Nirstorm/nirstorm/wiki/Optode-separations
+[remove_glitches]: https://github.com/Nirstorm/nirstorm/wiki/Remove-glitches
 [compute_head_model_from_fluence]:https://github.com/Nirstorm/nirstorm/wiki/Compute-head-model-from-fluence
 [tuto_finger_tapping]: https://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping
 [tuto_cortical_reconstruction]: https://github.com/Nirstorm/nirstorm/wiki/Cortical-reconstruction-with-MNE-and-MEM
