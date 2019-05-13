@@ -16,7 +16,6 @@
     - [Matlab version support][matlab_version_support]
 * Work in progress:
     - [GLM implementation][wip_glm_implementation]
-    - [GLM stats][wip_glm_stats]
     - [Nirscout events importation][nirscout_event_import]
     - [Preprocs - channel filtering][channel_tagging]
     - [Dynamical montage][wip_sig_plots]
