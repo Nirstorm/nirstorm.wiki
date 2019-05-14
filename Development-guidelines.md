@@ -27,8 +27,20 @@ my_enum.CHOICE_2 = 1
 ```
 - we try to limit to 80 chars/line when possible
 - explicit variable and function names, eg avoid one-letter variable like `w = 100`, use instead `weight = 100`. Even for counters, it is better to use `isample`, `ivertex` than `ii`, `j`, `k`...
-- all brainstorm process functions must start with `process_nst_`
-- all nirstorm functions that are not brainstorm processes should start with `nst_` 
+
+- all Nistorm files should should follow one of these two patterns:
+* nst_process_{module}_{process name}.m for all the Nirstorm process.
+* nst_{module}_{function name}.m for all Nirstorm functions that are not brainstorm processes
+
+Module should one these 8 modules depending on its main functions :   
+ * io -> for input/output 
+ * bst* -> for database helpers, manupulating brainstorm objects 
+ * core* -> for core features, like format definitions, enumerations, 
+ * math* -> for mathematical calculations
+ * preproc_* -> for preprocessing 
+ * glm* -> for GLM related functions
+ * ppl* -> for pipelines 
+ * misc* -> unsorted
 
 # File organization
 
