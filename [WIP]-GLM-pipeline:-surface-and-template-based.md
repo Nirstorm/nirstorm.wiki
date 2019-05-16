@@ -86,8 +86,14 @@ Finally, all processings are run with:
 nst_ppl_surface_template_V1('analyse', options, subject_names); % Run the full pipeline
 ```
 
-   Here is the content of the brainstorm protocol after execution:
+   Here is the commented illustration of the resulting brainstorm protocol after execution:
 
    ![result DB](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/ppl_tmpl_surf_result_db.png)
+ 
+   The number at the beginning of each comment indicates the processing order.
 
+   The group-level maps (`HbO | con_t-+ motor` and `HbR | con_t-+ motor`) thresholded at 0.05 with Bonferroni correction are:
+
+   ![result maps](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/ppl_tmpl_surf_group_tmaps.png) 
+    
 
