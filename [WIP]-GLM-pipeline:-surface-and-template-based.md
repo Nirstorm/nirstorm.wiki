@@ -94,6 +94,6 @@ nst_ppl_surface_template_V1('analyse', options, subject_names); % Run the full p
 
    The group-level maps (`HbO | con_t-+ motor` and `HbR | con_t-+ motor`) thresholded at 0.05 with Bonferroni correction are:
 
-   ![result maps](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/ppl_tmpl_surf_result_group_tmaps.png) 
+   ![result maps](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/ppl_tmpl_surf_group_tmaps.png) 
     
 
