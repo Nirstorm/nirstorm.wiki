@@ -16,7 +16,7 @@ This [script](https://github.com/Nirstorm/nirstorm/blob/master/scripts/surface_t
 
 Refer to the comments in the [script](https://github.com/Nirstorm/nirstorm/blob/master/scripts/surface_template_full_group_pipeline_V1.m) for details about every steps.
 
-In what follows, the outline of the main steps is presented with illustrations of outputs:
+In what follows, the outline of the main steps is presented with output illustrations:
  
 1. Importation
   ```matlab
@@ -31,10 +31,11 @@ In what follows, the outline of the main steps is presented with illustrations o
   
   Here is the imported anatomy data. All subjects have the default anatomy that is the Colin27 template.
 
-  ![import anat](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/ppl_tmpl_surf_import_anat.png.png)
+  ![import anat](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/ppl_tmpl_surf_import_anat.png)
   
-   
-  Add snapshots here
+  Here is the imported functional data. For every subject, the raw data is located in a folder called "origin".
+
+  ![import func](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/ppl_tmpl_surf_import_func.png)
 
 2. Preprocessings
 
