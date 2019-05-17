@@ -21,13 +21,51 @@ Here is the montage and signal plots for the initial subject:
 
 ## Minimal example script
 
-This [script](https://github.com/Nirstorm/nirstorm/blob/master/scripts/surface_template_full_group_pipeline_V1.m) provides a minimal working example of the pipeline on the set of 10 dummy subjects. It starts by importing raw data files in brainstorm. It performs some default preprocessings up to cortical projection on the Colin27 template. Then a GLM with precoloring is run for all nodes of the surface to produce subject-level contrast maps. These maps finally enter a group-level GLM producing mixed effects contrast maps.
+This [script](https://github.com/Nirstorm/nirstorm/blob/master/scripts/surface_template_full_group_pipeline_V1.m) provides a minimal working example of the pipeline on the set of 10 dummy subjects. The main steps are:
 
-Refer to the comments in the [script](https://github.com/Nirstorm/nirstorm/blob/master/scripts/surface_template_full_group_pipeline_V1.m) for details about every steps.
+* importation of raw data files in brainstorm. 
+* default preprocessings up to cortical projection on the Colin27 template. 
+* a GLM with precoloring is run for all nodes of the surface to produce subject-level contrast maps. 
+* group-level GLM producing mixed effects contrast maps.
 
-In what follows, the outline of the main steps is presented with output illustrations:
+These steps are detailed in what follows.
+
+### 1. Setup
+
+The first part of the script takes care of insuring that brainstorm runs, setting the protocol and gathering sample data files.
+While customizing for your own study, adapt this part to build a list of nirs file names. Note that for every nirs file, a side-car file "optodes.txt" can be provided to specify the montage.
  
-### 1. Importation
+```matlab
+%% Setup brainstorm
+if ~brainstorm('status')
+    % Start brainstorm without the GUI if not already running
+    brainstorm nogui
+end
+
+%% Check Protocol
+protocol_name = 'TestSurfaceTemplateGroupPipelineV1';
+if isempty(bst_get('Protocol', protocol_name))
+    gui_brainstorm('CreateProtocol', protocol_name, 1, 0); % UseDefaultAnat=1, UseDefaultChannel=0
+end
+
+% Set template for default anatomy
+nst_bst_set_template_anatomy('Colin27_4NIRS_Jan19');
+ 
+%% Fetch data
+% Get list of local nirs files for the group data.
+% The function nst_io_fetch_sample_data takes care of downloading data to
+% .brainstorm/defaults/nirstorm/sample_data if necessary
+[nirs_fns, subject_names] = nst_io_fetch_sample_data('template_group_tapping'); 
+```
+
+### 2. Get pipeline default options
+
+```matlab
+options = nst_ppl_surface_template_V1('get_options'); % get default pipeline options 
+```
+`options` is a struct gathering all default options, that can be customized afterwards.
+
+### 3. Importation
   ```matlab
   sFiles = nst_ppl_surface_template_V1('import', options, nirs_fns, subject_names);
   ```
@@ -43,11 +81,11 @@ In what follows, the outline of the main steps is presented with output illustra
 
   ![import func](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/ppl_tmpl_surf_import_func.png)
 
-### 2. Event reading
+### 4. Event reading
 
-   The stimulation events are encoded in various ways across experiments. They can be bundled in the nirs files or stored in external files. So it is left to the user to load the events, just after importation. 
+   In general, the stimulation events can be encoded in various ways, depending on the NIRS device or the experiment configuration. They can be bundled in the nirs files or stored in external files. So it is left to the user to load the events, just after importation. 
    
-   In the current example, events are read from the 1st auxiliary channel, renamed as "motor". The events duration is then injected while converting to extended events. Here is the code:   
+   In the current example, events are read from the 1st auxiliary channel, then renamed as "motor". The events duration is finally injected while converting to extended events. Here is the code:   
    ```matlab
 % Read stimulation events from AUX channel
 for ifile=1:length(sFiles)
@@ -70,7 +108,7 @@ end
  
    ![import func](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/ppl_tmpl_surf_loaded_evts.png)
     
-### 3. Preprocessings and GLM
+### 5. Preprocessings and GLM
 
 The only mandatory parameters for the processing part of the pipeline are:
 * the events to include in the design matrix of the GLM 
@@ -90,11 +128,11 @@ Finally, all processings are run with:
 nst_ppl_surface_template_V1('analyse', options, subject_names); % Run the full pipeline
 ```
 
-   Here is the commented illustration of the resulting brainstorm protocol after execution:
+   Here is the commented illustration of the resulting brainstorm protocol after execution (the number at the beginning of each comment indicates the processing order):
 
    ![result DB](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/ppl_tmpl_surf_result_db.png)
  
-   The number at the beginning of each comment indicates the processing order.
+
 
    The group-level maps (`HbO | con_t-+ motor` and `HbR | con_t-+ motor`) thresholded at 0.05 with Bonferroni correction are:
 
