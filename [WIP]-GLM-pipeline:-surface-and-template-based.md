@@ -138,4 +138,6 @@ nst_ppl_surface_template_V1('analyse', options, subject_names); % Run the full p
 
    ![result maps](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/ppl_tmpl_surf_group_tmaps.png) 
     
+## Example script with all options
+
 
