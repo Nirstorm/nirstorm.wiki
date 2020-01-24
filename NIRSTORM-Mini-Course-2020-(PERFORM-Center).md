@@ -318,13 +318,16 @@ Switch to the "anatomy" view of the protocol. The anatomy data of subject **Subj
 Besides, note that the quality of this mesh is critical since it will the support of the reconstruction. Some mesh inconsistencies (crossing edges, non-manifolds, zero-length edges...) can occur during segmentation and have to been avoided or fixed.
 
 The anatomy view should look like:
+
 ![anaData](https://github.com/Nirstorm/nirstorm/wiki/images/nirs_tuto_reconstruction_anatomy_view.png)
+
 **Verify that the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
 #### Pre-processed functional data
 
 The provided functional data is already preprocessed. Preprocessings were similar to the previous tutorial on channel-space analysis, except for the Modified Beer-Lambert Law (MBLL). The MBLL was here applied only partially without taking into account for the light path length correction. Indeed the cortical reconstruction process will take care of it, by explicitly modeling the light path through the head layers.
 
+![ReconDataSet](https://user-images.githubusercontent.com/29985544/73053612-2cec1380-3e56-11ea-92c3-ae8d88e3a33e.png)
 
 The functional view of the protocol consists of:
    - **VisualTask_BlockDesign**:  contains the raw acquisition data.  
@@ -341,7 +344,7 @@ The functional view of the protocol consists of:
 	 - _Visual (13 files)_:  13 block trials exported from NIRS dOD | low(0.1Hz) with a window size of -10 seconds to 40 seconds. These are peri-stimuli signal chunks. 
 	 - _AvgStderr Visual (13)_: block-average of visual trials (13 files), with standard error. This pre-processed signal will be the input of the reconstruction.
 
-<img src="./images/nirs_tuto_reconstruction_functional_data.png" alt="Functional plots" style="height:150px;"/>
+![ReconData](https://user-images.githubusercontent.com/29985544/73053611-2c537d00-3e56-11ea-866f-85c331315e5f.png)
 
 ### Forward problem
 
@@ -354,7 +357,7 @@ The visualize the current head model, first let's look at summed sensitivities w
 To go into more details, the head model can be explored channel-wise. Double click on **Sensitivites - WL1** and **Sensitivites - WL2**. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So time=101 corresponds to S1D1. With the same logic, time=210 is used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map is then empty at these positions.
 The following .gif figure shows the summed sensitivity profile of the montage (top) and the sensitivity map of each channel (bottom).
 
-<img src="./images/nirs_tuto_reconstruction_sensitivities.gif" alt="Functional plots" style="height: 150px;"/>
+![sensitivity](https://user-images.githubusercontent.com/29985544/73053614-2cec1380-3e56-11ea-9cca-af8fb0676c56.png)
 
 ### Inverse problem
 
@@ -367,7 +370,7 @@ To run the NIRS reconstruction using cMEM:
 * Drag and drop **AvgStderr Visual (13)** into the process field
 * Click "Run". In the process menu, select NIRS > **Source reconstruction - cMEM**. 
 
-<img src="./images/nirs_tuto_reconstruction_cMEM_parameters0.png" alt="cMEM parameters" style="height:150px;"/>
+![cMEM_Panel](https://user-images.githubusercontent.com/29985544/73053606-2c537d00-3e56-11ea-87d7-c98b87ed2443.png)
 
 The parameters of this process are:
  * **Depth weighting factor for MNE**: 0.5  
@@ -378,7 +381,7 @@ The parameters of this process are:
  
 Clicking on "Run" opens another parameter panel:
 
-<img src="./images/nirs_tuto_reconstruction_cMEM_parameters.png" alt="cMEM parameters" style="height:150px;"/>
+![cMEM](https://user-images.githubusercontent.com/29985544/73053604-2bbae680-3e56-11ea-8f37-94d983d8951b.png)
 
 * Select **cMEM** in the **MEM options** panel. Keep most of the parameters by default and set the other parameters as: 
  - **Data definition > Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
@@ -391,11 +394,11 @@ Unfold **AvgStderrL Visual(13)** to show the MEM reconstruction results. To revi
 To show the reconstructed time courses of HbO/HbR, one need to define a region where to extract these time courses.    
 Switch to the "scout" tab in the view control panel. Then click on the scout "Visual". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
 
-<img src="./images/nirs_tuto_reconstruction_cMEM_scout_panel.png" alt="cMEM scout panel" />
+![Scout_Panel](https://user-images.githubusercontent.com/29985544/73053613-2cec1380-3e56-11ea-888f-07c022b2c064.png)
 
 By repeating the same process for both HbO and HbR, results should look like:
 
-<img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
+![cMEMResults](https://user-images.githubusercontent.com/29985544/73053607-2c537d00-3e56-11ea-8850-aa89bc329d05.png)
 
 Nirstom also includes classical depth weighted Minimum Norm Estimate (MNE) to perform reconstitution. Please refer to [this optional tutorial](#optional---mne) for details.   
 
@@ -408,7 +411,7 @@ Fluences data reflecting light propagation from any head vertex can be estimated
 Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Compute fluences for optodes by MCXlab"**. Enter the fluences output path as set the parameters as the
 following snapshot. 
 
-<img src="./images/mcxlab_process_setup.png" alt="MCXlab process" style="height: 150px;"/>
+![MNE](https://user-images.githubusercontent.com/29985544/73053608-2c537d00-3e56-11ea-9807-b22227112a3d.png)
 
 All these parameters are described in details on [MCXLAB wiki page](http://mcx.space/wiki/index.cgi?Doc/README). 
 
@@ -421,7 +424,7 @@ Once you hit the "Run" button, Nirstorm will call MCXlab and calculate all the f
 
 * Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Compute head model from fluence"**. 
 
-<img src="./images/head_model_computation_setup.png" alt="head model process" style="height: 150px;"/>
+![MNEResults](https://user-images.githubusercontent.com/29985544/73053610-2c537d00-3e56-11ea-80cb-06fc9c5be7d1.png)
 
 * Copy and paste the fluence file path used previoulsy into the Fluence Data Source. 
 * Checkbox **"Mask sensitivity projection in gray matter"** allows to constrain sensitivity values to the gray matter to the cortex surface. 
