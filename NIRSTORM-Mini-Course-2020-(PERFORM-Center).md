@@ -532,7 +532,7 @@ By repeating the same process for both HbO and HbR, results should look like:
 
 ![cMEMResults](https://user-images.githubusercontent.com/29985544/73053607-2c537d00-3e56-11ea-8850-aa89bc329d05.png)
 
-Nirstom also includes classical depth weighted Minimum Norm Estimate (MNE) to perform reconstitution. Please refer to [this optional tutorial]([https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29#optional---mne](mne)) for details.   
+Nirstom also includes classical depth weighted Minimum Norm Estimate (MNE) to perform reconstitution. Please refer to [this optional tutorial](https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29#optional---mne) for details.   
 
 
 
