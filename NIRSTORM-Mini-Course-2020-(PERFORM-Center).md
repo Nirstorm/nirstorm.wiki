@@ -114,17 +114,26 @@ Here is a cheat sheet on the main brainstorm features that will be used during t
 
 <img src="./images/brainstorm_cheat_sheet_panels.png" alt="Workshop setup report"/>
 
-## Channel-space analysis: extraction of the motor response
+## Module 1 : Channel-space analysis: extraction of the motor response
 
 <img src="./images/tuto_nirs_tapping_averaged_response.png" alt="Tapping result"/>
 
 Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping#Import_anatomy) in the channel space. This link points directly to the data importation section and skips the first parts. You don't need to follow the setup sections of this tutorial since all details should have been covered previously in the current wiki page.
 
-**Important:** you will find the data set required required for this tutorial in the downloaded sample data folder:  `Nirstorm_workshop_PERFORM_2018/channel_space_analysis/sample_nirs`. 
+**Important:** you will find the data set required required for this tutorial in the downloaded sample data folder:  `Nirstorm_workshop_PERFORM_2020/channel_space_analysis/sample_nirs`. 
 
 **Note:** if you don't have the matlab Curve Fitting Toolbox, skip the motion correction step.
+@todo : ask brainstorm to change color for HbO/HbR
 
-## Cortical reconstruction using cMEM
+
+## Module 2 : Statistical processing using GLM 
+@todo 
+
+## Module 3 : Optimum Montage
+@todo 
+
+## Module 4 : Cortical reconstruction using cMEM
+
 
 This tutorial illustrates how to perform NIRS reconstruction: estimate NIRS signals in the cortical layer that were at the origin of the signals measured in the channel-space on the scalp.
 
