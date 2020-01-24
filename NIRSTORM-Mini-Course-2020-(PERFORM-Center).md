@@ -411,7 +411,7 @@ Fluences data reflecting light propagation from any head vertex can be estimated
 Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Compute fluences for optodes by MCXlab"**. Enter the fluences output path as set the parameters as the
 following snapshot. 
 
-![MNE](https://user-images.githubusercontent.com/29985544/73053608-2c537d00-3e56-11ea-9807-b22227112a3d.png)
+![fluences](https://github.com/Nirstorm/nirstorm/wiki/images/mcxlab_process_setup.png)
 
 All these parameters are described in details on [MCXLAB wiki page](http://mcx.space/wiki/index.cgi?Doc/README). 
 
@@ -424,7 +424,7 @@ Once you hit the "Run" button, Nirstorm will call MCXlab and calculate all the f
 
 * Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Compute head model from fluence"**. 
 
-![MNEResults](https://user-images.githubusercontent.com/29985544/73053610-2c537d00-3e56-11ea-80cb-06fc9c5be7d1.png)
+![forwardmodel](https://github.com/Nirstorm/nirstorm/wiki/images/head_model_computation_setup.png)
 
 * Copy and paste the fluence file path used previoulsy into the Fluence Data Source. 
 * Checkbox **"Mask sensitivity projection in gray matter"** allows to constrain sensitivity values to the gray matter to the cortex surface. 
@@ -444,13 +444,11 @@ Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Ru
 
 All the parameter definitions have the same meanning as in the MEM panel. Compute noise covariance of the baseline MNE will compute the noise covariance matrix according to the baseline window defined below. Otherwise, the identity matrix will be used to model the noise covariance.
 
-<img src="./images/nirs_tuto_reconstruction_wMNE_parameters.png" alt="MNE params" style="height: 150px;"/>
+![MNE](https://user-images.githubusercontent.com/29985544/73053608-2c537d00-3e56-11ea-9807-b22227112a3d.png)
 
 Note that standard L-Curve method ([Hansen, 2000](#ref_hansen2000)) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter. That's why it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. Reconstruction results will be listed under "AvgStderr Visual (13)". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.
 
-<img src="./images/nirs_tuto_reconstruction_wMNE_Lcurves.png" alt="MNE L-curves" style="height: 150px;"/>
-
-<img src="./images/nirs_tuto_reconstruction_wMNE_results.png" alt="MNE results" style="height: 150px;"/>
+![MNEResults](https://user-images.githubusercontent.com/29985544/73053610-2c537d00-3e56-11ea-80cb-06fc9c5be7d1.png)
 
 # References
 
