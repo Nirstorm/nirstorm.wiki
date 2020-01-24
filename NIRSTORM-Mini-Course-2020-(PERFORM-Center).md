@@ -82,7 +82,7 @@ Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the p
 
 Uncompress the archive in the folder of your choice, eg your `Documents` folder. Then change the matlab directory to the folder where you uncrompressed the archive, eg `Documents/nirstorm-0.4`. **Make sure brainstorm is running** and run the following command in the matlab prompt:
 ```
-nst_install('copy');
+nst_install('copy',{'wip'});
 ```
 
 This will install all nirstorm processes into brainstorm. 
