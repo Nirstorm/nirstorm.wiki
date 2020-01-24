@@ -14,7 +14,7 @@ NIRSTORM is a Brainstorm plugin for fNIRS data analysis.
     * [[Module 3 : Optimal Montage|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#module-3--optimum-montage]]
     * [[Module 4 : Cortical reconstruction using cMEM|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#module-4--cortical-reconstruction-using-cmem]]
 
-- [[References|Workshop-PERFORM-Week-2018#references]]
+- [[References|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#references]]
 
 # Authors
 
