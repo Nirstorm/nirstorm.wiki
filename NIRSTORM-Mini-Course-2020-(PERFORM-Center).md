@@ -248,22 +248,38 @@ You can also use brainstorm panel to chose the statistical threshold and the met
 * Drag and drop "Hb [Topo] | high(0.01Hz) | resample(5Hz)" into the process field and press "Run". In the process menu, select "NIRS-wip > GLM - 1st level design and fit. and repeat the same process as above but select pre-whitening instead of pre-coloring.
 
 
-
 ## Second Level Analysis (group level)
 
 ### Data setup 
 * From the menu of the Brainstorm main panel:
 File > Load protocol > Load from zip file > Select the downloaded protocol file: 'Nirstorm_workshop_PERFORM_2020/GLM_analysis/protocol_nirs_glm_group.zip'
 
-In order to process the group level analysis, you have to do the subject analyssi for each suject. You should end up with 11 files named "Hb [Topo] | band(0.01-0.15Hz) | GLM OLS_precoloring fitted model" (one file per subject)
 
-In order to compute the group level analysis, drag and drop tem into the process field and press "Run". In the process menu, select "NIRS-wip > GLM - MFX group t-test.
+### Group analysis
 
-**Note** : In this process, we assume that the montage is consistent across subject. (eg the montage is the same for each subject). This process will only keep the non-bad channel from all the subject. If you are using a different montage for each subject or have missing channels, we recommend you to project the concentration variation on the cortex before doing the GLM. For more information see [this tutorial](add)
+To proceed to the group analysis, we will first do a group average by averaging each of the subject average. To do so, put every subject into the process field, and select the average file using the search option : 
+![field](https://user-images.githubusercontent.com/24530402/73059916-c4586300-3e64-11ea-8857-469debdd69f2.png)
+you should end up with 6 files to average : 
+
+![avg](https://user-images.githubusercontent.com/24530402/73060023-f669c500-3e64-11ea-83f8-e12f0704e2b0.png) 
+
+The result is in the group analysis folder and can be analyzed as previously : 
+![grp_average](https://user-images.githubusercontent.com/24530402/73060562-19e13f80-3e66-11ea-9298-6e9e3a93ecf2.png)
 
 
+To perform group analysis using GLM, select all subject in the process field, and select 'GLM_OLS con  + GraspingRight  - Rest' or 'GLM_white con  + GraspingRight  - Rest' (if you want to use pre-coloring or pre-whitening) and compute GLN - MFX group ttest. 
 
- 
+![mfx](https://user-images.githubusercontent.com/24530402/73060787-a0961c80-3e66-11ea-88a9-6f7387784853.png)
+
+We finaly end up with this result at the group level using GLM and pre-coloring : 
+
+![result_grp](https://user-images.githubusercontent.com/24530402/73062195-cf61c200-3e69-11ea-97be-11a3c96cae03.png) 
+
+The result is not significant when correcting for multiple comparison because of the group size of only 5 subject. 
+
+
+**Note** : In this process, we assume that the montage is consistent across subject. (eg the montage is the same for each subject). This process will only keep the non-bad channel from all the subject. If you are using a different montage for each subject or have missing channels, we recommend you to project the concentration variation on the cortex before doing the GLM. 
+
 
 ## Module 3 : Optimal Montage
 
