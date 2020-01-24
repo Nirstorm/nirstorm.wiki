@@ -1,7 +1,7 @@
 NIRSTORM is a Brainstorm plugin for fNIRS data analysis.
 # Outline:
 - [[Authors|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#authors]]
-- [[Requirements|NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29#requirements]]
+- [[Requirements|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#requirements]]
 - [[Setup|NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29#setup]]
     * [[Matlab|NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29#matlab]]
     * [[Brainstorm|NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29#brainstorm]]
