@@ -19,12 +19,11 @@ NIRSTORM is a Brainstorm plugin for fNIRS data analysis.
 
 # Authors
 
-* Thomas Vincent, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada  
-  Centre EPIC, Institut de Cardiologie de Montréal, Montréal, Canada
-* Zhengchen Cai, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
-* Edouard Delaire, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
-* Amanda Spilkin, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
-* Christophe Grova, PERFORM Centre and Physics dpt., Concordia University, Montreal, Canada
+* Thomas Vincent, EPIC center, Montreal Heart Institute, Montreal, Canada
+* Zhengchen Cai, Physics Department and PERFORM Center, Concordia University, Montreal, Canada
+* Edouard Delaire, Physics Department and PERFORM Center, Concordia University, Montreal, Canada
+* Amanda Spilkin, Physics Department and PERFORM Center, Concordia University, Montreal, Canada
+* Christophe Grova, Physics Department and PERFORM Center, Concordia University, Montreal, Canada
 
 # Requirements 
 
