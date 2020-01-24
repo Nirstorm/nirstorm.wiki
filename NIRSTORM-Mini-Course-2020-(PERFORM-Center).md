@@ -265,7 +265,7 @@ In order to compute the group level analysis, drag and drop tem into the process
 
  
 
-## Module 3 : Optimum Montage
+## Module 3 : Optimal Montage
 
 
 This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
