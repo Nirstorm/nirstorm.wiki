@@ -578,7 +578,7 @@ All the parameter definitions have the same meanning as in the MEM panel. Comput
 
 ![MNE](https://user-images.githubusercontent.com/29985544/73053608-2c537d00-3e56-11ea-9807-b22227112a3d.png)
 
-Note that standard L-Curve method ([Hansen, 2000](#ref_hansen2000)) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter. That's why it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. Reconstruction results will be listed under "AvgStd FingerTapping (20)". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.
+Note that standard L-Curve method ([Hansen, 2000](#ref_hansen2000)) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter. Reconstruction results will be listed under "AvgStd FingerTapping (20)". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.
 
 ![MNEResults](https://user-images.githubusercontent.com/29985544/73053610-2c537d00-3e56-11ea-80cb-06fc9c5be7d1.png)
 
