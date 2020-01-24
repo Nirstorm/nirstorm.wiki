@@ -318,18 +318,13 @@ Switch to the "anatomy" view of the protocol. The anatomy data of subject **Subj
 Besides, note that the quality of this mesh is critical since it will the support of the reconstruction. Some mesh inconsistencies (crossing edges, non-manifolds, zero-length edges...) can occur during segmentation and have to been avoided or fixed.
 
 The anatomy view should look like:
-
-<img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height:50px;"/>
-
-![ReconDataSet](https://user-images.githubusercontent.com/29985544/73053612-2cec1380-3e56-11ea-92c3-ae8d88e3a33e.png)
-
+https://github.com/Nirstorm/nirstorm/wiki/images/nirs_tuto_reconstruction_anatomy_view.png
 **Verify that the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
 #### Pre-processed functional data
 
 The provided functional data is already preprocessed. Preprocessings were similar to the previous tutorial on channel-space analysis, except for the Modified Beer-Lambert Law (MBLL). The MBLL was here applied only partially without taking into account for the light path length correction. Indeed the cortical reconstruction process will take care of it, by explicitly modeling the light path through the head layers.
 
-<img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height:50px;"/>
 
 The functional view of the protocol consists of:
    - **VisualTask_BlockDesign**:  contains the raw acquisition data.  
