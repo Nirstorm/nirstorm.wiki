@@ -533,6 +533,8 @@ Switch to the "scout" tab in the view control panel. Then click on the scout "Vi
 
 ![Scout_Panel](https://user-images.githubusercontent.com/29985544/73053613-2cec1380-3e56-11ea-888f-07c022b2c064.png){:height="50%" width="50%"}
 
+<img src="https://user-images.githubusercontent.com/29985544/73053613-2cec1380-3e56-11ea-888f-07c022b2c064.png.type" width="50" height="50">
+
 By repeating the same process for both HbO and HbR, results should look like:
 
 ![cMEMResults](https://user-images.githubusercontent.com/29985544/73053607-2c537d00-3e56-11ea-8850-aa89bc329d05.png)
