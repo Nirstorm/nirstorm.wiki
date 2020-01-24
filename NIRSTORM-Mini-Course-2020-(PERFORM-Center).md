@@ -394,7 +394,7 @@ Unfold **AvgStderrL Visual(13)** to show the MEM reconstruction results. To revi
 To show the reconstructed time courses of HbO/HbR, one need to define a region where to extract these time courses.    
 Switch to the "scout" tab in the view control panel. Then click on the scout "Visual". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
 
-![Scout_Panel](https://user-images.githubusercontent.com/29985544/73053613-2cec1380-3e56-11ea-888f-07c022b2c064.png)
+<![Scout_Panel](https://user-images.githubusercontent.com/29985544/73053613-2cec1380-3e56-11ea-888f-07c022b2c064.png) style="height: 400px;>
 
 By repeating the same process for both HbO and HbR, results should look like:
 
