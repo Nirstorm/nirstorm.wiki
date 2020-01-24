@@ -9,11 +9,10 @@ NIRSTORM is a Brainstorm plugin for fNIRS data analysis.
     * [[Nirstorm|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#nirstorm]]
     * [[Data set download and checks|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#download-data-sets-and-check-installation]]
 - [[Tutorials|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#tutorials]]
-    * [[Channel-space extraction of a motor response|Workshop-PERFORM-Week-2018#channel-space-analysis-extraction-of-the-motor-response]]
-    * [[Cortical reconstruction of visually-induced activity|Workshop-PERFORM-Week-2018#cortical-reconstruction-using-cmem]]
-    * [[Optimal arrangement of optodes on the scalp|Workshop-PERFORM-Week-2018#optimal-montage]]
-    * [[Optional - forward problem|Workshop-PERFORM-Week-2018#optional---forward-problem]]
-    * [[Optional - MNE|Workshop-PERFORM-Week-2018#optional---MNE]]
+    * [[Module 1 : Channel-space analysis: extraction of the motor response|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#module-1--channel-space-analysis-extraction-of-the-motor-response]]
+    * [[Module 2 : Statistical processing using GLM|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#module-2--statistical-processing-using-glm]]
+    * [[Module 3 : Optimal Montage|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#module-3--optimum-montage]]
+    * [[Module 4 : Cortical reconstruction using cMEM|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#module-4--cortical-reconstruction-using-cmem]]
 
 - [[References|Workshop-PERFORM-Week-2018#references]]
 
