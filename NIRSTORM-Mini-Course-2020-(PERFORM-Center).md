@@ -91,19 +91,22 @@ Note : If you have trouble during this installation step, you can also copy the 
 
 ## Download data sets and check installation
 
+@TODO : change the link 
+
 All data required for this session are regrouped in an archive of **~500 Mb**. The total disk space required after data download and installation is **~900Mb**. The size is quite large because of optical data which are required for the computation of optimal montages.
 
-Download [Nirstorm_workshop_PERFORM_2018.zip](http://thomasvincent.xyz/nst_data/Nirstorm_workshop_PERFORM_2018.zip) and uncompress it to eg your `Document` folder. You should obtain a sub-folder named `Nirstorm_workshop_PERFORM_2018`.
-It contains:
-* a motor sample data set (for the channel-space analysis tutorial)
-* a visual sample data set (for the cortical reconstruction tutorial)
+Download [Nirstorm_workshop_PERFORM_2010.zip](TODO) and uncompress it to your `Document` folder. You should obtain a sub-folder named `Nirstorm_workshop_PERFORM_2020`.
+It contains three motor sample data set:
+* One for the classic channel-space analysis tutorial
+* One for the GLM channel-space analysis tutorial
+* One for the cortical reconstruction tutorial
+It also contains : 
 * a modified version of the Colin27 template (for the optimal montage tutorial)
 * optical data specific to the Colin27 template (for the optimal montage tutorial)
 
 Once data is extracted, you may delete the archive.
 
-
-**Warning:** the unzipping tool you used (especially under windows) may have created an extra directory level like  `Nirstorm_workshop_PERFORM_2018\Nirstorm_workshop_PERFORM_2018`. Make sure to select the deepest folder.
+**Warning:** the unzipping tool you used (especially under windows) may have created an extra directory level like  `Nirstorm_workshop_PERFORM_2020\Nirstorm_workshop_PERFORM_2020`. Make sure to select the deepest folder.
 
 # Tutorials
 
