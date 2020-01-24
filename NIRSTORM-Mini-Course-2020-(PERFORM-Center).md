@@ -318,7 +318,7 @@ Switch to the "anatomy" view of the protocol. The anatomy data of subject **Subj
 Besides, note that the quality of this mesh is critical since it will the support of the reconstruction. Some mesh inconsistencies (crossing edges, non-manifolds, zero-length edges...) can occur during segmentation and have to been avoided or fixed.
 
 The anatomy view should look like:
-https://github.com/Nirstorm/nirstorm/wiki/images/nirs_tuto_reconstruction_anatomy_view.png
+![anaData](https://github.com/Nirstorm/nirstorm/wiki/images/nirs_tuto_reconstruction_anatomy_view.png)
 **Verify that the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
 #### Pre-processed functional data
