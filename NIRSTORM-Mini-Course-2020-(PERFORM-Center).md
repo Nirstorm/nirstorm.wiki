@@ -320,7 +320,7 @@ Besides, note that the quality of this mesh is critical since it will the suppor
 The anatomy view should look like:
 
 <img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height:50px;"/>
-![ReconDataSet](https://user-images.githubusercontent.com/29985544/73053287-59536000-3e55-11ea-98a4-c6419c87493a.png)
+![ReconDataSet](https://user-images.githubusercontent.com/29985544/73053612-2cec1380-3e56-11ea-92c3-ae8d88e3a33e.png)
 **Verify that the default MRI, head mesh and cortical surface are the same as in this snapshot**
 
 #### Pre-processed functional data
