@@ -428,9 +428,9 @@ This tutorial illustrates how to perform NIRS reconstruction: estimate NIRS sign
 
 ### Presentation of the experiment
 
-* One subject, one run of 17 minutes acquired with a sampling rate of 5Hz
-* Visual checkerboard task: 13 blocks of 20 seconds each, with rest period of 15 to 25 seconds
-* 2 sources and 10 detectors
+* One subject, one run of 19 minutes acquired with a sampling rate of 10Hz
+* Finger tapping task: 20 blocks of 10 seconds each, with rest period of 30 to 60 seconds
+* 3 sources, 15 detectors and 1 proximity detector 
 * 2 wavelengths: 685nm and 830nm
 * 3T MRI anatomy processed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/)
 
@@ -440,7 +440,7 @@ A complete data set with already pre-processed signals was downloaded in the sam
 
 * To load this data into brainstorm, from the menu of the Brainstorm main panel:
 
-  **File**  > **Load protocol** > **Import subject from zip** and select the downloaded protocol file: `Nirstorm_workshop_PERFORM_2018/cortical_reconstruction/protocol_nirs_reconstruction.zip`
+  **File**  > **Load protocol** > **Import subject from zip** and select the downloaded protocol file: `Nirstorm_workshop_PERFORM_2020/Module4_CorticalReconstruction/Subject_Reconstruction.zip`
 
   This will create the subject "Subject_Reconstruction" in the current protocol.
 
@@ -467,19 +467,14 @@ The provided functional data is already preprocessed. Preprocessings were simila
 ![ReconDataSet](https://user-images.githubusercontent.com/29985544/73053612-2cec1380-3e56-11ea-92c3-ae8d88e3a33e.png)
 
 The functional view of the protocol consists of:
-   - **VisualTask_BlockDesign**:  contains the raw acquisition data.  
-     **Note**: The "Link to raw file" will not be available (broken link error). Indeed, this data is not meant to be stored in the brainstorm data base and so it points to the original file on our machine.
-   - **VisualTask_BlockDesign_head_proj**: contains raw data that has been projected onto the scalp mesh ("NIRS > Project montage to head mesh").
-
-     Due to digitization and segmentation errors, optode positions may not match the scalp mesh. To fix this issue, they were projected to their nearest vertex on the scalp mesh.   
-     **VisualTask_BlockDesign_head_proj**: contains pre-processed data: 
-	 - _NIRS-BRS channels (48)_: NIRS channel file 
-	 - _NIRS data_: imported raw NIRS data 
-	 - _NIRS data | IIP-filtered(0.005-0.5Hz)_: band-pass filtered raw data in between 0.005 and 0.5 Hz. This process should have removed any low frequency drift.
-	 - _NIRS dOD_: delta optical density (obtained by normalizing raw data and applying log)
+   - **FingerTapping_BlockDesign**:  contains the raw acquisition data.
+   - **FingerTapping_BlockDesign_dOD_SSR**: contains delta OD data that has been preprocessed (e.g. filter, short distance channel regresion): 
+	 - _NIRS-BRS sensors (90)_: NIRS channel file 
+	 - _NIRS head model_: pre-calculated NIRS reconstruction forward modle 
+	 - _NIRS dOD_: delta OD converted from raw data by doing logisim.
 	 - _NIRS dOD | low(0.1Hz)_: low-pass (0.1Hz high cut-off) filtered dOD to remove cardiac and respiratory artifacts 
-	 - _Visual (13 files)_:  13 block trials exported from NIRS dOD | low(0.1Hz) with a window size of -10 seconds to 40 seconds. These are peri-stimuli signal chunks. 
-	 - _AvgStderr Visual (13)_: block-average of visual trials (13 files), with standard error. This pre-processed signal will be the input of the reconstruction.
+	 - _FingerTapping (20 files)_:  20 block trials exported from NIRS dOD | low(0.1Hz) with a window size of -10 seconds to 35 seconds. These are peri-stimuli signal chunks. 
+	 - _AvgStd FingerTapping (20)_: block-average of Finger tapping trials (20 files), with standard deviation. This pre-processed signal will be the input of the reconstruction.
 
 ![ReconData](https://user-images.githubusercontent.com/29985544/73053611-2c537d00-3e56-11ea-866f-85c331315e5f.png)
 
@@ -492,7 +487,7 @@ Note that Nirstorm offers head model computation by a calling a photon propagati
 The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage. Double-click on **Summed sensitivies WL1**.
 
 To go into more details, the head model can be explored channel-wise. Double click on **Sensitivites - WL1** and **Sensitivites - WL2**. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So time=101 corresponds to S1D1. With the same logic, time=210 is used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map is then empty at these positions.
-The following .gif figure shows the summed sensitivity profile of the montage (top) and the sensitivity map of each channel (bottom).
+The following figure shows the summed sensitivity profile of the montage (bottom) and the sensitivity map of one channel S2D6 (top).
 
 ![sensitivity](https://user-images.githubusercontent.com/29985544/73053614-2cec1380-3e56-11ea-9cca-af8fb0676c56.png)
 
@@ -504,13 +499,13 @@ The MEM framework was first proposed by ([Amblard et al., 2004](#ref_amblard2004
 This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – Brain Entropy in space and time** package which is included in the Nirstorm package, as a fork.
 
 To run the NIRS reconstruction using cMEM: 
-* Drag and drop **AvgStderr Visual (13)** into the process field
-* Click "Run". In the process menu, select NIRS > **Source reconstruction - cMEM**. 
+* Drag and drop **AvgStd FingerTapping (20)** into the process field
+* Click "Run". In the process menu, select NIRS > **Compute sources: BEst**. 
 
 ![cMEM_Panel](https://user-images.githubusercontent.com/29985544/73053606-2c537d00-3e56-11ea-87d7-c98b87ed2443.png)
 
 The parameters of this process are:
- * **Depth weighting factor for MNE**: 0.5  
+ * **Depth weighting factor for MNE**: 0.3  
  * **Depth weighting factor for MEM**: 0.3  
    These factors take into account that NIRS measurement have larger sensitivity in the superficial layer and are used to correct for signal sources that may be deeper. **MNE** stands for "Minimum Norm Estimation" and corresponds to a basic non-regularized reconstruction algorithm whose solution is used as a starting point for **MEM**.  
  * **Set neighborhood order automatically**: checked  
@@ -522,14 +517,14 @@ Clicking on "Run" opens another parameter panel:
 
 * Select **cMEM** in the **MEM options** panel. Keep most of the parameters by default and set the other parameters as: 
  - **Data definition > Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
- - **Data definition > Baseline > within data** checked, with **Window**: -5 to -0s which defines the baseline window that will be used to calculate the noise covariance matrix.
+ - **Data definition > Baseline > within data** checked, with **Window**: -10 to -0s which defines the baseline window that will be used to calculate the noise covariance matrix.
  - **Clustering > Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If **Set neighborhood order automatically** is checked in the previous step, this number will not be considered during MEM computation.
 
 Click "Ok". After less than 10  minutes, the reconstruction should be finished. 
 
-Unfold **AvgStderrL Visual(13)** to show the MEM reconstruction results. To review the reconstructed maps, double click on the files **cMEM sources - HbO** and **cMEM sources - HbR**.  
+Unfold **AvgStd FingerTapping (20)** to show the MEM reconstruction results. To review the reconstructed maps, double click on the files **cMEM sources - HbO** and **cMEM sources - HbR**.  
 To show the reconstructed time courses of HbO/HbR, one need to define a region where to extract these time courses.    
-Switch to the "scout" tab in the view control panel. Then click on the scout "Visual". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
+Switch to the "scout" tab in the view control panel. Then click on the scout "Hand". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
 
 <img src="https://user-images.githubusercontent.com/29985544/73053613-2cec1380-3e56-11ea-888f-07c022b2c064.png" width="30%" height="30%">
 
@@ -537,7 +532,7 @@ By repeating the same process for both HbO and HbR, results should look like:
 
 ![cMEMResults](https://user-images.githubusercontent.com/29985544/73053607-2c537d00-3e56-11ea-8850-aa89bc329d05.png)
 
-Nirstom also includes classical depth weighted Minimum Norm Estimate (MNE) to perform reconstitution. Please refer to [this optional tutorial](#optional---mne) for details.   
+Nirstom also includes classical depth weighted Minimum Norm Estimate (MNE) to perform reconstitution. Please refer to [this optional tutorial](## Optional - MNE) for details.   
 
 
 
@@ -545,7 +540,7 @@ Nirstom also includes classical depth weighted Minimum Norm Estimate (MNE) to pe
 
 Fluences data reflecting light propagation from any head vertex can be estimated by Monte Carlo simulations using [MCXlab](http://mcx.space/wiki/index.cgi?Doc/MCXLAB) developed by ([Fang and Boas, 2009](#ref_fang2009)). Sensitivity values in each voxel of each channel are then computed by multiplication of fluence rate distributions using the adjoint method according to the Rytov approximation as described in ([Boas et al., 2002](#ref_boas2002)). Nirstorm can call MCXlab and compute fluences corresponding to a set of vertices on the head mesh. To do so, one has to set the MCXlab folder path in matlab and **has a dedicated graphics card** since MCXlabl is running by parallel computation using GPU. See the [MCXlab documentation](http://mcx.space/wiki/index.cgi?Doc/MCXLAB#Installation) for more details. 
  
-Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Compute fluences for optodes by MCXlab"**. Enter the fluences output path as set the parameters as the
+Drag and drop **"AvgStd FingerTapping (20)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Compute fluences for optodes by MCXlab"**. Enter the fluences output path as set the parameters as the
 following snapshot. 
 
 ![fluences](https://github.com/Nirstorm/nirstorm/wiki/images/mcxlab_process_setup.png)
@@ -559,7 +554,7 @@ All these parameters are described in details on [MCXLAB wiki page](http://mcx.s
 
 Once you hit the "Run" button, Nirstorm will call MCXlab and calculate all the fluences and save them in the assigned folder. The next step is to calculate the head model - the sensitivity of each channel using fluences.
 
-* Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Compute head model from fluence"**. 
+* Drag and drop **"AvgStd FingerTapping (20)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Compute head model from fluence"**. 
 
 ![forwardmodel](https://github.com/Nirstorm/nirstorm/wiki/images/head_model_computation_setup.png)
 
@@ -571,19 +566,19 @@ After running this process, a NIRS head model file called **"NIRS head model fro
 
 To visualize the sensitivity or head model on the cortical space, one need to first extract the sensitivity data as functional data mapped onto the cortical mesh. 
 
-To do so, drag and drop **"AvgStderr Visual (13)"** into the process field and press "Run". In the process menu, select **"NIRS > Extract sensitivity surfaces from head model"**. The sensitivity profile of each wavelength of the whole montage will be listed as **"Summed sensitivites -WL1"** and **"Summed sensitivites -WL1"**. Users are also able to check the channel wised sensitivity map. Double click **"Sensitivites - WL1"** and **"Sensitivites - WL2"** and enter the number for instance "101" in the **"Time panel"** to show the sensitivity map of S1D1. With the same logic, 210 will be used for S2D10.
+To do so, drag and drop **"AvgStd FingerTapping (20)"** into the process field and press "Run". In the process menu, select **"NIRS > Extract sensitivity surfaces from head model"**. The sensitivity profile of each wavelength of the whole montage will be listed as **"Summed sensitivites -WL1"** and **"Summed sensitivites -WL1"**. Users are also able to check the channel wised sensitivity map. Double click **"Sensitivites - WL1"** and **"Sensitivites - WL2"** and enter the number for instance "101" in the **"Time panel"** to show the sensitivity map of S1D1. With the same logic, 210 will be used for S2D10.
 
 ## Optional - MNE
 
 Minimum norm estimation (MNE) is one of the most widely used reconstruction method in NIRS tomography. It minimizes the l2-norm of the reconstruction error along with Tikhonov regularization ([Boas et al., 2004](#ref_boas2004)).
 
-Drag and drop **"AvgStderr Visual (13)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Source reconstruction - wMNE"**.
+Drag and drop **"AvgStd FingerTapping (20)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Source reconstruction - wMNE"**.
 
 All the parameter definitions have the same meanning as in the MEM panel. Compute noise covariance of the baseline MNE will compute the noise covariance matrix according to the baseline window defined below. Otherwise, the identity matrix will be used to model the noise covariance.
 
 ![MNE](https://user-images.githubusercontent.com/29985544/73053608-2c537d00-3e56-11ea-9807-b22227112a3d.png)
 
-Note that standard L-Curve method ([Hansen, 2000](#ref_hansen2000)) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter. That's why it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. Reconstruction results will be listed under "AvgStderr Visual (13)". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.
+Note that standard L-Curve method ([Hansen, 2000](#ref_hansen2000)) was applied to optimize the regularization parameter in MNE model. This actually needs to solve the MNE equation several times to find the optimized regularization parameter. That's why it will take around 8 minutes to finish. Two L-Curves will be plotted right after the calculation. Reconstruction results will be listed under "AvgStd FingerTapping (20)". Reconstructed time course can be plotted by using the scout function as mentioned in MEM section.
 
 ![MNEResults](https://user-images.githubusercontent.com/29985544/73053610-2c537d00-3e56-11ea-80cb-06fc9c5be7d1.png)
 
