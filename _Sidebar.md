@@ -5,6 +5,7 @@
     - [Cortical reconstruction][tuto_cortical_reconstruction]
     - [Optimal montage][tuto_optimal_montage]
     - [Workshop Perform 2018][tuto_workshop_perform_2018]
+    - [Workshop Perform 2020][tuto_workshop_perform_2020]
 * Manual:
     - [Optode separations][optodes_separations]
     - [Scalp coupling index][scalp_coupling_index]
@@ -35,3 +36,4 @@
 [nirscout_event_import]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-Importing-events-files-from-Nirscout
 [wip_sig_plots]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-brainstorm-signal-plots
 [channel_tagging]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-Preprocessing---channel-filtering
+[tuto_workshop_perform_2020]: https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29
