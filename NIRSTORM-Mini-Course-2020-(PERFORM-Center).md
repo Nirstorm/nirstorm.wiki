@@ -102,28 +102,8 @@ It contains:
 
 Once data is extracted, you may delete the archive.
 
-A dedicated process will take care of checking downloads, installing template data and performing some configuration checks.  
-In the main panel of brainstorm, click on "Run" in the lower left corner. Then click on the small wheel at the top left of the window that popped up.
-
-<img src="./images/brainstorm_pipeline_process_select_wheel.png" alt="process selection"/>
-
-Select "NIRS > Workshop PERFORM 2018". This will display the following panel:
-
-<img src="./images/setup_workshop_perform2018.png" alt="Workshop setup"/>
-
-Under "Path to the downloaded and uncrompressed archive", select the folder `Nirstorm_workshop_PERFORM_2018` that you obtained from the downloaded archive. 
 
 **Warning:** the unzipping tool you used (especially under windows) may have created an extra directory level like  `Nirstorm_workshop_PERFORM_2018\Nirstorm_workshop_PERFORM_2018`. Make sure to select the deepest folder.
-
-Click on "Run". The process will:
-* Create the procotol `nirstorm_perform_2018` where all tutorials will be executed
-* check data files
-* install the Colin27 template specific to nirstorm 
-* install fluence data 
-
-At the end, a process report is displayed. If everything went fine, it looks like:
-
-<img src="./images/setup_workshop_perform2018_report.png" alt="Workshop setup report"/>
 
 # Tutorials
 
