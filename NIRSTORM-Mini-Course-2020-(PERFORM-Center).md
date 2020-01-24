@@ -130,127 +130,7 @@ Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brai
 @todo 
 
 ## Module 3 : Optimum Montage
-@todo 
 
-## Module 4 : Cortical reconstruction using cMEM
-
-
-This tutorial illustrates how to perform NIRS reconstruction: estimate NIRS signals in the cortical layer that were at the origin of the signals measured in the channel-space on the scalp.
-
-### Presentation of the experiment
-
-* One subject, one run of 17 minutes acquired with a sampling rate of 5Hz
-* Visual checkerboard task: 13 blocks of 20 seconds each, with rest period of 15 to 25 seconds
-* 2 sources and 10 detectors
-* 2 wavelengths: 685nm and 830nm
-* 3T MRI anatomy processed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/)
-
-###  Setup
-
-A complete data set with already pre-processed signals was downloaded in the sample data.
-
-* To load this data into brainstorm, from the menu of the Brainstorm main panel:
-
-  **File**  > **Load protocol** > **Import subject from zip** and select the downloaded protocol file: `Nirstorm_workshop_PERFORM_2018/cortical_reconstruction/protocol_nirs_reconstruction.zip`
-
-  This will create the subject "Subject_Reconstruction" in the current protocol.
-
-### Anatomy
-
-Switch to the "anatomy" view of the protocol. The anatomy data of subject **Subject_Reconstruction** mainly consists of:
-   - **MRI**: 3T MRI image of the subject
-   - **Segmentation_5tissues**: anatomical segmentation performed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) tissues types contains scalp (labeled as 1), skull (labeled as 2), CSF (labeled as 3), gray matter (labeled as 4) and white matter (labeled as 5). In general, one could use segmentations calculated by other software. Note that the segmentation file was imported into Brainstorm as an MRI file, please make sure the label values are correct by double clicking on the segmentation file and reviewing using the tool MRIViewer of Brainstorm. 
-   - **Voronoi interpolator for MRI onto mid**: interpolators to project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. It has been computed using the nirstorm process "Compute Voronoi volume-to-cortex interpolator".
-  - **scalp**: scalp mesh calculated and remeshed by Brainstorm. To reduce the NIRS montage registration error, it is always better to remesh the head mesh so that two projected optodes do not end up on vertices that are too close. 
-  - **mid**: mid-surface calculated by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) which is in the middle of the pial and white surface. This is a resampled version of the original file provided by freesurfer, with a lower number of voxels to reduce the computation burden of the reconstruction. The NIRS signal spatial resolution is quite coarse anyway so we don't need many vertices. 25000 vertices is a fine recommendation for the reconstruction algorithm considered here.  
-Besides, note that the quality of this mesh is critical since it will the support of the reconstruction. Some mesh inconsistencies (crossing edges, non-manifolds, zero-length edges...) can occur during segmentation and have to been avoided or fixed.
-
-The anatomy view should look like:
-
-<img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height:50px;"/>
-
-**Verify that the default MRI, head mesh and cortical surface are the same as in this snapshot**
-
-#### Pre-processed functional data
-
-The provided functional data is already preprocessed. Preprocessings were similar to the previous tutorial on channel-space analysis, except for the Modified Beer-Lambert Law (MBLL). The MBLL was here applied only partially without taking into account for the light path length correction. Indeed the cortical reconstruction process will take care of it, by explicitly modeling the light path through the head layers.
-
-<img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height:50px;"/>
-
-The functional view of the protocol consists of:
-   - **VisualTask_BlockDesign**:  contains the raw acquisition data.  
-     **Note**: The "Link to raw file" will not be available (broken link error). Indeed, this data is not meant to be stored in the brainstorm data base and so it points to the original file on our machine.
-   - **VisualTask_BlockDesign_head_proj**: contains raw data that has been projected onto the scalp mesh ("NIRS > Project montage to head mesh").
-
-     Due to digitization and segmentation errors, optode positions may not match the scalp mesh. To fix this issue, they were projected to their nearest vertex on the scalp mesh.   
-     **VisualTask_BlockDesign_head_proj**: contains pre-processed data: 
-	 - _NIRS-BRS channels (48)_: NIRS channel file 
-	 - _NIRS data_: imported raw NIRS data 
-	 - _NIRS data | IIP-filtered(0.005-0.5Hz)_: band-pass filtered raw data in between 0.005 and 0.5 Hz. This process should have removed any low frequency drift.
-	 - _NIRS dOD_: delta optical density (obtained by normalizing raw data and applying log)
-	 - _NIRS dOD | low(0.1Hz)_: low-pass (0.1Hz high cut-off) filtered dOD to remove cardiac and respiratory artifacts 
-	 - _Visual (13 files)_:  13 block trials exported from NIRS dOD | low(0.1Hz) with a window size of -10 seconds to 40 seconds. These are peri-stimuli signal chunks. 
-	 - _AvgStderr Visual (13)_: block-average of visual trials (13 files), with standard error. This pre-processed signal will be the input of the reconstruction.
-
-<img src="./images/nirs_tuto_reconstruction_functional_data.png" alt="Functional plots" style="height:150px;"/>
-
-### Forward problem
-
-The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel ([Boas et al., 2002](#ref_boas2002)). Akin to EEG, this is called here the **head model** and is already provided in the given data set (this is the item `NIRS head model`). 
-
-Note that Nirstorm offers head model computation by a calling a photon propagation simulation software: MCXlab. For additional details, please refer to this [optional tutorial](#optional---forward-problem). 
-
-The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage. Double-click on **Summed sensitivies WL1**.
-
-To go into more details, the head model can be explored channel-wise. Double click on **Sensitivites - WL1** and **Sensitivites - WL2**. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So time=101 corresponds to S1D1. With the same logic, time=210 is used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map is then empty at these positions.
-The following .gif figure shows the summed sensitivity profile of the montage (top) and the sensitivity map of each channel (bottom).
-
-<img src="./images/nirs_tuto_reconstruction_sensitivities.gif" alt="Functional plots" style="height: 150px;"/>
-
-### Inverse problem
-
-Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements ([Arridge, 2011](#ref_arridge2001)). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, the **Maximum Entropy on the Mean (MEM)** will be used.
-
-The MEM framework was first proposed by ([Amblard et al., 2004](#ref_amblard2004)) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization ([Grova et al., 2006](#ref_grova2006); [Chowdhury et al., 2013](#ref_chowdhury2013)). Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM.
-This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – Brain Entropy in space and time** package which is included in the Nirstorm package, as a fork.
-
-To run the NIRS reconstruction using cMEM: 
-* Drag and drop **AvgStderr Visual (13)** into the process field
-* Click "Run". In the process menu, select NIRS > **Source reconstruction - cMEM**. 
-
-<img src="./images/nirs_tuto_reconstruction_cMEM_parameters0.png" alt="cMEM parameters" style="height:150px;"/>
-
-The parameters of this process are:
- * **Depth weighting factor for MNE**: 0.5  
- * **Depth weighting factor for MEM**: 0.3  
-   These factors take into account that NIRS measurement have larger sensitivity in the superficial layer and are used to correct for signal sources that may be deeper. **MNE** stands for "Minimum Norm Estimation" and corresponds to a basic non-regularized reconstruction algorithm whose solution is used as a starting point for **MEM**.  
- * **Set neighborhood order automatically**: checked  
-   This will automatically define the clustering parameter (neighborhood order) in MEM. Otherwise please make sure to set one in the MEM options panel during the next step. 
- 
-Clicking on "Run" opens another parameter panel:
-
-<img src="./images/nirs_tuto_reconstruction_cMEM_parameters.png" alt="cMEM parameters" style="height:150px;"/>
-
-* Select **cMEM** in the **MEM options** panel. Keep most of the parameters by default and set the other parameters as: 
- - **Data definition > Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
- - **Data definition > Baseline > within data** checked, with **Window**: -5 to -0s which defines the baseline window that will be used to calculate the noise covariance matrix.
- - **Clustering > Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If **Set neighborhood order automatically** is checked in the previous step, this number will not be considered during MEM computation.
-
-Click "Ok". After less than 10  minutes, the reconstruction should be finished. 
-
-Unfold **AvgStderrL Visual(13)** to show the MEM reconstruction results. To review the reconstructed maps, double click on the files **cMEM sources - HbO** and **cMEM sources - HbR**.  
-To show the reconstructed time courses of HbO/HbR, one need to define a region where to extract these time courses.    
-Switch to the "scout" tab in the view control panel. Then click on the scout "Visual". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
-
-<img src="./images/nirs_tuto_reconstruction_cMEM_scout_panel.png" alt="cMEM scout panel" />
-
-By repeating the same process for both HbO and HbR, results should look like:
-
-<img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
-
-Nirstom also includes classical depth weighted Minimum Norm Estimate (MNE) to perform reconstitution. Please refer to [this optional tutorial](#optional---mne) for details.   
-
-## Optimal montage
 
 This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
  
@@ -404,6 +284,126 @@ Here is an example of optimal montage with a larger region: the right precentral
 <img src="./images/OM_cortical_roi_Desikian_precentral_right.png" alt="Cortical scout" style="height: 400px;"/>
 
 ![cortical scout](./images/OM_demo_result_precentral_top_view.png) ![cortical scout](./images/OM_demo_result_precentral_side_view.png)
+
+## Module 4 : Cortical reconstruction using cMEM
+
+
+This tutorial illustrates how to perform NIRS reconstruction: estimate NIRS signals in the cortical layer that were at the origin of the signals measured in the channel-space on the scalp.
+
+### Presentation of the experiment
+
+* One subject, one run of 17 minutes acquired with a sampling rate of 5Hz
+* Visual checkerboard task: 13 blocks of 20 seconds each, with rest period of 15 to 25 seconds
+* 2 sources and 10 detectors
+* 2 wavelengths: 685nm and 830nm
+* 3T MRI anatomy processed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/)
+
+###  Setup
+
+A complete data set with already pre-processed signals was downloaded in the sample data.
+
+* To load this data into brainstorm, from the menu of the Brainstorm main panel:
+
+  **File**  > **Load protocol** > **Import subject from zip** and select the downloaded protocol file: `Nirstorm_workshop_PERFORM_2018/cortical_reconstruction/protocol_nirs_reconstruction.zip`
+
+  This will create the subject "Subject_Reconstruction" in the current protocol.
+
+### Anatomy
+
+Switch to the "anatomy" view of the protocol. The anatomy data of subject **Subject_Reconstruction** mainly consists of:
+   - **MRI**: 3T MRI image of the subject
+   - **Segmentation_5tissues**: anatomical segmentation performed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/) tissues types contains scalp (labeled as 1), skull (labeled as 2), CSF (labeled as 3), gray matter (labeled as 4) and white matter (labeled as 5). In general, one could use segmentations calculated by other software. Note that the segmentation file was imported into Brainstorm as an MRI file, please make sure the label values are correct by double clicking on the segmentation file and reviewing using the tool MRIViewer of Brainstorm. 
+   - **Voronoi interpolator for MRI onto mid**: interpolators to project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. It has been computed using the nirstorm process "Compute Voronoi volume-to-cortex interpolator".
+  - **scalp**: scalp mesh calculated and remeshed by Brainstorm. To reduce the NIRS montage registration error, it is always better to remesh the head mesh so that two projected optodes do not end up on vertices that are too close. 
+  - **mid**: mid-surface calculated by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) which is in the middle of the pial and white surface. This is a resampled version of the original file provided by freesurfer, with a lower number of voxels to reduce the computation burden of the reconstruction. The NIRS signal spatial resolution is quite coarse anyway so we don't need many vertices. 25000 vertices is a fine recommendation for the reconstruction algorithm considered here.  
+Besides, note that the quality of this mesh is critical since it will the support of the reconstruction. Some mesh inconsistencies (crossing edges, non-manifolds, zero-length edges...) can occur during segmentation and have to been avoided or fixed.
+
+The anatomy view should look like:
+
+<img src="./images/nirs_tuto_reconstruction_anatomy_view.png" alt="Anatomy view" style="height:50px;"/>
+
+**Verify that the default MRI, head mesh and cortical surface are the same as in this snapshot**
+
+#### Pre-processed functional data
+
+The provided functional data is already preprocessed. Preprocessings were similar to the previous tutorial on channel-space analysis, except for the Modified Beer-Lambert Law (MBLL). The MBLL was here applied only partially without taking into account for the light path length correction. Indeed the cortical reconstruction process will take care of it, by explicitly modeling the light path through the head layers.
+
+<img src="./images/nirs_tuto_reconstruction_functional_view.png" alt="Anatomy view" style="height:50px;"/>
+
+The functional view of the protocol consists of:
+   - **VisualTask_BlockDesign**:  contains the raw acquisition data.  
+     **Note**: The "Link to raw file" will not be available (broken link error). Indeed, this data is not meant to be stored in the brainstorm data base and so it points to the original file on our machine.
+   - **VisualTask_BlockDesign_head_proj**: contains raw data that has been projected onto the scalp mesh ("NIRS > Project montage to head mesh").
+
+     Due to digitization and segmentation errors, optode positions may not match the scalp mesh. To fix this issue, they were projected to their nearest vertex on the scalp mesh.   
+     **VisualTask_BlockDesign_head_proj**: contains pre-processed data: 
+	 - _NIRS-BRS channels (48)_: NIRS channel file 
+	 - _NIRS data_: imported raw NIRS data 
+	 - _NIRS data | IIP-filtered(0.005-0.5Hz)_: band-pass filtered raw data in between 0.005 and 0.5 Hz. This process should have removed any low frequency drift.
+	 - _NIRS dOD_: delta optical density (obtained by normalizing raw data and applying log)
+	 - _NIRS dOD | low(0.1Hz)_: low-pass (0.1Hz high cut-off) filtered dOD to remove cardiac and respiratory artifacts 
+	 - _Visual (13 files)_:  13 block trials exported from NIRS dOD | low(0.1Hz) with a window size of -10 seconds to 40 seconds. These are peri-stimuli signal chunks. 
+	 - _AvgStderr Visual (13)_: block-average of visual trials (13 files), with standard error. This pre-processed signal will be the input of the reconstruction.
+
+<img src="./images/nirs_tuto_reconstruction_functional_data.png" alt="Functional plots" style="height:150px;"/>
+
+### Forward problem
+
+The NIRS reconstruction process relies on the so-called **forward problem** which models light propagation within the head. It consists in generating the sensitivity matrix that maps the absorption changes along the cortical region to optical density changes measured by each channel ([Boas et al., 2002](#ref_boas2002)). Akin to EEG, this is called here the **head model** and is already provided in the given data set (this is the item `NIRS head model`). 
+
+Note that Nirstorm offers head model computation by a calling a photon propagation simulation software: MCXlab. For additional details, please refer to this [optional tutorial](#optional---forward-problem). 
+
+The visualize the current head model, first let's look at summed sensitivities which provide an overall cortical sensitivity of the NIRS montage. Double-click on **Summed sensitivies WL1**.
+
+To go into more details, the head model can be explored channel-wise. Double click on **Sensitivites - WL1** and **Sensitivites - WL2**. We used a trick to store pair information in the temporal axis. The two first digits of the time value correspond to the detector index and the remaining digits to the source index. So time=101 corresponds to S1D1. With the same logic, time=210 is used for S2D10. Note that some time indexes do not correspond to any source-detector pair and the sensitivity map is then empty at these positions.
+The following .gif figure shows the summed sensitivity profile of the montage (top) and the sensitivity map of each channel (bottom).
+
+<img src="./images/nirs_tuto_reconstruction_sensitivities.gif" alt="Functional plots" style="height: 150px;"/>
+
+### Inverse problem
+
+Reconstruction amounts to an **inverse problem** which consists in inverting the forward model to reconstruct the cortical changes of hemodynamic activity within the brain from scalp measurements ([Arridge, 2011](#ref_arridge2001)). The inverse problem is ill-posed and has an infinite number of solutions. To obtain a unique solution, regularized reconstruction algorithm are needed. In this tutorial, the **Maximum Entropy on the Mean (MEM)** will be used.
+
+The MEM framework was first proposed by ([Amblard et al., 2004](#ref_amblard2004)) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization ([Grova et al., 2006](#ref_grova2006); [Chowdhury et al., 2013](#ref_chowdhury2013)). Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM.
+This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – Brain Entropy in space and time** package which is included in the Nirstorm package, as a fork.
+
+To run the NIRS reconstruction using cMEM: 
+* Drag and drop **AvgStderr Visual (13)** into the process field
+* Click "Run". In the process menu, select NIRS > **Source reconstruction - cMEM**. 
+
+<img src="./images/nirs_tuto_reconstruction_cMEM_parameters0.png" alt="cMEM parameters" style="height:150px;"/>
+
+The parameters of this process are:
+ * **Depth weighting factor for MNE**: 0.5  
+ * **Depth weighting factor for MEM**: 0.3  
+   These factors take into account that NIRS measurement have larger sensitivity in the superficial layer and are used to correct for signal sources that may be deeper. **MNE** stands for "Minimum Norm Estimation" and corresponds to a basic non-regularized reconstruction algorithm whose solution is used as a starting point for **MEM**.  
+ * **Set neighborhood order automatically**: checked  
+   This will automatically define the clustering parameter (neighborhood order) in MEM. Otherwise please make sure to set one in the MEM options panel during the next step. 
+ 
+Clicking on "Run" opens another parameter panel:
+
+<img src="./images/nirs_tuto_reconstruction_cMEM_parameters.png" alt="cMEM parameters" style="height:150px;"/>
+
+* Select **cMEM** in the **MEM options** panel. Keep most of the parameters by default and set the other parameters as: 
+ - **Data definition > Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
+ - **Data definition > Baseline > within data** checked, with **Window**: -5 to -0s which defines the baseline window that will be used to calculate the noise covariance matrix.
+ - **Clustering > Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If **Set neighborhood order automatically** is checked in the previous step, this number will not be considered during MEM computation.
+
+Click "Ok". After less than 10  minutes, the reconstruction should be finished. 
+
+Unfold **AvgStderrL Visual(13)** to show the MEM reconstruction results. To review the reconstructed maps, double click on the files **cMEM sources - HbO** and **cMEM sources - HbR**.  
+To show the reconstructed time courses of HbO/HbR, one need to define a region where to extract these time courses.    
+Switch to the "scout" tab in the view control panel. Then click on the scout "Visual". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
+
+<img src="./images/nirs_tuto_reconstruction_cMEM_scout_panel.png" alt="cMEM scout panel" />
+
+By repeating the same process for both HbO and HbR, results should look like:
+
+<img src="./images/nirs_tuto_reconstruction_cMEM_results.png" alt="cMEM results" style="height:150px;"/>
+
+Nirstom also includes classical depth weighted Minimum Norm Estimate (MNE) to perform reconstitution. Please refer to [this optional tutorial](#optional---mne) for details.   
+
+
 
 ## Optional - Forward problem
 
