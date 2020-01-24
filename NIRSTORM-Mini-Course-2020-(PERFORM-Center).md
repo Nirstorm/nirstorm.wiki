@@ -8,7 +8,7 @@ NIRSTORM is a Brainstorm plugin for fNIRS data analysis.
     * [[IBM CPLEX|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#cplex]]
     * [[Nirstorm|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#nirstorm]]
     * [[Data set download and checks|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#download-data-sets-and-check-installation]]
-- [[Tutorials|NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29#tutorials]]
+- [[Tutorials|https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-(PERFORM-Center)#tutorials]]
     * [[Channel-space extraction of a motor response|Workshop-PERFORM-Week-2018#channel-space-analysis-extraction-of-the-motor-response]]
     * [[Cortical reconstruction of visually-induced activity|Workshop-PERFORM-Week-2018#cortical-reconstruction-using-cmem]]
     * [[Optimal arrangement of optodes on the scalp|Workshop-PERFORM-Week-2018#optimal-montage]]
