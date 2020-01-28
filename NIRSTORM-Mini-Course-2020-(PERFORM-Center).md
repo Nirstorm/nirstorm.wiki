@@ -230,22 +230,21 @@ This will output a file called 'GLM con  + GraspingRight  - Rest' that contains 
 
 Drag and drop "GLM con  + GraspingRight  - Rest" into the process field and press "Run". In the process menu, select "NIRS > GLM - contrast t-test.
 
-This will produce a file called 't-stat <> 0 : GLM con  + GraspingRight  - Rest'. To view the result, double click on this file. This will open a windows showing the t-value contains into the file, you can then right-click on this figure and chose 'View topography'.  You can then review the results for HbO or HbR by right-clicking on this new figure and selecting Montage > HbO > HbO or Montage > HbR > HbR as described in the next figure.
+This will produce a file called 't-stat <> 0 : GLM con  + GraspingRight  - Rest'. To view the result, double click on this file. This will open a window showing the t-value contains into the file, you can then right-click on this figure and chose 'View topography'.  You can then review the results for HbO or HbR by right-clicking on this new figure and selecting Montage > HbO > HbO or Montage > HbR > HbR as described in the next figure.
 
 ![](https://i.ibb.co/Q8Y3ym2/GLM-view.png)
 
-You can also use brainstorm panel to chose the statistical threshold and the method for multiple comparison correction that you want to use as described in the next figure.
+You can also use brainstorm panel to choose the statistical threshold and the method for multiple comparison correction that you want to use as described in the next figure.
 ![](https://i.ibb.co/GJvFKwV/GLM-panel.png) 
 
 ### GLM analysis using pre-whitening
-**Note :** There is two major differences in the data processing if you are using pre-whitening : 
+
+**Note:** There are two major differences in the data processing if you are using pre-whitening : 
 - You should resample the data to 5hz. This is needed because the pre-whitening process can be very long to run when the sampling rate is high. (approximately 30 minutes for one subject of this dataset after the resampling)
-- You should not use a low-pass filter as it will increase the auto-correlation of the noise. You can then replace the band-pass filter by a high-pass filter  with low cutoff frequency of 0.01Hz.
-
-* Drag and drop "Hb [Topo] | high(0.01Hz) | resample(5Hz)" into the process field and press "Run". In the process menu, select "NIRS > GLM - 1st level design and fit. and repeat the same process as above but select pre-whitening instead of pre-coloring.
+- You should not use a low-pass filter as it will increase the auto-correlation of the noise. You can then replace the band-pass filter by a high-pass filter with a low cutoff frequency of 0.01Hz.
 
 
-## Second Level Analysis (group level)
+## Second-Level Analysis (group level)
 
 ### Data setup 
 * From the menu of the Brainstorm main panel:
@@ -264,7 +263,7 @@ The result is in the group analysis folder and can be analyzed as previously :
 ![grp_average](https://user-images.githubusercontent.com/24530402/73060562-19e13f80-3e66-11ea-9298-6e9e3a93ecf2.png)
 
 
-To perform group analysis using GLM, select all subject in the process field, and select 'GLM_OLS con  + GraspingRight  - Rest' or 'GLM_white con  + GraspingRight  - Rest' (if you want to use pre-coloring or pre-whitening) and compute GLN - MFX group ttest. 
+To perform group analysis using GLM, select all subject in the process field, and select 'GLM_OLS con' or 'GLM_white con' (if you want to use pre-coloring or pre-whitening) and compute NIRS > GLM - MFX group ttest. 
 
 ![mfx](https://user-images.githubusercontent.com/24530402/73060787-a0961c80-3e66-11ea-88a9-6f7387784853.png)
 
