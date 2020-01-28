@@ -28,7 +28,7 @@ NIRSTORM is a Brainstorm plugin for fNIRS data analysis.
 
 * **Hardware**: a basic recent laptop should be fine.
 * **An internet connection**. A dedicated wifi connection will be available on site for the participants of the workshop.
-* **Operating system**: linux, windows or Mac OS. Everything should work on all systems though we recommend to use linux since more tests have been done with it.
+* **Operating system**: Linux, windows or Mac OS. Everything should work on all systems though we recommend using Linux since more tests have been done with it.
 * **Disk space**: the full installation with dependencies and sample data should take no more than **4Gb**. Some space can be freed by cleaning the CPLEX dependency (saves ~3Gb).
 * **Matlab**: version **> R2015b** is recommended.  
   The Matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction. If you don't have it, you may skip this step in the first tutorial. The provided data do not contain too much movement.
@@ -71,7 +71,7 @@ Once installed, the location of the CPLEX matlab bindings that are needed for ni
  
 Note that the whole CPLEX studio package takes around 700 Mb to download and requires around 3 Gb of drive space for installation. However, if disk space is an issue, one can extract only the Matlab bindings needed by nirstorm (less than 25 Mb). To do so, copy the content of the path specified above into eg your `Documents` folder. After that, you can uninstall CPLEX studio.
 
-Finally, **add the path to the CPLEX Matlab bindings to the Matlab path**: go to the "Home" tab, click "Set path" (yellow folder icon) then click on "Add with subfolders" and select the folder of the CPLEX matlab bindings.
+Finally, **add the path to the CPLEX Matlab bindings to the Matlab path**: go to the "Home" tab, click "Set path" (yellow folder icon) then click on "Add with subfolders" and select the folder of the CPLEX Matlab bindings.
 
 If you cannot get a working version of CPLEX, let us know during the workshop and we'll try to help you.
 
@@ -121,7 +121,7 @@ Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brai
 **Important:** you will find the data set required for this tutorial in the downloaded sample data folder:  `Nirstorm_workshop_PERFORM_2020/channel_space_analysis/sample_nirs`. 
 
 **Note:** if you don't have the Matlab Curve Fitting Toolbox, skip the motion correction step.
-@todo : ask brainstorm to change color for HbO/HbR
+@todo: ask brainstorm to change color for HbO/HbR
 
 
 ## Module 2: Statistical processing using GLM 
@@ -180,7 +180,7 @@ The first level analysis relies on the so-called General Linear Model.
 The statistical analysis is done in 3 steps : 
 * First, fitting the GLM model to the data using 'GLM - 1st level design and fit'
 * then, compute the contrast using 'GLM - 1st level contrast'
-* and finally, compute the Student ttest using 'GLM - contrast t-test'
+* and finally, compute the Student t-test using 'GLM - contrast t-test'
 
 ### Fitting the GLM model to the data 
 
@@ -193,15 +193,15 @@ Drag and drop "Hb [Topo] | band(0.01-0.1Hz)" into the process field and press "R
 This process takes the following parameters 
 * Signal Information
    * Applied High-pass filter: enter the value of the low-cutoff frequency used to remove low-frequency drift ( 0.01 here)  **Note: This does not reapply a filter to the data**
-   * Ignore starting signal: enter the windows of time that you want to ignore from the beginning of the file. This can be useful if you want to ignore motion in the beginning of your recording or to separate the baseline from the actual task. Here, enter 290s to remove the baseline. 
+   * Ignore starting signal: enter the windows of time that you want to ignore from the beginning of the file. This can be useful if you want to ignore motion at the beginning of your recording or to separate the baseline from the actual task. Here, enter 290s to remove the baseline. 
 * Optimization Method
     * The GLM is solved using Ordinary Least Square equations. 
 * Serial Correlation Pre-processing
-    * Method : Select the method to handle serial correlation in the noise. Pre-coloring will filter the data with the canonical HRF as define in NIRS-SPM. The pre-whitening method implemented here will remove the noise auto-correlation by iteratively fit an AR(1) model to the noise. Here chose pre-coloring
+    * Method: Select the method to handle serial correlation in the noise. Pre-coloring will filter the data with the canonical HRF as define in NIRS-SPM. The pre-whitening method implemented here will remove the noise auto-correlation by iteratively fit an AR(1) model to the noise. Here choose pre-coloring
 
 * Design Matrix
    * Stimulation events: enter the name of the events used to compute the sign matrix.  Here enter 'GraspingRight, Rest'
-   * HRF model: select the model of the haemodynamic response that will be convoluted with your experimental design : Here select canonical
+   * HRF model: select the model of the haemodynamic response that will be convoluted with your experimental design: Here select canonical
    * Add constant regressor: if checked, a constant regressor will be added to the design matrix. 
 
 #### Outputs : 
@@ -219,10 +219,10 @@ You can also ask the process to store the following additional information :
 The goal of this process is to compute a contrast and its variance from a GLM result before computing the student test.
 Drag and drop "Hb [Topo] | band(0.01-0.15Hz) | GLM OLS_precoloring fitted model" into the process field and press "Run". In the process menu, select "NIRS > GLM - 1st level contrast.
 
-This process take the contrast vector as input. 
+This process takes the contrast vector as input. 
 You can either enter it as a SPM-like vector (eg '[ 1 -1]') or as a human-readable strings (eg '+ GraspingRight - Rest').
 
-This will output a file called 'GLM con  + GraspingRight  - Rest' that contains the contrast matrix (eg cB) and its associate covariance matrix.
+This will output a file called 'GLM con  + GraspingRight  - Rest' that contains the contrast matrix (eg cB) and its associated covariance matrix.
 
 ### Compute student test
 
@@ -230,17 +230,17 @@ This will output a file called 'GLM con  + GraspingRight  - Rest' that contains 
 
 Drag and drop "GLM con  + GraspingRight  - Rest" into the process field and press "Run". In the process menu, select "NIRS > GLM - contrast t-test.
 
-This will produce a file called 't-stat <> 0 : GLM con  + GraspingRight  - Rest'. To view the result, double click on this file. This will open a window showing the t-value contains into the file, you can then right-click on this figure and chose 'View topography'.  You can then review the results for HbO or HbR by right-clicking on this new figure and selecting Montage > HbO > HbO or Montage > HbR > HbR as described in the next figure.
+This will produce a file called 't-stat <> 0 : GLM con  + GraspingRight  - Rest'. To view the result, double click on this file. This will open a window showing the t-value contains into the file, you can then right-click on this figure and choose 'View topography'.  You can then review the results for HbO or HbR by right-clicking on this new figure and selecting Montage > HbO > HbO or Montage > HbR > HbR as described in the next figure.
 
 ![](https://i.ibb.co/Q8Y3ym2/GLM-view.png)
 
-You can also use brainstorm panel to choose the statistical threshold and the method for multiple comparison correction that you want to use as described in the next figure.
+You can also use Brainstorm panel to choose the statistical threshold and the method for multiple comparison corrections that you want to use as described in the next figure.
 ![](https://i.ibb.co/GJvFKwV/GLM-panel.png) 
 
 ### GLM analysis using pre-whitening
 
 **Note:** There are two major differences in the data processing if you are using pre-whitening : 
-- You should resample the data to 5hz. This is needed because the pre-whitening process can be very long to run when the sampling rate is high. (approximately 30 minutes for one subject of this dataset after the resampling)
+- You should resample the data at 5hz. This is needed because the pre-whitening process can be very long to run when the sampling rate is high. (approximately 30 minutes for one subject of this dataset after the resampling)
 - You should not use a low-pass filter as it will increase the auto-correlation of the noise. You can then replace the band-pass filter by a high-pass filter with a low cutoff frequency of 0.01Hz.
 
 
@@ -267,7 +267,7 @@ To perform group analysis using GLM, select all subject in the process field, an
 
 ![mfx](https://user-images.githubusercontent.com/24530402/73060787-a0961c80-3e66-11ea-88a9-6f7387784853.png)
 
-We finaly end up with this result at the group level using GLM and pre-coloring : 
+We finally end up with this result at the group level using GLM and pre-coloring : 
 
 ![result_grp](https://user-images.githubusercontent.com/24530402/73062195-cf61c200-3e69-11ea-97be-11a3c96cae03.png) 
 
@@ -281,17 +281,17 @@ We finaly end up with this result at the group level using GLM and pre-coloring 
 
 This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
  
-Here, the computation of the optimal NIRS montage consists here of finding the set of optode coordinates whose **sensitivity to a predefined region of interest is maximized** ([Machado et al., 2014](#ref_machado2014); [Pellegrino et al., 2016](#ref_pellegrino2016)).
+Here, the computation of the optimal NIRS montage consists of finding the set of optode coordinates whose **sensitivity to a predefined region of interest is maximized** ([Machado et al., 2014](#ref_machado2014); [Pellegrino et al., 2016](#ref_pellegrino2016)).
 
 To achieve this, this process requires:
-* an antomical MRI,
+* an anatomical MRI,
 * pre-computed fluence data,
 * a target ROI, either on the cortex or on the scalp.
 
 For ease of configuration, the current tutorial relies on the Colin27 template adapted to NIRS (included in the workshop sample data). Indeed, fluence maps have already been pre-computed for this anatomy so that one can directly run the optimal montage process without going through the forward model computation. However, the most accurate results are obtained when using the subject-specific MRI. The current procedure can be straightforwardly transposed to any MRI.   
 
-Note that fluence data available in the downloaded sample data cover only the region of interest considered here. It amounts to around 1/10th of the head and data takes ~500Mb. In order not to have to download the whole head data (~6 Gb), nirstorm provides an on-demand fluence download system (specifically for the Colin27 template). 
-It will download only the fluence data required to cover the considered region, if they are not already available on the local drive (in `BRAINSTORM_USER_DIR/defaults/nirstorm/fluence/MRI__Colin27_4NIRS`).
+Note that fluence data available in the downloaded sample data cover only the region of interest considered here. It amounts to around 1/10th of the head and data takes ~500Mb. In order not to have to download the whole head data (~6 Gb), NIRSTORM provides an on-demand fluence download system (specifically for the Colin27 template). 
+It will download only the fluence data required to cover the considered region if they are not already available on the local drive (in `BRAINSTORM_USER_DIR/defaults/nirstorm/fluence/MRI__Colin27_4NIRS`).
 
 ### Setup
 
@@ -308,9 +308,9 @@ To define the scout which represents this region of interest on which the sensit
   * Open the **mid** cortical mesh by double-clicking on it in the anatomical view of Subject_OM
   * Select the scout panel and use the drop-down menu to show the Destrieux atlas
   * Select the scout defining the bottom of the frontopolar gyrus, labeled "RPF G_and_S_transv_frontopol".
-  * Click on "Scout > export to matlab" and name it "scout_frontal"
+  * Click on "Scout > export to Matlab" and name it "scout_frontal"
   * Use the drop-down menu to show "User scouts"
-  * Click on "Scout > Import" from matlab and select "scout_frontal"
+  * Click on "Scout > Import" from Matlab and select "scout_frontal"
   * Click on "Scout > Rename" and set the scout name to "scout_OM"
 
 This ROI scout should end-up in the user-specific atlas "User scouts".
@@ -337,7 +337,7 @@ Here are the process parameters to fill in, along with some explanation about th
     It defines the target ROI on which the sensitivity is optimized.  
     **The selector is experimental**. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to:
          1) Reset process options (see snapshot below)
-         2) Enter `panel_process_select('ParseProcessFolder',1)` in the matlab prompt, 
+         2) Enter `panel_process_select('ParseProcessFolder',1)` in the Matlab prompt, 
          3) restart brainstorm (if the two above did not work).
 
     <img src="./images/OM_reset_process_options.png" alt="reset process options" style="height: 200px;"/>
@@ -365,11 +365,11 @@ Here are the process parameters to fill in, along with some explanation about th
     Minimal number of detectors that must be seen by any given source.
 
  * **Range of optodes distance**: 20 - 40 mm  
-    Minimal and maximal distance between two optodes (source or detector). This applies to source-source, detector-dectector and source-detector distances.
+    Minimal and maximal distance between two optodes (source or detector). This applies to source-source, detector-dectector, and source-detector distances.
 
 ### Process execution
 
-The optimal montage computations comprises the following steps with their typical execution time in brackets:
+The optimal montage computations comprise the following steps with their typical execution time in brackets:
 
    * **Mesh and anatomy loading** [< 10 sec]
    * **Loading of fluence files** [< 1 min]
