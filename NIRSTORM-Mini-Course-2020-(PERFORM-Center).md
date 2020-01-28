@@ -260,10 +260,10 @@ you should end up with 6 files to average :
 ![avg](https://user-images.githubusercontent.com/24530402/73060023-f669c500-3e64-11ea-83f8-e12f0704e2b0.png) 
 
 The result is in the group analysis folder and can be analyzed as previously : 
-![grp_average](https://user-images.githubusercontent.com/24530402/73060562-19e13f80-3e66-11ea-9298-6e9e3a93ecf2.png)
+![grp_average](https://user-images.githubusercontent.com/24530402/73285248-bd628500-41c3-11ea-90a2-401c35816d1d.png)
 
 
-To perform group analysis using GLM, select all subject in the process field, and select 'GLM_OLS con' or 'GLM_white con' (if you want to use pre-coloring or pre-whitening) and compute NIRS > GLM - MFX group ttest. 
+To perform group analysis using GLM, select all subject in the process field, and select 'GLM_OLS con' or 'GLM_white con' (if you want to use pre-coloring or pre-whitening) and compute NIRS > GLM - MFX group t-test. 
 
 ![mfx](https://user-images.githubusercontent.com/24530402/73060787-a0961c80-3e66-11ea-88a9-6f7387784853.png)
 
@@ -271,13 +271,12 @@ We finaly end up with this result at the group level using GLM and pre-coloring 
 
 ![result_grp](https://user-images.githubusercontent.com/24530402/73062195-cf61c200-3e69-11ea-97be-11a3c96cae03.png) 
 
-The result is not significant when correcting for multiple comparison because of the group size of only 5 subject. 
 
 
-**Note** : In this process, we assume that the montage is consistent across subject. (eg the montage is the same for each subject). This process will only keep the non-bad channel from all the subject. If you are using a different montage for each subject or have missing channels, we recommend you to project the concentration variation on the cortex before doing the GLM. 
+**Note**: In this process, we assume that the montage is consistent across the subject. (eg the montage is the same for each subject). This process will only keep the non-bad channel from all the subjects. If you are using a different montage for each subject or have missing channels, we recommend you to project the concentration variation on the cortex before doing the GLM. 
 
 
-## Module 3 : Optimal Montage
+## Module 3: Optimal Montage
 
 
 This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
