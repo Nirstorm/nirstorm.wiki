@@ -164,13 +164,13 @@ After loading the protocol, your brainstorm database should contain the followin
 * **GraspingRight** contains the raw data
 * **GraspingRight_Hb** contains the  contains pre-processed data:
   * Hb [Topo] contains the variations of concentration of oxy-hemoglobin (HbO), deoxy-hemoglobin (HbR) and total hemoglobin (HbT) from the measured light intensity time courses at different wavelengths.  The MBLL is computed using the 5 first minutes of measurement as baseline windows.
-   * Hb [Topo] | band(0.01-0.1Hz) contains the filtered data filtered between 0.01Hz and 0.15Hz
+   * Hb [Topo] | band(0.01-0.1Hz) contains the filtered data filtered between 0.01Hz and 0.1Hz
    * AvgStd: GraspingRight (14) contains a windows-average of the data centered on each motor task [ see bellow]
-   * Hb [Topo] | high(0.01Hz) contains the filtered data filtered with a highpass filter having a cuttoff frequency of  0.01Hz. This signal have then been resample to 5 Hz (Hb [Topo] | high(0.01Hz) | resample(5Hz))
 
-To visualize the haemodynamic response, double click on Hb [Topo] | band(0.01-0.1Hz). You can then change the montage selection by right-clicking on the figure and then selecting Montage > Motor right, Motor Left, Visual overlay to only see channels corresponding to that area. Select NIRS overlay to see all the channels. 
 
-![Fig. 3 Visualization of the haemodynamic response](https://i.ibb.co/2NNXDpF/averageb.png)
+To visualize the haemodynamic response, double click on Hb [Topo] | band(0.01-0.1Hz): 
+
+![Fig. 3 Visualization of the haemodynamic response](https://user-images.githubusercontent.com/24530402/73282999-71faa780-41c0-11ea-9906-5d05dcf7d3e3.png)
 
 
 ### GLM analysis using pre-coloring
@@ -180,7 +180,7 @@ The first level analysis relies on the so-called General Linear Model.
 The statistical analysis is done in 3 steps : 
 * First, fitting the GLM model to the data using 'GLM - 1st level design and fit'
 * then, compute the contrast using 'GLM - 1st level contrast'
-* and finally, compute the ttest using 'GLM - contrast t-test'
+* and finally, compute the Student ttest using 'GLM - contrast t-test'
 
 ### Fitting the GLM model to the data 
 
