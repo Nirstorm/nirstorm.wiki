@@ -90,11 +90,10 @@ Note: If you have trouble during this installation step, you can also copy the c
 
 ## Download data sets and check installation
 
-@TODO : change the link 
 
 All data required for this session are regrouped in an archive of **~500 Mb**. The total disk space required after data download and installation is **~900Mb**. The size is quite large because of optical data which are required for the computation of optimal montages.
 
-Download [Nirstorm_workshop_PERFORM_2010.zip](TODO) and uncompress it to your `Document` folder. You should obtain a sub-folder named `Nirstorm_workshop_PERFORM_2020`.
+Download [Nirstorm_workshop_PERFORM_2010.zip](https://filesender.renater.fr/?s=download&token=65fdf8ab-9f5c-4fdf-70f5-e7c0d3514ef1) and uncompress it to your `Document` folder. You should obtain a sub-folder named `Nirstorm_workshop_PERFORM_2020`.
 It contains three motor sample data set:
 * One for the classic channel-space analysis tutorial
 * One for the GLM channel-space analysis tutorial
@@ -102,6 +101,8 @@ It contains three motor sample data set:
 It also contains : 
 * a modified version of the Colin27 template (for the optimal montage tutorial)
 * optical data specific to the Colin27 template (for the optimal montage tutorial)
+
+Note: Data for module 2 will be provided latter of the course using SLACK or USB key. 
 
 Once data is extracted, you may delete the archive.
 
