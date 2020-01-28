@@ -93,18 +93,25 @@ Note: If you have trouble during this installation step, you can also copy the c
 
 All data required for this session are regrouped in an archive of **~500 Mb**. The total disk space required after data download and installation is **~900Mb**. The size is quite large because of optical data which are required for the computation of optimal montages.
 
+** Licence for Module 1, 3, and 4:** This tutorial dataset (NIRS)  remains proprietary of the PERFORM center at Concordia University, Montreal. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from our group. For questions please contact Christophe Grova : christophe.grova@concordia.ca
+
+
 Download [Nirstorm_workshop_PERFORM_2010.zip](https://filesender.renater.fr/?s=download&token=65fdf8ab-9f5c-4fdf-70f5-e7c0d3514ef1) and uncompress it to your `Document` folder. You should obtain a sub-folder named `Nirstorm_workshop_PERFORM_2020`.
-It contains three motor sample data set:
+It contains three motor sample data :
 * One for the classic channel-space analysis tutorial
-* One for the GLM channel-space analysis tutorial
 * One for the cortical reconstruction tutorial
 It also contains : 
 * a modified version of the Colin27 template (for the optimal montage tutorial)
 * optical data specific to the Colin27 template (for the optimal montage tutorial)
 Once data is extracted, you may delete the archive.
 
-**Note:** Data for module 2 will be provided latter of the course using SLACK or USB key. 
 **Warning:** the unzipping tool you used (especially under windows) may have created an extra directory level like  `Nirstorm_workshop_PERFORM_2020\Nirstorm_workshop_PERFORM_2020`. Make sure to select the deepest folder.
+
+** Licence for Module 2:** This tutorial dataset (NIRS)  remains proprietary of the CNRS / CENIR MEG-EEG at ICM, Paris. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from our group. For questions please contact Laurent Hugueville: laurent.hugueville@icm-institute.org​
+
+Module 2 contains one motor sample data used for the GLM channel-space analysis tutorial at the subject and group level 
+
+**Note:** Data for module 2 will be provided later during the course using SLACK or USB key. 
 
 # Tutorials
 
