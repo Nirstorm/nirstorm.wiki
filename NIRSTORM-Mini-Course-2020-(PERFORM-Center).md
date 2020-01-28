@@ -404,7 +404,7 @@ Under the newly created folder "Optimal_Montage_frontal", double click on "**NIR
 In the view control panel, switch the "Surface" tab, click on the "+" icon in the top right and select "cortex".
 This will show the cortical mesh with the target frontopolar ROI for which the montage was optimized:
  
-<img src="./images/OM_result_frontopolar.png" alt="OM result on frontopolar ROI" />
+![unnamed](https://user-images.githubusercontent.com/29985544/73297420-8c8d4a80-41d9-11ea-8816-04873d5722d5.jpg)
 
 In order to use the optode coordinates in a neuronavigation, they can be exported as a CSV file. 
 Right-click on "**NIRS-BRS channels (19)**", select "**File > Export to File**" then for "Files of Type:" select "NIRS: Brainsight (*.txt)". Go to the folder `Documents\Nirstorm_workshop_PERFORM_2018` and enter filename "optimal_montage_frontal.txt".
