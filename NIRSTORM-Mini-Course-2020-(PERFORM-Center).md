@@ -101,11 +101,9 @@ It contains three motor sample data set:
 It also contains : 
 * a modified version of the Colin27 template (for the optimal montage tutorial)
 * optical data specific to the Colin27 template (for the optimal montage tutorial)
-
-Note: Data for module 2 will be provided latter of the course using SLACK or USB key. 
-
 Once data is extracted, you may delete the archive.
 
+**Note:** Data for module 2 will be provided latter of the course using SLACK or USB key. 
 **Warning:** the unzipping tool you used (especially under windows) may have created an extra directory level like  `Nirstorm_workshop_PERFORM_2020\Nirstorm_workshop_PERFORM_2020`. Make sure to select the deepest folder.
 
 # Tutorials
