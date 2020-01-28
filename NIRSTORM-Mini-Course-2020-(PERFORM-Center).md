@@ -129,7 +129,7 @@ Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brai
 This module uses a grasping task to illustrate how to apply the General Linear Model in NIRSTORM to perform statistical analysis in the channel space. This module will cover both individual analysis and group analysis
 
 ## Presentation of the experiment
-* (*todo*) right-handed subject 
+* 6 right-handed subject 
 * 5 minutes of baseline followed by a block-design dominate hand grasping task.
 * Block design: 15 to 20 secs of rest followed by 15 secs of task. Repeated 15 times
 * 30 channels per wavelength covering the visual area and the two motor cortex [ see figure 1]
@@ -148,11 +148,9 @@ This experiment was conducted in 2017 at ICM by :
 * Laurent Hugueville, Institut du Cerveau et de la Moelle épinière – ICM, Sorbonne Universités, UPMC Univ Paris 06, Inserm U1127, CNRS UMR 7225, Paris, France
 * Denis Schwartz, Institut du Cerveau et de la Moelle épinière – ICM, Sorbonne Universités, UPMC Univ Paris 06, Inserm U1127, CNRS UMR 7225, Paris, France
 
- All the participant signed a written consent form and ethic was approved by the ethic committee of Île-de-France 6 ( CCP number: 14012 ) 
+ All the participant signed a written consent form and ethic was approved by the ethics committee of Île-de-France 6 ( CCP number: 14012 ) 
 
-
-
-## individual analysis
+## Individual analysis
 ### Data setup 
 * From the menu of the Brainstorm main panel:
 File > Load protocol > Load from zip file > Select the downloaded protocol file: 'Nirstorm_workshop_PERFORM_2020/GLM_analysis/protocol_nirs_glm_subject.zip'
@@ -161,7 +159,7 @@ File > Load protocol > Load from zip file > Select the downloaded protocol file:
 
 After loading the protocol, your brainstorm database should contain the following files : 
 
-![Fig. 2 Functional views of the protocol](https://i.ibb.co/X2Cv3pj/BRAINSTORM-PROTOCOL-SUBJECT.png) 
+![Fig. 2 Functional views of the protocol](https://user-images.githubusercontent.com/24530402/73282757-192b0f00-41c0-11ea-806d-b35302382c6f.png)
 
 * **GraspingRight** contains the raw data
 * **GraspingRight_Hb** contains the  contains pre-processed data:
@@ -194,16 +192,16 @@ Drag and drop "Hb [Topo] | band(0.01-0.15Hz)" into the process field and press "
 
 This process takes the following parameters 
 * Signal Information
-   * Applied High-pass filter : enter the value of the low-cutoff frequency used to remove low-frequency drift ( 0.01 here)  
-   * Ignore starting signal : enter the windows of time that you want to ignore from the beginning of the file. This can be useful if you want to ignore motion in the beginning of your recording or to separate the baseline from the actual task. Here, enter 290s to remove the baseline. 
+   * Applied High-pass filter: enter the value of the low-cutoff frequency used to remove low-frequency drift ( 0.01 here)  
+   * Ignore starting signal: enter the windows of time that you want to ignore from the beginning of the file. This can be useful if you want to ignore motion in the beginning of your recording or to separate the baseline from the actual task. Here, enter 290s to remove the baseline. 
 * Optimization Method
     * The GLM is solved using Ordinary Least Square equations. 
 * Serial Correlation Pre-processing
     * Method : Select the method to handle serial correlation in the noise. Pre-coloring will filter the data with the canonical HRF as define in NIRS-SPM. The pre-whitening method implemented here will remove the noise auto-correlation by iteratively fit an AR(1) model to the noise. Here chose pre-coloring
 
 * Design Matrix
-   * Stimulation events : enter the name of the events used to compute the sign matrix.  Here enter 'GraspingRight,Rest'
-   * HRF model : select the model of the haemodynamic response that will be convoluted with your experimental design : Here select canonical
+   * Stimulation events: enter the name of the events used to compute the sign matrix.  Here enter 'GraspingRight,Rest'
+   * HRF model: select the model of the haemodynamic response that will be convoluted with your experimental design : Here select canonical
    * Add constant regressor : if checked, a constant regressor will be added to the design matrix. 
 
 #### Outputs : 
@@ -212,8 +210,8 @@ The process will output a file called 'Hb [Topo] | band(0.01-0.15Hz) | GLM OLS_p
 
 
 You can also ask the process to store the following additional information : 
-* Residual : contains the residual data that cannot be explained by the model (eg noise)
-* Fit : contains the signal explained by the model (X*B) 
+* Residual: contains the residual data that cannot be explained by the model (eg noise)
+* Fit: contains the signal explained by the model (X*B) 
 
 ### Compute contrast
 ![](https://i.ibb.co/0pbbWrN/contrast.png)
