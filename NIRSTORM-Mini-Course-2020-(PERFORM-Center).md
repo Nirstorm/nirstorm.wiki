@@ -96,7 +96,7 @@ All data required for this session are regrouped in an archive of **~500 Mb**. T
 ** Licence for Module 1, 3, and 4:** This tutorial dataset (NIRS)  remains proprietary of the PERFORM center at Concordia University, Montreal. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from our group. For questions please contact Christophe Grova : christophe.grova@concordia.ca
 
 
-Download [Nirstorm_workshop_PERFORM_2010.zip](https://filesender.renater.fr/?s=download&token=65fdf8ab-9f5c-4fdf-70f5-e7c0d3514ef1&lang=en) and uncompress it to your `Document` folder. You should obtain a sub-folder named `Nirstorm_workshop_PERFORM_2020`.
+Download [Nirstorm_workshop_PERFORM_2020.zip](https://filesender.renater.fr/?s=download&token=65fdf8ab-9f5c-4fdf-70f5-e7c0d3514ef1&lang=en) and uncompress it to your `Document` folder. You should obtain a sub-folder named `Nirstorm_workshop_PERFORM_2020`.
 It contains three motor sample data :
 * One for the classic channel-space analysis tutorial
 * One for the cortical reconstruction tutorial
