@@ -184,7 +184,7 @@ The statistical analysis is done in 3 steps :
 
 ### Fitting the GLM model to the data 
 
-Drag and drop "Hb [Topo] | band(0.01-0.15Hz)" into the process field and press "Run". In the process menu, select "NIRS > GLM - 1st level design and fit.
+Drag and drop "Hb [Topo] | band(0.01-0.1Hz)" into the process field and press "Run". In the process menu, select "NIRS > GLM - 1st level design and fit.
 
 ![Fig. 4 GLM parameters](https://i.ibb.co/Vqd92Bt/pre-coloring-GLM-fit.png)
 
@@ -192,7 +192,7 @@ Drag and drop "Hb [Topo] | band(0.01-0.15Hz)" into the process field and press "
 
 This process takes the following parameters 
 * Signal Information
-   * Applied High-pass filter: enter the value of the low-cutoff frequency used to remove low-frequency drift ( 0.01 here)  
+   * Applied High-pass filter: enter the value of the low-cutoff frequency used to remove low-frequency drift ( 0.01 here)  **Note: This does not reapply a filter to the data**
    * Ignore starting signal: enter the windows of time that you want to ignore from the beginning of the file. This can be useful if you want to ignore motion in the beginning of your recording or to separate the baseline from the actual task. Here, enter 290s to remove the baseline. 
 * Optimization Method
     * The GLM is solved using Ordinary Least Square equations. 
@@ -200,13 +200,13 @@ This process takes the following parameters
     * Method : Select the method to handle serial correlation in the noise. Pre-coloring will filter the data with the canonical HRF as define in NIRS-SPM. The pre-whitening method implemented here will remove the noise auto-correlation by iteratively fit an AR(1) model to the noise. Here chose pre-coloring
 
 * Design Matrix
-   * Stimulation events: enter the name of the events used to compute the sign matrix.  Here enter 'GraspingRight,Rest'
+   * Stimulation events: enter the name of the events used to compute the sign matrix.  Here enter 'GraspingRight, Rest'
    * HRF model: select the model of the haemodynamic response that will be convoluted with your experimental design : Here select canonical
-   * Add constant regressor : if checked, a constant regressor will be added to the design matrix. 
+   * Add constant regressor: if checked, a constant regressor will be added to the design matrix. 
 
 #### Outputs : 
 
-The process will output a file called 'Hb [Topo] | band(0.01-0.15Hz) | GLM OLS_precoloring fitted model'. This file contains all the information about the model that have been fitted : - the B map, the design matrix, the covariance matrix, the residual mse, and the associate degree of freedom that will be used to perform the student-test. 
+The process will output a file called 'Hb [Topo] | band(0.01-0.1Hz) | GLM OLS_precoloring fitted model'. This file contains all the information about the model that has been fitted: - the B map, the design matrix, the covariance matrix, the residual mse, and the associate degree of freedom that will be used to perform the Student's t-test. 
 
 
 You can also ask the process to store the following additional information : 
