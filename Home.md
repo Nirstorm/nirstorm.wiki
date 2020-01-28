@@ -25,7 +25,7 @@ Some processes require external dependencies:
 ## Training and workshops
 
  - [Nirstorm workshop during the PERFORM week 2018](https://github.com/Nirstorm/nirstorm/wiki/Workshop-PERFORM-Week-2018)
- - [Nirstorm course 2020](https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29)
+ - [Nirstorm mini-course 2020](https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29)
     
 # How to contribute
   - [Git workflow](https://github.com/Nirstorm/nirstorm/wiki/Git-workflow)
