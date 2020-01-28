@@ -31,8 +31,8 @@ NIRSTORM is a Brainstorm plugin for fNIRS data analysis.
 * **Operating system**: linux, windows or Mac OS. Everything should work on all systems though we recommend to use linux since more tests have been done with it.
 * **Disk space**: the full installation with dependencies and sample data should take no more than **4Gb**. Some space can be freed by cleaning the CPLEX dependency (saves ~3Gb).
 * **Matlab**: version **> R2015b** is recommended.  
-  The matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction. If you don't have it, you may skip this step in the first tutorial. The provided data do not contain too much movement.
-* **Before attending the workshop**: Please complete the following [[Setup|Workshop-PERFORM-Week-2018#setup]] section .
+  The Matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction. If you don't have it, you may skip this step in the first tutorial. The provided data do not contain too much movement.
+* **Before attending the workshop**: Please complete the following [[Setup|Workshop-PERFORM-Week-2018#setup]] section.
 
 # Setup
 
@@ -53,7 +53,7 @@ Once in the correct brainstorm folder, type the command `brainstorm` and agree t
 
 For the first time it runs, brainstorm asks to specify a database folder. This will be the place where all the data imported by brainstorm will go. Create a folder named `brainstorm_db` in eg your `Documents` folder and specify it as your main brainstorm database. Then, the main brainstorm interface will be displayed. 
 
-Note: you can avoid having to change to the brainstorm directory every time. To do so, while **brainstorm is running**, go to the "Home" tab of matlab then "Set path". There click on "Save" and "Close". Now you're able to run `brainstorm` without changing to the installation directory every time.
+Note: you can avoid having to change to the brainstorm directory every time. To do so, while **brainstorm is running**, go to the "Home" tab of Matlab then "Set path". There click on "Save" and "Close". Now you're able to run `brainstorm` without changing to the installation directory every time.
 
 No prior knowledge of brainstorm is mandatory for the current workshop session which should cover the basics. However, if one wishes to get familiar with brainstorm features, we refer to the [brainstorm introduction page](http://neuroimage.usc.edu/brainstorm/Introduction).
 
@@ -63,15 +63,15 @@ Alternatively, connect a standard external mouse with two buttons. Some Apple po
 ## CPLEX
 
 CPLEX is a set of tools to perform functional optimization edited by IBM. It is used here to solve the integer programming problem during the optimal montage computation (last tutorial of this workshop).  
-For license concern, we cannot bundle the CPLEX library within nirstorm. One can purchase a **free** copy of CPLEX if they are students or academics. To do so, got to the [IBM webstore](https://ibm.onthehub.com/WebStore/ProductsByMajorVersionList.aspx?cmi_cs=1&cmi_mnuMain=445a8b3f-5765-e611-9420-b8ca3a5db7a1) and click on "register" at the top right. It will ask for your institutional information. Then from this [page](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex), get the version of CPLEX that corresponds to your status (student or faculty) and system configuration.
+For license concerns, we cannot bundle the CPLEX library within NIRSTORM. One can purchase a **free** copy of CPLEX if they are students or academics. To do so, go to the [IBM webstore](https://ibm.onthehub.com/WebStore/ProductsByMajorVersionList.aspx?cmi_cs=1&cmi_mnuMain=445a8b3f-5765-e611-9420-b8ca3a5db7a1) and click on "register" at the top right. It will ask for your institutional information. Then from this [page](https://ibm.onthehub.com/WebStore/ProductSearchOfferingList.aspx?srch=cplex), get the version of CPLEX that corresponds to your status (student or faculty) and system configuration.
 Once installed, the location of the CPLEX matlab bindings that are needed for nirstorm depends on your system:
    * **On windows**: `C:\Program Files\IBM\ILOG\CPLEX_Studio128\cplex\matlab\x64_win64` 
    * **On Mac OS**: `Applications/CPLEX_Studio128/cplex/matlab/x86-64_osx`
    * **On linux** (from the folder where you installed CPLEX studio): `cplex_studio_128/cplex/matlab/x86-64_linux`
  
-Note that the whole CPLEX studio package takes around 700 Mb to download and requires around 3 Gb of drive space for installation. However, if disk space is an issue, one can extract only the matlab bindings needed by nirstorm (less than 25 Mb). To do so, copy the content of the path specified above into eg your `Documents` folder. After that, you can uninstall CPLEX studio.
+Note that the whole CPLEX studio package takes around 700 Mb to download and requires around 3 Gb of drive space for installation. However, if disk space is an issue, one can extract only the Matlab bindings needed by nirstorm (less than 25 Mb). To do so, copy the content of the path specified above into eg your `Documents` folder. After that, you can uninstall CPLEX studio.
 
-Finally, **add the path to the CPLEX matlab bindings to the matlab path**: go to the "Home" tab, click "Set path" (yellow folder icon) then click on "Add with subfolders" and select the folder of the CPLEX matlab bindings.
+Finally, **add the path to the CPLEX Matlab bindings to the Matlab path**: go to the "Home" tab, click "Set path" (yellow folder icon) then click on "Add with subfolders" and select the folder of the CPLEX matlab bindings.
 
 If you cannot get a working version of CPLEX, let us know during the workshop and we'll try to help you.
 
@@ -79,14 +79,14 @@ If you cannot get a working version of CPLEX, let us know during the workshop an
 
 Go to the [release page](https://github.com/Nirstorm/nirstorm/releases) of the project and download the latest version (eg 0.51). Click on "Source code (zip)" in the Asset section.
 
-Uncompress the archive in the folder of your choice, eg your `Documents` folder. Then change the matlab directory to the folder where you uncrompressed the archive, eg `Documents/nirstorm-0.4`. **Make sure brainstorm is running** and run the following command in the matlab prompt:
+Uncompress the archive in the folder of your choice, eg your `Documents` folder. Then change the Matlab directory to the folder where you uncompressed the archive, eg `Documents/nirstorm-0.51`. **Make sure brainstorm is running** and run the following command in the Matlab prompt:
 ```
 nst_install('copy');
 ```
 
-This will install all nirstorm processes into brainstorm. 
+This will install all NIRSTORM processes into Brainstorm. 
 
-Note : If you have trouble during this installation step, you can also copy the content of the bst_plugin folder inside your brainstorm folder (eg .brainstrom/process)
+Note: If you have trouble during this installation step, you can also copy the content of the bst_plugin folder inside your brainstorm folder (eg .brainstrom/process)
 
 ## Download data sets and check installation
 
@@ -113,33 +113,33 @@ Here is a cheat sheet on the main brainstorm features that will be used during t
 
 <img src="./images/brainstorm_cheat_sheet_panels.png" alt="Workshop setup report"/>
 
-## Module 1 : Channel-space analysis: extraction of the motor response
+## Module 1: Channel-space analysis: extraction of the motor response
 
 <img src="./images/tuto_nirs_tapping_averaged_response.png" alt="Tapping result"/>
 
 Follow the tutorial on [basic NIRS data analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping#Import_anatomy) in the channel space. This link points directly to the data importation section and skips the first parts. You don't need to follow the setup sections of this tutorial since all details should have been covered previously in the current wiki page.
 
-**Important:** you will find the data set required required for this tutorial in the downloaded sample data folder:  `Nirstorm_workshop_PERFORM_2020/channel_space_analysis/sample_nirs`. 
+**Important:** you will find the data set required for this tutorial in the downloaded sample data folder:  `Nirstorm_workshop_PERFORM_2020/channel_space_analysis/sample_nirs`. 
 
-**Note:** if you don't have the matlab Curve Fitting Toolbox, skip the motion correction step.
+**Note:** if you don't have the Matlab Curve Fitting Toolbox, skip the motion correction step.
 @todo : ask brainstorm to change color for HbO/HbR
 
 
-## Module 2 : Statistical processing using GLM 
+## Module 2: Statistical processing using GLM 
 
 This module uses a grasping task to illustrate how to apply the General Linear Model in NIRSTORM to perform statistical analysis in the channel space. This module will cover both individual analysis and group analysis
 
 ## Presentation of the experiment
 * (*todo*) right-handed subject 
 * 5 minutes of baseline followed by a block-design dominate hand grasping task.
-* Block design : 15 to 20 secs of rest followed by 15 secs of task. Repeated 15 times
+* Block design: 15 to 20 secs of rest followed by 15 secs of task. Repeated 15 times
 * 30 channels per wavelength covering the visual area and the two motor cortex [ see figure 1]
 * 2 wavelengths: 685nm and 830nm
-* Sampling rates : 12.5Hz 
+* Sampling rates: 12.5Hz 
 
 ![Fig. 1 Montage](https://i.ibb.co/n064dgm/montage.png )
 
-##  Disclamer :  
+##  Disclaimer :  
 This tutorial dataset remains a property of the Spine and Brain Institute (ICM), Paris. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from the ICM Laboratory.
 
 This experiment was conducted in 2017 at ICM by :  
@@ -149,7 +149,7 @@ This experiment was conducted in 2017 at ICM by :
 * Laurent Hugueville, Institut du Cerveau et de la Moelle épinière – ICM, Sorbonne Universités, UPMC Univ Paris 06, Inserm U1127, CNRS UMR 7225, Paris, France
 * Denis Schwartz, Institut du Cerveau et de la Moelle épinière – ICM, Sorbonne Universités, UPMC Univ Paris 06, Inserm U1127, CNRS UMR 7225, Paris, France
 
- All the participant signed a written consent form and ethic was approved by ethic committee of Île-de-France 6 ( CCP number : ) 
+ All the participant signed a written consent form and ethic was approved by the ethic committee of Île-de-France 6 ( CCP number: 14012 ) 
 
 
 
@@ -160,9 +160,9 @@ File > Load protocol > Load from zip file > Select the downloaded protocol file:
 
 ### Presentation of the data
 
-After loading the protocol, your brainstorm database should contains the following files : 
+After loading the protocol, your brainstorm database should contain the following files : 
 
-![Fig. 2 Functional view of the protocol](https://i.ibb.co/X2Cv3pj/BRAINSTORM-PROTOCOL-SUBJECT.png) 
+![Fig. 2 Functional views of the protocol](https://i.ibb.co/X2Cv3pj/BRAINSTORM-PROTOCOL-SUBJECT.png) 
 
 * **GraspingRight** contains the raw data
 * **GraspingRight_Hb** contains the  contains pre-processed data:
@@ -171,7 +171,7 @@ After loading the protocol, your brainstorm database should contains the followi
    * AvgStd: GraspingRight (14) contains a windows-average of the data centered on each motor task [ see bellow]
    * Hb [Topo] | high(0.01Hz) contains the filtered data filtered with a highpass filter having a cuttoff frequency of  0.01Hz. This signal have then been resample to 5 Hz (Hb [Topo] | high(0.01Hz) | resample(5Hz))
 
-To visualize the haemodynamic response response, double click on Hb [Topo] | band(0.01-0.1Hz). You can then change the montage selection by right clicking on the figure and then selecting Montage > Motor right, Motor Left, Visual overlay to only see channels corresponding to that area. Select NIRS overlay to see all the channels. 
+To visualize the haemodynamic response, double click on Hb [Topo] | band(0.01-0.1Hz). You can then change the montage selection by right-clicking on the figure and then selecting Montage > Motor right, Motor Left, Visual overlay to only see channels corresponding to that area. Select NIRS overlay to see all the channels. 
 
 ![Fig. 3 Visualization of the haemodynamic response](https://i.ibb.co/2NNXDpF/averageb.png)
 
@@ -187,7 +187,7 @@ The statistical analysis is done in 3 steps :
 
 ### Fitting the GLM model to the data 
 
-Drag and drop "Hb [Topo] | band(0.01-0.15Hz)" into the process field and press "Run". In the process menu, select "NIRS-wip > GLM - 1st level design and fit.
+Drag and drop "Hb [Topo] | band(0.01-0.15Hz)" into the process field and press "Run". In the process menu, select "NIRS > GLM - 1st level design and fit.
 
 ![Fig. 4 GLM parameters](https://i.ibb.co/Vqd92Bt/pre-coloring-GLM-fit.png)
 
@@ -220,7 +220,7 @@ You can also ask the process to store the following additional information :
 ![](https://i.ibb.co/0pbbWrN/contrast.png)
 
 The goal of this process is to compute a contrast and its variance from a GLM result before computing the student test.
-Drag and drop "Hb [Topo] | band(0.01-0.15Hz) | GLM OLS_precoloring fitted model" into the process field and press "Run". In the process menu, select "NIRS-wip > GLM - 1st level contrast.
+Drag and drop "Hb [Topo] | band(0.01-0.15Hz) | GLM OLS_precoloring fitted model" into the process field and press "Run". In the process menu, select "NIRS > GLM - 1st level contrast.
 
 This process take the contrast vector as input. 
 You can either enter it as a SPM-like vector (eg '[ 1 -1]') or as a human-readable strings (eg '+ GraspingRight - Rest').
@@ -231,7 +231,7 @@ This will output a file called 'GLM con  + GraspingRight  - Rest' that contains 
 
 ![](https://i.ibb.co/T2vc5pk/ttest.png)
 
-Drag and drop "GLM con  + GraspingRight  - Rest" into the process field and press "Run". In the process menu, select "NIRS-wip > GLM - contrast t-test.
+Drag and drop "GLM con  + GraspingRight  - Rest" into the process field and press "Run". In the process menu, select "NIRS > GLM - contrast t-test.
 
 This will produce a file called 't-stat <> 0 : GLM con  + GraspingRight  - Rest'. To view the result, double click on this file. This will open a windows showing the t-value contains into the file, you can then right-click on this figure and chose 'View topography'.  You can then review the results for HbO or HbR by right-clicking on this new figure and selecting Montage > HbO > HbO or Montage > HbR > HbR as described in the next figure.
 
@@ -245,7 +245,7 @@ You can also use brainstorm panel to chose the statistical threshold and the met
 - You should resample the data to 5hz. This is needed because the pre-whitening process can be very long to run when the sampling rate is high. (approximately 30 minutes for one subject of this dataset after the resampling)
 - You should not use a low-pass filter as it will increase the auto-correlation of the noise. You can then replace the band-pass filter by a high-pass filter  with low cutoff frequency of 0.01Hz.
 
-* Drag and drop "Hb [Topo] | high(0.01Hz) | resample(5Hz)" into the process field and press "Run". In the process menu, select "NIRS-wip > GLM - 1st level design and fit. and repeat the same process as above but select pre-whitening instead of pre-coloring.
+* Drag and drop "Hb [Topo] | high(0.01Hz) | resample(5Hz)" into the process field and press "Run". In the process menu, select "NIRS > GLM - 1st level design and fit. and repeat the same process as above but select pre-whitening instead of pre-coloring.
 
 
 ## Second Level Analysis (group level)
