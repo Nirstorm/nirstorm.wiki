@@ -302,7 +302,7 @@ It will download only the fluence data required to cover the considered region i
 
 ### Setup
 
- * Create a new subject, called "Subject_OM"
+ * Create a new subject, called "Subject_OM", with the default set-up
  * Go to the anatomy view, right-click on Subject_OM and select "Use template > Colin27_4NIRS"
 
 <img src="./images/OM_data_anatomy_view.png" alt="Data view" />
