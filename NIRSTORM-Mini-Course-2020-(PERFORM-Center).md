@@ -359,8 +359,7 @@ Here are the process parameters to fill in, along with some explanation about th
  * **Wavelength (nm)**: 685  
    The wavelength of the fluence to load and which will be used to compute the optical sensitivity to the target cortical ROI. Note that optimal montages vary only very slightly across wavelengths. Hence we don't need to use the two actual wavelengths used during acquisitions. This saves some computation time!
 
- * **Fluence Data Source (URL or path)**: leave default value  
-   Fluence data have already been installed during setup so there is no need to specify a data source here.  
+ * **Fluence Data Source (URL or path)**: enter the path to the fluences included in the dataset you downloaded  ( eg 'Nirstorm_workshop_PERFORM_2020/Module3_OptimalMontage/fluences_for_OM')   
 
  * **Number of sources**: 4  
     Maximal number of sources in the optimal montage. The actual number in the resulting montage may be lower. 
