@@ -33,7 +33,6 @@
 [dev_guidelines]: https://github.com/Nirstorm/nirstorm/wiki/Development-guidelines
 [git_workflow]: https://github.com/Nirstorm/nirstorm/wiki/Git-workflow
 [matlab_version_support]: https://github.com/Nirstorm/nirstorm/wiki/Support-different-matlab-versions
-[nirscout_event_import]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-Importing-events-files-from-Nirscout
 [wip_sig_plots]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-brainstorm-signal-plots
 [channel_tagging]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-Preprocessing---channel-filtering
 [tuto_workshop_perform_2020]: https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29
