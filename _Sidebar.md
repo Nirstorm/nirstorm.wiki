@@ -15,6 +15,7 @@
     - [Development-guidelines][dev_guidelines]
     - [Git workflow][git_workflow]
     - [Matlab version support][matlab_version_support]
+    - [What's next ?][next]
 * Work in progress:
     - [Preprocs - channel filtering][channel_tagging]
     - [Dynamical montage][wip_sig_plots]
@@ -35,3 +36,4 @@
 [wip_sig_plots]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-brainstorm-signal-plots
 [channel_tagging]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-Preprocessing---channel-filtering
 [tuto_workshop_perform_2020]: https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29
+[next]: https://github.com/Nirstorm/nirstorm/wiki/What's-next-%3F
