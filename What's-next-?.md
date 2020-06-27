@@ -7,7 +7,7 @@ This page is a roadmap of future development of NIRSTORM.
 
 # Pre-processing
 * ICA / PCA(see https://github.com/Nirstorm/nirstorm/issues/136): Already implemented in brainstorm for EEG/MEG. See how to allow the usage for NIRS. 
-* Motion Correction. Examine the different possibility or motion correction (automatic?). Current option relies on semi-automatic motion correction with spline interpolation.  (see https://doi.org/10.1117/1.NPh.5.1.015003 or  10.1016/j.neuroimage.2018.09.025 - https://github.com/frankfishburn/TDDR )
+* Motion Correction. Examine the different possibility for motion correction (automatic?). Current option relies on semi-automatic motion correction with spline interpolation.  (see https://doi.org/10.1117/1.NPh.5.1.015003 or  10.1016/j.neuroimage.2018.09.025 - https://github.com/frankfishburn/TDDR )
 
 
 # Inverse problem 
