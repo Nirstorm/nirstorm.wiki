@@ -11,7 +11,6 @@ This page is a roadmap of future development of NIRSTORM.
 
 
 # Inverse problem 
-* MNE: perform the inversion in sensor space instead of source space (eg  J=(W^tW)^-1G^t(G(W^tW)^-1G^t + aI)^-1M )
 * MNE: use reml to determine hyper-parameter 
 * MEM: use wavelet-MEM
 
@@ -19,6 +18,7 @@ This page is a roadmap of future development of NIRSTORM.
 
 
 # Geeky programming details
+* MNE: clarify the code notation
 * Remove the dependency to Matlab toolbox (eg Curve fitting toolbox in motion correction process) 
 * Review the todo in the code ( find . -type f | grep -ri "todo” * )
 
