@@ -15,7 +15,6 @@
 * Contribute:
     - [Development-guidelines][dev_guidelines]
     - [Git workflow][git_workflow]
-    - [Matlab version support][matlab_version_support]
     - [What's next ?][next]
 * Work in progress:
     - [Preprocs - channel filtering][channel_tagging]
@@ -34,7 +33,6 @@
 [tuto_workshop_perform_2018]: https://github.com/Nirstorm/nirstorm/wiki/Workshop-PERFORM-Week-2018
 [dev_guidelines]: https://github.com/Nirstorm/nirstorm/wiki/Development-guidelines
 [git_workflow]: https://github.com/Nirstorm/nirstorm/wiki/Git-workflow
-[matlab_version_support]: https://github.com/Nirstorm/nirstorm/wiki/Support-different-matlab-versions
 [wip_sig_plots]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-brainstorm-signal-plots
 [channel_tagging]: https://github.com/Nirstorm/nirstorm/wiki/%5BWIP%5D-Preprocessing---channel-filtering
 [tuto_workshop_perform_2020]: https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29
