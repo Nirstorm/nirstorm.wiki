@@ -2,7 +2,7 @@
 The following page provides instructions for installing from Brainstorm. 
 First, install brainstorm using the following tutorial: https://neuroimage.usc.edu/brainstorm/Installation
 
-**Without Matlab**, is already shipped within Brainstorm
+**Without Matlab**, NIRSTORM is already included in Brainstorm
 
 **With Matlab**, NIRSTORM can be downloaded using Brainstorm's plugin system: https://neuroimage.usc.edu/brainstorm/Tutorials/Plugins
 
