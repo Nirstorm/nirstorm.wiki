@@ -1,6 +1,6 @@
 * [Home][home]
 * [Installation][installation]
-* [Training][Training]
+* [Training][training]
 * Tutorials:
     - [Preprocessing and window average][tuto_finger_tapping]
     - [Cortical reconstruction][tuto_cortical_reconstruction]
