@@ -2,13 +2,13 @@
 The following page provides instructions for installing from Brainstorm. 
 First, install brainstorm using the following tutorial: https://neuroimage.usc.edu/brainstorm/Installation
 
-*Without Matlab**, is already shipped within Brainstorm
-*With Matlab*, NIRSTORM can be downloaded using Brainstorm's plugin system: https://neuroimage.usc.edu/brainstorm/Tutorials/Plugins
+**Without Matlab**, is already shipped within Brainstorm
+**With Matlab**, NIRSTORM can be downloaded using Brainstorm's plugin system: https://neuroimage.usc.edu/brainstorm/Tutorials/Plugins
 
 # Additional tools for NIRSTORM
 
 ## Monte Carlo eXtreme MCX
-[Monte Carlo eXtreme MCX](http://mcx.space) is a tool used in NIRSTORM to simulate NIRS light propagation (computation of NIRS forwar) model. Two version can be downloaded using Brainstorm's plugin system : MXClab-cuda using GPU acceleration using a single or multiple GPUs with CUDA; or MXCLAB-opencl using OpenCL. More information [here](http://mcx.space/wiki/)
+[Monte Carlo eXtreme MCX](http://mcx.space) is a tool used in NIRSTORM to simulate NIRS light propagation (computation of NIRS forward model). Two versions can be downloaded using Brainstorm's plugin system: MXClab-Cuda using GPU acceleration using a single or multiple GPUs with CUDA; or MXCLAB-OpenCL using OpenCL. More information [here](http://mcx.space/wiki/)
 
 ## IBM ILOG CPLEX Optimizer (CPLEX)
 
