@@ -23,6 +23,7 @@
 
 [home]: https://github.com/Nirstorm/nirstorm/wiki
 [installation]: https://github.com/Nirstorm/nirstorm/wiki/Installation
+[Training]: https://github.com/Nirstorm/nirstorm/wiki/Training
 [scalp_coupling_index]: https://github.com/Nirstorm/nirstorm/wiki/Scalp-coupling-index
 [optodes_separations]: https://github.com/Nirstorm/nirstorm/wiki/Optode-separations
 [remove_glitches]: https://github.com/Nirstorm/nirstorm/wiki/Remove-glitches
