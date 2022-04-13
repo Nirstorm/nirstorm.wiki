@@ -1,9 +1,27 @@
+# Installation
+The following page provides instructions for installing from Brainstorm. 
+First, install brainstorm using the following tutorial: https://neuroimage.usc.edu/brainstorm/Installation
 
+*Without Matlab**, is already shipped within Brainstorm
+*With Matlab*, NIRSTORM can be downloaded using Brainstorm's plugin system: https://neuroimage.usc.edu/brainstorm/Tutorials/Plugins
+
+# Additional tools for NIRSTORM
+
+## Monte Carlo eXtreme MCX
+[Monte Carlo eXtreme MCX](http://mcx.space) is a tool used in NIRSTORM to simulate NIRS light propagation (computation of NIRS forwar) model. Two version can be downloaded using Brainstorm's plugin system : MXClab-cuda using GPU acceleration using a single or multiple GPUs with CUDA; or MXCLAB-opencl using OpenCL. More information [here](http://mcx.space/wiki/)
+
+## IBM ILOG CPLEX Optimizer (CPLEX)
+
+CPLEX is the tool used to compute Optimal montage in NIRSTORM. Tutorial on how to download and install CPLEX can be found here:  https://www.ibm.com/support/pages/how-do-i-download-cplex-optimization-studio?lc=fr&mhsrc=ibmsearch_a&mhq=cplex
+
+Note: NIRSTORM has been tested with the version 12.8 and 12.3.
+
+
+# Installation [deprecated]
 The following provide instructions for installing from a stable release downloaded from the [project release page](https://github.com/Nirstorm/nirstorm/releases).
 
 To synchronize with the bleeding-edge (and possibly unstable) version using git, see the wiki page [Git workflow](https://github.com/Nirstorm/nirstorm/wiki/Git-workflow). 
 
-# Installation
 
 [Brainstorm](http://neuroimage.usc.edu/brainstorm/) must be installed prior to installing nirstorm. 
 
@@ -30,8 +48,6 @@ To create symbolic links of all processes and functions into the brainstorm user
 >> nst_install('link');
 ```
 When updates are downloaded, this installation command has to be run again only if there are new files.
-
-
 
 
 # Troubleshooting
