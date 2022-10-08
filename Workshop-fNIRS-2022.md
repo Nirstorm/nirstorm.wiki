@@ -367,13 +367,13 @@ Clicking on "Run" opens another parameter panel:
 ![cMEM](https://user-images.githubusercontent.com/29985544/73053604-2bbae680-3e56-11ea-8f37-94d983d8951b.png)
 
 * Select **cMEM** in the **MEM options** panel. Keep most of the parameters by default and set the other parameters as: 
- - **Data definition > Time window**: 0-35s which means only the data within 0 to 35 seconds will be reconstructed
+ - **Data definition > Time window**: 0-30s which means only the data within 0 to 30 seconds will be reconstructed
  - **Data definition > Baseline > within data** checked, with **Window**: -10 to -0s which defines the baseline window that will be used to calculate the noise covariance matrix.
- - **Clustering > Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growing based clustering in MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If **Set neighborhood order automatically** is checked in the previous step, this number will not be considered during MEM computation.
+ - **Clustering > Neighborhood order**: If **Set neighborhood order automatically** is not checked in the previous step, please give a number such as **8** for NIRS reconstruction. This neighborhood order defines the region growth-based clustering in the MEM framework. Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for details. If **Set neighborhood order automatically** is checked in the previous step, this number will not be considered during MEM computation.
 
 Click "Ok". After less than 10  minutes, the reconstruction should be finished. 
 
-Unfold **AvgStd FingerTapping (20)** to show the MEM reconstruction results. Double click on the files **cMEM sources - HbO** and **cMEM sources - HbR** to review the reconstructed maps,
+Unfold **AvgStd FingerTapping (20)** to show the MEM reconstruction results. Double-click on the files **cMEM sources - HbO** and **cMEM sources - HbR** to review the reconstructed maps,
 To show the reconstructed time courses of HbO/HbR, one needs to define a region where to extract these time courses.    
 Switch to the "scout" tab in the view control panel. Then click on the scout "Hand". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
 
@@ -407,7 +407,7 @@ It will download only the fluence data required to cover the considered region i
 ### Setup
 
  * Create a new subject, called "Subject_OM", with the default set-up
- * Go to the anatomy view, right-click on Subject_OM and select "Use template > Colin27_4NIRS_Jan19"
+ * Go to the anatomy view, right-click on Subject_OM and select "Use template > Colin27_4NIRS_Jan19". If Colin27 is not available as a template, execute `nst_bst_set_template_anatomy('colin27_4NIRS_jan19', 0, 1)` in Matlab command window.
 
 <img width="740" alt="Capture d’écran 2022-10-08 à 05 51 28" src="https://user-images.githubusercontent.com/24530402/194701508-3ed5b27f-f7b9-4166-95dd-67d2c547f63a.png">
 
