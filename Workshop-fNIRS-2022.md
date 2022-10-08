@@ -561,6 +561,6 @@ Fang Q. and Boas DA., _Monte Carlo simulation of photon migration in 3D turbid m
 [8]: https://user-images.githubusercontent.com/24530402/194699601-2f1b4ee7-09b9-4af4-a70a-cc7d8214e579.png
 [9]: https://user-images.githubusercontent.com/24530402/194699607-8a7c093c-722e-4970-a4ad-a62f99d6c791.png
 [31]:https://user-images.githubusercontent.com/24530402/194700040-3745e4f2-194e-4458-8ce1-d92ed3d374b3.png
-[32]:https://user-images.githubusercontent.com/24530402/194700045-d24dce41-82eb-4f9d-a446-cfb069bb041c.png
+[32]:https://user-images.githubusercontent.com/24530402/194707450-95eed7f3-4d21-4ae9-ae31-57060ae55b38.png
 [33]:https://user-images.githubusercontent.com/24530402/194700051-7ca0128e-2a2e-4a81-8a8d-d0c0dcb2efc1.png
 
