@@ -93,7 +93,11 @@ The tutorial is separated into three modules
 
 ## Download data sets
 
-The total disk space required after data download and installation is **~1.3Go**. The size is quite large because of the optical data which are required for the computation of the forward model. The dataset can be downloaded from: https://drive.google.com/file/d/1b8AYRc7_4vIxdFCpMs5QCri_kTcCK-G7/view?usp=sharing . For the optimal montage, download Colin27 template here: http://thomasvincent.xyz/nst_data/template/Colin27_4NIRS_Jan19.zip
+The total disk space required after data download and installation is **~1.3Go**. The size is quite large because of the optical data which are required for the computation of the forward model. The dataset can be downloaded from: https://drive.google.com/file/d/1b8AYRc7_4vIxdFCpMs5QCri_kTcCK-G7/view?usp=sharing . 
+
+For the optimal montage, download Colin27 template, to do so, execute the following command in Matlab : 
+nst_bst_set_template_anatomy('Colin27_4NIRS_Jan19', 0, 1)
+
 
 ** Licence ** This tutorial dataset (NIRS and MRI data) remains proprietary of the MultiFunkIm Laboratory of Dr Grova, at PERFORM centre, Concordia University, Montreal. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from our group. For questions please contact Christophe Grova: christophe.grova@concordia.ca
 
@@ -400,12 +404,13 @@ To achieve this, this process requires:
 For ease of configuration, the current tutorial relies on the Colin27 template adapted to NIRS (included in the workshop sample data). Indeed, fluence maps have already been pre-computed for this anatomy so that one can directly run the optimal montage process without going through the forward model computation. However, the most accurate results are obtained when using the subject-specific MRI. The current procedure can be straightforwardly transposed to any MRI.   
 
 Note that fluence data available in the downloaded sample data cover only the region of interest considered here. It amounts to around 1/10th of the head and data takes ~500Mb. In order not to have to download the whole head data (~6 Gb), NIRSTORM provides an on-demand fluence download system (specifically for the Colin27 template). 
-It will download only the fluence data required to cover the considered region if they are not already available on the local drive (in `BRAINSTORM_USER_DIR/defaults/nirstorm/fluence/MRI__Colin27_4NIRS`).
+It will download only the fluence data required to cover the considered region if they are not already available on the local drive (in `.brainstorm/defaults/nirstorm/fluence/MRI__Colin27_4NIRS`).
 
 ### Setup
 
  * Create a new subject, called "Subject_OM", with the default set-up
- * Go to the anatomy view, right-click on Subject_OM and select "Use template > Colin27_4NIRS_Jan19". If Colin27 is not available as a template, execute `nst_bst_set_template_anatomy('colin27_4NIRS_jan19', 0, 1)` in Matlab command window.
+ * Go to the anatomy view, right-click on Subject_OM and select "Use template > Colin27_4NIRS_Jan19". To download the Colin27 template, to do so, execute the following command in Matlab : 
+nst_bst_set_template_anatomy('Colin27_4NIRS_Jan19', 0, 1)
 
 <img width="740" alt="Capture d’écran 2022-10-08 à 05 51 28" src="https://user-images.githubusercontent.com/24530402/194701508-3ed5b27f-f7b9-4166-95dd-67d2c547f63a.png">
 
