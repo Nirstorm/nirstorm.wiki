@@ -258,8 +258,7 @@ The NIRS reconstruction process relies on the so-called **forward problem** whic
 
 ### Anatomy
 
-The anatomy preprocessed from FreeSurfer should already be imported from Module 1.  In order, to compute the forward model, we need to compute the Voronoi interpolator.
-
+The anatomy preprocessed from FreeSurfer should already be imported from Module 1.  In order, to compute the forward model, we need to compute the Voronoi interpolator. For the rest of the tutorial, make sure that the remeshed head and the mid-cortical surface are selected as the default surface. They should appear in green as in the following picture. 
 
 - The Voronoi interpolator: interpolators project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. It has been computed using the nirstorm process "Compute Voronoi volume-to-cortex interpolator".
 
@@ -561,6 +560,6 @@ Fang Q. and Boas DA., _Monte Carlo simulation of photon migration in 3D turbid m
 [8]: https://user-images.githubusercontent.com/24530402/194699601-2f1b4ee7-09b9-4af4-a70a-cc7d8214e579.png
 [9]: https://user-images.githubusercontent.com/24530402/194699607-8a7c093c-722e-4970-a4ad-a62f99d6c791.png
 [31]:https://user-images.githubusercontent.com/24530402/194700040-3745e4f2-194e-4458-8ce1-d92ed3d374b3.png
-[32]:https://user-images.githubusercontent.com/24530402/194707450-95eed7f3-4d21-4ae9-ae31-57060ae55b38.png
+[32]:https://user-images.githubusercontent.com/24530402/194707663-d45f7407-107f-4408-aec3-3e74fbb9d1b4.png
 [33]:https://user-images.githubusercontent.com/24530402/194700051-7ca0128e-2a2e-4a81-8a8d-d0c0dcb2efc1.png
 
