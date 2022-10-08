@@ -430,7 +430,9 @@ A montage is best if it maximizes the optical sensitivity over a pre-defined cor
 
 Without any file in the process panel, click run and then NIRS > Source > Compute optimal montage. Select the subject and click on Edit. The following figure should appear : 
 
-<img width="1144" alt="Capture d’écran 2022-10-08 à 06 01 06" src="https://user-images.githubusercontent.com/24530402/194701976-c5fd5e1f-f6ba-4c95-8135-134a198ddd32.png">
+<img width="1144" alt="Capture d’écran 2022-10-08 à 17 40 21" src="https://user-images.githubusercontent.com/24530402/194728688-fa5789fb-e3ff-4c84-829d-2c4d81d86eee.png">
+
+
 
 Here are the process parameters to fill in, along with some explanation about them:
 
@@ -458,7 +460,7 @@ Fluence information
  * **Wavelength (nm)**: 685  
    The wavelength of the fluence to load and which will be used to compute the optical sensitivity to the target cortical ROI. Note that optimal montages vary only very slightly across wavelengths. Hence we don't need to use the two actual wavelengths used during acquisitions. This saves some computation time!
 
-* **Segmentation label **:   the label used to describe the tissues in your segmentation file. Here scalp (labeled as 5), skull (labeled as 4), CSF (labeled as 3), grey matter (labeled as 2), and white matter (labeled as 1)
+* **Segmentation label **:   the label used to describe the tissues in your segmentation file. Here scalp (labeled as 1), skull (labeled as 2), CSF (labeled as 3), grey matter (labeled as 4), and white matter (labeled as 5)
 
 Output: 
 
