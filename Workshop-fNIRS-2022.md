@@ -385,6 +385,164 @@ By repeating the same process for both HbO and HbR, the results should look like
 NIRSTORM also includes classical depth weighted Minimum Norm Estimate (MNE) to perform reconstitution. Please refer to [this optional tutorial](https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29#optional---mne) for details.   
 
 
+
+## Module 3: Optimal Montage
+
+
+This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
+ 
+Here, the computation of the optimal NIRS montage consists of finding the set of optode coordinates whose **sensitivity to a predefined region of interest is maximized** ([Machado et al., 2014](#ref_machado2014); [Pellegrino et al., 2016](#ref_pellegrino2016)).
+
+To achieve this, this process requires:
+* an anatomical MRI,
+* pre-computed fluence data,
+* a target ROI, either on the cortex or on the scalp.
+
+For ease of configuration, the current tutorial relies on the Colin27 template adapted to NIRS (included in the workshop sample data). Indeed, fluence maps have already been pre-computed for this anatomy so that one can directly run the optimal montage process without going through the forward model computation. However, the most accurate results are obtained when using the subject-specific MRI. The current procedure can be straightforwardly transposed to any MRI.   
+
+Note that fluence data available in the downloaded sample data cover only the region of interest considered here. It amounts to around 1/10th of the head and data takes ~500Mb. In order not to have to download the whole head data (~6 Gb), NIRSTORM provides an on-demand fluence download system (specifically for the Colin27 template). 
+It will download only the fluence data required to cover the considered region if they are not already available on the local drive (in `BRAINSTORM_USER_DIR/defaults/nirstorm/fluence/MRI__Colin27_4NIRS`).
+
+### Setup
+
+ * Create a new subject, called "Subject_OM", with the default set-up
+ * Go to the anatomy view, right-click on Subject_OM and select "Use template > Colin27_4NIRS"
+
+<img src="./images/OM_data_anatomy_view.png" alt="Data view" />
+
+### ROI definition
+
+For ease of reproducibility, the ROI definition is atlas-based.
+To define the scout which represents this region of interest on which the sensitivity of the montage will be optimized, follow these steps:
+
+  * Open the **mid** cortical mesh by double-clicking on it in the anatomical view of Subject_OM
+  * Select the scout panel and use the drop-down menu to show the Destrieux atlas
+  * Select the scout defining the bottom of the frontopolar gyrus, labeled "RPF G_and_S_transv_frontopol".
+  * Click on "Scout > export to Matlab" and name it "scout_frontal"
+  * Use the drop-down menu to show "User scouts"
+  * Click on "Scout > Import" from Matlab and select "scout_frontal"
+  * Click on "Scout > Rename" and set the scout name to "scout_OM"
+
+This ROI scout should end-up in the user-specific atlas "User scouts".
+
+<img src="./images/OM_cortical_roi_scout_Destrieux_frontopolar.png" alt="OM scout" />
+
+### Compute the optimal montage
+
+The optimal montage works by searching for the best possible layout of optode pairings withing a given region on the head mesh (search space). Each vertex in this region is a candidate holder on which an optode (source or detector) can be placed.
+A montage is the best if it maximizes the optical sensitivity over a pre-defined cortical region of interest.
+
+Here, to avoid the explicit definition of the head region (search space), we will use the process "Compute optimal from cortex" which constructs the head scout by projecting the target cortical scout onto the head mesh. Alternatively, note that the head scout could be given explicitly while using the process "Compute optimal from head".
+
+Without using any data, click on RUN (bottom left of the main brainstorm panel). Select the process "NIRS > Compute optimal montage from cortex".
+Here are the process parameters to fill in, along with some explanation about them:
+
+<img src="./images/OM_process_parameters_demo.png" alt="OM parameters" style="height: 400px;"/>
+
+  * **Extent of cortex-to-scalp projection**: 3 cm  
+    This is the maximum distance used to project the cortical scout onto the head mesh to create the head scout (search space). More precisely, a head vertex will be part of the projected head scout if it is at most 3 cm away from the closest vertex in the cortical scout.  
+    Make sure to use an extent of **3 cm** since this value has to be consistent with the installed fluence files. 
+
+  * **Cortical scout (target ROI)**: Subject1 > User scouts > scout_OM  
+    It defines the target ROI on which the sensitivity is optimized.  
+    **The selector is experimental**. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to:
+         1) Reset process options (see snapshot below)
+         2) Enter `panel_process_select('ParseProcessFolder',1)` in the Matlab prompt, 
+         3) restart brainstorm (if the two above did not work).
+
+    <img src="./images/OM_reset_process_options.png" alt="reset process options" style="height: 200px;"/>
+
+    **TODO** PR for brainstorm menu item to reload processes (shortcut to  `panel_process_select('ParseProcessFolder',1)`
+
+    Then restart the process again.
+
+ * **Output condition name**: Optimal_Montage_frontal  
+   The name of the condition (output functional folder) which will contain the computed montage.
+
+ * **Wavelength (nm)**: 685  
+   The wavelength of the fluence to load and which will be used to compute the optical sensitivity to the target cortical ROI. Note that optimal montages vary only very slightly across wavelengths. Hence we don't need to use the two actual wavelengths used during acquisitions. This saves some computation time!
+
+ * **Fluence Data Source (URL or path)**: enter the path to the fluences included in the dataset you downloaded  ( eg 'Nirstorm_workshop_PERFORM_2020/Module3_OptimalMontage/fluences_for_OM')   
+
+ * **Number of sources**: 4  
+    Maximal number of sources in the optimal montage. The actual number in the resulting montage may be lower. 
+
+ * **Number of detectors**: 8  
+    Maximal number of detectors in the optimal montage. The actual number in the resulting montage may be lower.
+   
+ * **Number of adjacent**: 2  
+    Minimal number of detectors that must be seen by any given source.
+
+ * **Range of optodes distance**: 20 - 40 mm  
+    Minimal and maximal distance between two optodes (source or detector). This applies to source-source, detector-dectector, and source-detector distances.
+
+### Process execution
+
+The optimal montage computations comprise the following steps with their typical execution time in brackets:
+
+   * **Mesh and anatomy loading** [< 10 sec]
+   * **Loading of fluence files** [< 1 min]
+   
+     Fluence files will be first searched for in the folder .brainstorm/default/nirstorm/fluence.
+     If not available, they will be requested from the resource specified previously (online here).
+   
+   * **Computation of the weight table (summed sensitivities)** [< 3 min]
+
+     For every candidate pair, the sensitivity is computed by summation of the normalized fluence products over the cortical target ROI.
+     This is done only for pairs fulfilling the distance constraints.
+
+   * **Linear mixed integer optimization using CPLEX** [~ 5 min]   
+
+     This is the main optimization procedure. It explores the search space and iteratively optimizes the combination of optode pairings while guaranteeing model constraints.
+
+   * **Output saving** [< 5 sec] 
+ 
+### Results
+
+Switch to the functional tab of Subject_OM.
+
+Under the newly created folder "Optimal_Montage_frontal", double click on "**NIRS-BRS channels (19)**". This will display the optimal montage along with some scalp regions. Ignore these regions for now.  
+
+In the view control panel, switch the "Surface" tab, click on the "+" icon in the top right and select "cortex".
+This will show the cortical mesh with the target frontopolar ROI for which the montage was optimized:
+ 
+![unnamed](https://user-images.githubusercontent.com/29985544/73297420-8c8d4a80-41d9-11ea-8816-04873d5722d5.jpg)
+
+In order to use the optode coordinates in a neuronavigation, they can be exported as a CSV file. 
+Right-click on "**NIRS-BRS channels (19)**", select "**File > Export to File**" then for "Files of Type:" select "NIRS: Brainsight (*.txt)". Go to the folder `Documents\Nirstorm_workshop_PERFORM_2020` and enter filename "optimal_montage_frontal.txt".
+
+Here is the content of the exported coordinate file, whose format can directly be used with the Brainsight neuronavigation system:
+```
+# Version: 5
+# Coordinate system: NIftI-Aligned
+# Created by: Brainstorm (nirstorm plugin)
+# units: millimetres, degrees, milliseconds, and microvolts
+# Encoding: UTF-8
+# Notes: Each column is delimited by a tab. Each value within a column is delimited by a semicolon.
+# Sample Name	Index	Loc. X	Loc. Y	Loc. Z	Offset
+S1	1	61.801026	53.794879	20.827570	0.0
+S2	2	58.614179	65.147586	-12.996690	0.0
+S3	3	18.340509	84.492701	3.992621	0.0
+S4	4	0.721182	85.338992	16.268421	0.0
+D1	5	52.653816	67.712105	8.169515	0.0
+D2	6	36.819009	72.131463	32.357219	0.0
+D3	7	35.263908	77.335821	12.195818	0.0
+D4	8	30.828533	79.924480	-26.315089	0.0
+D5	9	43.354290	77.996386	-9.680977	0.0
+D6	10	8.060217	87.471897	-13.272658	0.0
+D7	11	-17.384161	84.440003	4.209488	0.0
+D8	12	14.779627	78.451950	37.003541	0.0
+```
+### To go further
+
+Here is an example of optimal montage with a larger region: the right precentral gyrus.
+
+<img src="./images/OM_cortical_roi_Desikian_precentral_right.png" alt="Cortical scout" style="height: 400px;"/>
+
+![cortical scout](./images/OM_demo_result_precentral_top_view.png) ![cortical scout](./images/OM_demo_result_precentral_side_view.png)
+
+
+
 # References
 
 
