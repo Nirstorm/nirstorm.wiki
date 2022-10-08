@@ -263,42 +263,22 @@ The NIRS reconstruction process relies on the so-called **forward problem** whic
 
 ### Anatomy
 
-The anatomy preprocessed from FreeSurfer should already imported from Module 1.  In order, to compute the forward model, two more informations needs to be computed : 
-
-- 5 tissues segmentation : anatomical segmentation performed into 5 tissues types containing scalp (labeled as 5), skull (labeled as 4), CSF (labeled as 3), gray matter (labeled as 2) and white matter (labeled as 1). 
-
-- The voronoi interpolator : interpolators to project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. It has been computed using the nirstorm process "Compute Voronoi volume-to-cortex interpolator".
+The anatomy preprocessed from FreeSurfer should already be imported from Module 1.  In order, to compute the forward model, we need to compute the Voronoi interpolator.
 
 
-### 5 tissues segmentation using SPM12 
-
-The 5 tissue segmentation can be estimated inside Brainstorm using SPM12.  To do so, right click on the subject T1, and select `MRI segmentation > SPM12 tissues, MNI normalization` . If present in the database, a T2-weighted MRI can be used to improve the segmentation. 
-
-This process usually take 5 minutes to compute. For this tutorial, we provide an already computed 5 tissues segmentation computed using SPM12. 
-
-To import the segmentation inside Brainstorm, right click on the subject name, and use `Import MRI `, import the file name `tissues_segment_reg_volatlas.mat`  placed under `anat > segmentation `. The format of the file is MRI: Fiedtrip (*.mat).  To the question, How to register the new volume with the reference image, answer Ignore.
-
-You should then rename the segmentation `segmentation_5tissues` . To do so, right click on the segmentation file and use the rename option.
-
+- The Voronoi interpolator: interpolators project volumic data onto the cortical mid surface. It will be used to compute NIRS sensitivity on the cortex from volumic fluence data in the MRI space. It has been computed using the nirstorm process "Compute Voronoi volume-to-cortex interpolator".
 
 ### Voronoi interpolator
 
-The next step is to compute the voronoi interpolator. This step wil create an interpolation matrix from the MRI volume to the selected cortical surface.  Before computing the both the T1 MRI, and the mid-surface are selected (they should be highlighted in green as the next figure). 
+The next step is to compute the Voronoi interpolator. This step will create an interpolation matrix from the MRI volume to the selected cortical surface.  Before computing both the T1 MRI, and the mid-surface are selected (they should be highlighted in green in the next figure). 
 
-
-To compute the voronoi interpolator, click on run, without any file in the process box, and under NIRS > Sources, select `Compute Voronoi volume-to cortex interpolator`. Then select the subject, and use the Grey matter masking option. 
-
-### Head mesh
-
-Finally, in order to have an homogeneous description of the subject head, right click on the head mask and use the remesh option. For the number of vertices select 10000. 
+To compute the Voronoi interpolator, click on run, without any file in the process box, and under NIRS > Sources, select `Compute Voronoi volume-to-cortex interpolator`. Then select the subject, and use the Grey matter masking option. 
 
 
 The anatomy view should now look like this:
-
 ![Brainstorm Anatomy][32]
 
 ### Computation of the fluences
-
 
 Fluences data reflecting light propagation from any head vertex can be estimated by Monte Carlo simulations using [MCXlab](http://mcx.space/wiki/index.cgi?Doc/MCXLAB) developed by ([Fang and Boas, 2009](#ref_fang2009)). Sensitivity values in each voxel of each channel are then computed by multiplication of fluence rate distributions using the adjoint method according to the Rytov approximation as described in ([Boas et al., 2002](#ref_boas2002)). Nirstorm can call MCXlab and compute fluences corresponding to a set of vertices on the head mesh. To do so, one has to set the MCXlab folder path in Matlab and **has a dedicated graphics card** since MCXlabl is running by parallel computation using GPU. See the [MCXlab documentation](http://mcx.space/wiki/index.cgi?Doc/MCXLAB#Installation) for more details. 
 
@@ -392,8 +372,8 @@ Clicking on "Run" opens another parameter panel:
 
 Click "Ok". After less than 10  minutes, the reconstruction should be finished. 
 
-Unfold **AvgStd FingerTapping (20)** to show the MEM reconstruction results. To review the reconstructed maps, double click on the files **cMEM sources - HbO** and **cMEM sources - HbR**.  
-To show the reconstructed time courses of HbO/HbR, one need to define a region where to extract these time courses.    
+Unfold **AvgStd FingerTapping (20)** to show the MEM reconstruction results. Double click on the files **cMEM sources - HbO** and **cMEM sources - HbR** to review the reconstructed maps,
+To show the reconstructed time courses of HbO/HbR, one needs to define a region where to extract these time courses.    
 Switch to the "scout" tab in the view control panel. Then click on the scout "Hand". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
 
 <img src="https://user-images.githubusercontent.com/29985544/73053613-2cec1380-3e56-11ea-888f-07c022b2c064.png" width="30%" height="30%">
@@ -403,8 +383,6 @@ By repeating the same process for both HbO and HbR, the results should look like
 ![cMEMResults](https://user-images.githubusercontent.com/29985544/73053607-2c537d00-3e56-11ea-8850-aa89bc329d05.png)
 
 NIRSTORM also includes classical depth weighted Minimum Norm Estimate (MNE) to perform reconstitution. Please refer to [this optional tutorial](https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29#optional---mne) for details.   
-
-
 
 
 # References
