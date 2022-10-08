@@ -336,7 +336,10 @@ Minimum norm estimation (MNE) is one of the most widely used reconstruction meth
 
 Drag and drop **"AvgStd FingerTapping (20)"** into the process field and press **"Run"**. In the process menu, select **"NIRS > Source reconstruction - wMNE"**.
 
-All the parameter definitions have the same meaning as in the MEM panel. Compute the noise covariance of the baseline MNE and compute the noise covariance matrix according to the baseline window defined below. Otherwise, the identity matrix will be used to model the noise covariance.
+The parameters of this process are:
+* Depth weighting factor for MNE: 0.3  
+   These factors take into account that NIRS measurements have larger sensitivity in the superficial layer and are used to correct for signal sources that may be deeper. 
+* Compute the noise covariance: If selected, compute the noise covariance matrix according to the baseline window defined below. The covariance matrix is defined using a diagonal matrix with one value per channel. Otherwise, the identity matrix will be used to model the noise covariance.
 
 ![MNE](https://user-images.githubusercontent.com/29985544/73053608-2c537d00-3e56-11ea-9807-b22227112a3d.png)
 
@@ -348,22 +351,20 @@ Note that the standard L-Curve method ([Hansen, 2000](#ref_hansen2000)) was appl
 ## Inverse problem using MEM
 
 The MEM framework was first proposed by ([Amblard et al., 2004](#ref_amblard2004)) and then applied and evaluated in Electroencephalography (EEG) and Magnetoencephalography (MEG) studies to solve inverse problem for source localization ([Grova et al., 2006](#ref_grova2006); [Chowdhury et al., 2013](#ref_chowdhury2013)). Please refer to [this tutorial](http://neuroimage.usc.edu/brainstorm/Tutorials/TutBEst) for more details on MEM.
-This method has been adapted to NIRS reconstruction and implemented in nirstorm. Note that performing MEM requires the **BEst – Brain Entropy in space and time** package which is included in the Nirstorm package, as a fork.
 
 To run the NIRS reconstruction using cMEM: 
-* Drag and drop **AvgStd FingerTapping (20)** into the process field
+* Drag and drop **AvgStd FingerTapping (19)** into the process field
 * Click "Run". In the process menu, select NIRS > **Compute sources: BEst**. 
 
 ![cMEM_Panel](https://user-images.githubusercontent.com/29985544/73053606-2c537d00-3e56-11ea-87d7-c98b87ed2443.png)
 
 The parameters of this process are:
- * **Depth weighting factor for MNE**: 0.3  
- * **Depth weighting factor for MEM**: 0.3  
+ * **Depth weighting factor for MNE** and **Depth weighting factor for MEM**: 0.3  
    These factors take into account that NIRS measurements have larger sensitivity in the superficial layer and are used to correct for signal sources that may be deeper. **MNE** stands for "Minimum Norm Estimation" and corresponds to a basic non-regularized reconstruction algorithm whose solution is used as a starting point for **MEM**.  
- * **Set neighborhood order automatically**: checked  
-   This will automatically define the clustering parameter (neighborhood order) in MEM. Otherwise please make sure to set one in the MEM options panel during the next step. 
+ * **Set neighborhood order automatically**: selected?  
+This will automatically define the clustering parameter (neighborhood order) in MEM. Otherwise please make sure to set one in the MEM options panel during the next step. 
  
-Clicking on "Run" opens another parameter panel:
+Clicking on "Edit" opens another parameter panel:
 
 ![cMEM](https://user-images.githubusercontent.com/29985544/73053604-2bbae680-3e56-11ea-8f37-94d983d8951b.png)
 
@@ -374,7 +375,7 @@ Clicking on "Run" opens another parameter panel:
 
 Click "Ok". After less than 10  minutes, the reconstruction should be finished. 
 
-Unfold **AvgStd FingerTapping (20)** to show the MEM reconstruction results. Double-click on the files **cMEM sources - HbO** and **cMEM sources - HbR** to review the reconstructed maps,
+Unfold **AvgStd FingerTapping (19)** to show the MEM reconstruction results. Double-click on the files **cMEM sources - HbO** and **cMEM sources - HbR** to review the reconstructed maps,
 To show the reconstructed time courses of HbO/HbR, one needs to define a region where to extract these time courses.    
 Switch to the "scout" tab in the view control panel. Then click on the scout "Hand". Under "time-series options" at the bottom, use "**Values**: Relative". Then in the "Scout" drop-down menu at the top of the tab,  select **Set function** to "All". Finally, click on the wave icon to display the time courses.
 
@@ -383,10 +384,6 @@ Switch to the "scout" tab in the view control panel. Then click on the scout "Ha
 By repeating the same process for both HbO and HbR, the results should look like this:
 
 ![cMEMResults](https://user-images.githubusercontent.com/29985544/73053607-2c537d00-3e56-11ea-8850-aa89bc329d05.png)
-
-NIRSTORM also includes classical depth weighted Minimum Norm Estimate (MNE) to perform reconstitution. Please refer to [this optional tutorial](https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29#optional---mne) for details.   
-
-
 
 ## Module 3: Optimal Montage
 
