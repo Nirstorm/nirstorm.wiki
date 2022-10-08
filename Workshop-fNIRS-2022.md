@@ -9,6 +9,14 @@ This page corresponds the mini-course given at the fNIRS conference in 20222. Mo
 * Christophe Grova, Physics Department and PERFORM Center, Concordia University, Montreal, Canada
 
 # Outline:
+- [Authors](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#authors)
+- [Requirements](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#requirements)
+- [Setup](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#setup)
+- [Tutorials](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#tutorials)
+* [Module 1 : Channel-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#module-1--channel-space-analysis)
+* [Module 2: Source-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#module-2-source-space-analysis)
+
+
 
 
 # Requirements 
@@ -94,7 +102,7 @@ The total disk space required after data download and installation is **~1.3Go**
 ** Licence ** This tutorial dataset (NIRS and MRI data) remains proprietary of the MultiFunkIm Laboratory of Dr Grova, at PERFORM centre, Concordia University, Montreal. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from our group. For questions please contact Christophe Grova: christophe.grova@concordia.ca
 
 
-# Module 1 : Channel-space analysis
+# Module 1: Channel-space analysis
 
 This tutorial illustrates how to estimate the NIRS response to a finger tapping task at the sensor level and to perform statistical analysis using a general linear model (GLM) at the subject level. 
 
