@@ -238,15 +238,7 @@ Drag and drop the file "Link to raw file | band(0.01-0.1Hz)" from the condition 
 
 ![enter image description here][3]
 
-  [1]: https://github.com/Nirstorm/nirstorm/wiki/images/brainstorm_cheat_sheet_panels.png
-  [2]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/6340f4b8d5b010155d1f81f0?mode=render
-  [3]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/63413a81d5b010172d1f828f?mode=render
-  [4]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/63412a3ed5b01017181f7c50?mode=render
-  [5]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/63412b80ec7f3f1657f5f527?mode=render
-  [6]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/63412cc6d5b010171c1f7c83?mode=render
-  [7]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/634130c9d5b010173e1f7bfb?mode=render
-  [8]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/634131be0db48e1610e10f1f?mode=render
-  [9]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/634137d724289c16ccc135b9?mode=render
+
 
 
 
@@ -291,3 +283,12 @@ Pellegrino G, Machado A, von Ellenrieder N, Watanabe S, Hall JA, Lina JM, Kobaya
 Fang Q. and Boas DA., _Monte Carlo simulation of photon migration in 3D turbid media accelerated by graphics processing units_, Opt. Express 17, 20178-20190 (2009) [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/19997242)
 
 [12]: https://neuroimage.usc.edu/brainstorm/Tutorials/Plugins?action=AttachFile&do=get&target=example1.gif
+[1]: https://github.com/Nirstorm/nirstorm/wiki/images/brainstorm_cheat_sheet_panels.png
+[2]: https://user-images.githubusercontent.com/24530402/194699575-95f7aaff-b9f4-4277-8462-3a130cd12a0c.png
+[3]: https://user-images.githubusercontent.com/24530402/194699580-29d6716b-308f-4e71-8650-f45210908a7b.png
+[4]: https://user-images.githubusercontent.com/24530402/194699584-74ddaa56-d0df-49df-8ac0-6c430b170c09.png
+[5]: https://user-images.githubusercontent.com/24530402/194699590-6f7bcbaf-e1ab-4f2d-9a02-13a7ee1eb9b5.png
+[6]: https://user-images.githubusercontent.com/24530402/194699595-39c5e4ff-2d46-4ee0-ba0a-f983b3c565cd.png
+[7]: https://user-images.githubusercontent.com/24530402/194699599-3289e3a0-d3c7-41b4-a20a-338f9afcd0d1.png
+[8]: https://user-images.githubusercontent.com/24530402/194699601-2f1b4ee7-09b9-4af4-a70a-cc7d8214e579.png
+[9]: https://user-images.githubusercontent.com/24530402/194699607-8a7c093c-722e-4970-a4ad-a62f99d6c791.png
