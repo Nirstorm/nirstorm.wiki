@@ -11,8 +11,6 @@ This page corresponds the mini-course given at the fNIRS conference in 20222. Mo
 # Outline:
 
 
-
-
 # Requirements 
 
 * **Hardware**: a basic recent laptop should be fine.
@@ -22,7 +20,6 @@ This page corresponds the mini-course given at the fNIRS conference in 20222. Mo
 * **Matlab**: version **> R2015b** is recommended.  
   The Matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction. If you don't have it, you may skip this step in the first tutorial. The provided data do not contain too much movement.
 * **Before attending the workshop**: Please complete the following Setup section.
-
 
 # Setup
 
@@ -90,11 +87,9 @@ The tutorial is separated in three modules
 * 2 wavelengths: 685nm and 830nm
 * 3T MRI anatomy processed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/)
 
-
-
 ## Download data sets and check installation
 
-The total disk space required after data download and installation is **~1.3Go**. The size is quite large because of optical data which are required for the computation of the forward model.
+The total disk space required after data download and installation is **~1.3Go**. The size is quite large because of optical data which are required for the computation of the forward model. The dataset can be downloaded from : https://drive.google.com/file/d/1b8AYRc7_4vIxdFCpMs5QCri_kTcCK-G7/view?usp=sharing
 
 ** Licence ** This tutorial dataset (NIRS and MRI data) remains proprietary of the MultiFunkIm Laboratory of Dr Grova, at PERFORM centre, Concordia University, Montreal. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from our group. For questions please contact Christophe Grova: christophe.grova@concordia.ca
 
