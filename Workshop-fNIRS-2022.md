@@ -62,9 +62,9 @@ If you cannot get a working version of CPLEX, let us know during the workshop an
 
 ## Plug-In 
 
-![enter image description here][1]
+![enter image description here][12]
 
-Using Brainstorm [plug-in system](https://neuroimage.usc.edu/brainstorm/Tutorials/Plugins), dowload the following plugins : 
+Using Brainstorm [plug-in system](https://neuroimage.usc.edu/brainstorm/Tutorials/Plugins), download the following plugins : 
 * NIRS > NIRSTORM
 * NIRS > MCXLAB-cl
 * SPM12
@@ -92,6 +92,169 @@ The tutorial is separated in three modules
 The total disk space required after data download and installation is **~1.3Go**. The size is quite large because of optical data which are required for the computation of the forward model. The dataset can be downloaded from : https://drive.google.com/file/d/1b8AYRc7_4vIxdFCpMs5QCri_kTcCK-G7/view?usp=sharing
 
 ** Licence ** This tutorial dataset (NIRS and MRI data) remains proprietary of the MultiFunkIm Laboratory of Dr Grova, at PERFORM centre, Concordia University, Montreal. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from our group. For questions please contact Christophe Grova: christophe.grova@concordia.ca
+
+
+# Module 1 : Channel-space analysis
+
+This tutorial illustrates how to estimate the NIRS response to a finger tapping task at the sensor level and to perform statistical analysis using a general linear model (GLM) at the subject level. 
+
+
+Here is a cheat sheet on the main brainstorm features that will be used during the tutorials:
+
+![enter image description here][1]
+
+
+## Creation of a new protocol and subject 
+
+First, start by creating a new protocol called 
+For more details, please consult Brainstorm tutorials [#1-5](https://neuroimage.usc.edu/brainstorm/Tutorials)
+
+
+## Subject importation
+
+To ensure, that we are all working on the same dataset, we prepared a subject with the anatomy already imported. To import this subject in Brainstorm, click on File > load protocol > import subject from zip and then select TutorialNIRSTORM_Subject01.zip under the bst_db folder. 
+
+Your Brainstorm database should looks like this: 
+
+![enter image description here][2]
+
+## Import NIRS functional data
+
+The functional data used in this tutorial was produced by the Brainsight acquisition software and is available in the Functional folder. It contains the following files: 
+
+ * `fiducials.txt`: the coordinates of the fudicials (nasion, left ear, right ear). The positions of the Nasion, LPA and RPA have been digitized at the same location as the fiducials previously marked on the anatomical MRI. These points will be used by Brainstorm for the registration, hence the consistency between the digitized and marked fiducials is essential for good results. 
+ * `optodes.txt`: the coordinates of the optodes (sources and detectors), in the same referential as in fiducials.txt. Note: the actual referential is not relevant here, as the registration will be performed by Brainstorm afterwards. 
+ * `tapping.nirs`: the NIRS data in a [Homer-based format](http://www.nmr.mgh.harvard.edu/martinos/software/homer/HOMER2_UsersGuide_121129.pdf). Note: The fields ''SrcPos'' and ''DetPos'' will be overwritten to match the given coordinates in "optodes.txt"
+
+
+To import this dataset in Brainstorm: 
+
+ * Go to the "functional data" view of the protocol. 
+ * Right-click on Subject 01 > '''Review raw file
+ * Select file type '''NIRS: Brainsight (.nirs)
+ * Select file `sample_nirs/data/S01_Block_FO_LH_Run01.nirs`
+ * Note: the importation process assumes that the files optodes.txt and fiducials.txt are in the same folder as the .nirs data file. 
+ 
+
+## Registration 
+
+In the same way as in the tutorial [Channel file / MEG-MRI coregistration](http://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile), the registration between the MRI and the NIRS is first  based on three reference points Nasion, Left and Right ears. It can then be refined with the either the full head shape of the subject or with manual adjustment. 
+
+ * The initial registration is based on the three fiducial point that define the Subject Coordinate System (SCS): nasion, left ear, right ear. 
+ * These same three points have also been marked before the acquisition of the NIRS recordings. The person who recorded this subject digitized their positions with a tracking device (here Brainsight). The position of these points are saved in the NIRS datasets (see fiducials.txt). 
+ * When the NIRS recordings are loaded into the Brainstorm database, they are aligned on the MRI using these fiducial points: the NAS/LPA/RPA points digitized with Brainsight are matched with the ones we placed in the MRI Viewer. 
+
+
+* To improve this registration, we recommend our users to always digitize additional points on the head of the subjects: around 100 points uniformly distributed on the hard parts of the head (skull from nasion to inion, eyebrows, ear contour, nose crest). Avoid marking points on the softer parts (cheeks or neck) because they may have a different shape when the subject is seated on the or lying down in the MRI. More information on digitizing [head points](https://neuroimage.usc.edu/brainstorm/Tutorials/TutDigitize).
+
+
+
+To import the head points, right click on `NIRS-BRS channels (104)` and select `Digitalized head points > add points`. Then select the file called headpoints in the Functional folder with the format EEG: ASCII, name,XYZ(*.*).  then Right click on `NIRS-BRS channels (104)` and select `Digitalized head points > Remove points bellow nasion`, finally  Right click on `NIRS-BRS channels (104)` and select `MRI registration > Refine using head points (ignore 0% of the headpoints)
+
+The following figure showing the coregistration between the subject anatomy and the montage should appear : 
+![enter image description here][4]. 
+
+
+## Visualize NIRS signals
+
+Right click on Link to raw file under the tapping condition and use `NIRS > Display time series`. It will open a new figure with superimposed channels. 
+
+
+![enter image description here][5]
+
+
+
+The default temporal window may be limited to a couple a seconds. To actually see the whole time series, in the main brainstorm window -- right panel, go to the "Record" tab, and change "Start" to 0 and "Duration:" to 709.3s (you can see the total duration at the top right of the brainstorm main window).
+
+If coloring is not visible, right-click on the figure the select "Montage > NIRS Overlay > NIRS Overlay" Indeed, brainstorm uses a dynamical montage, called ''NIRS Overlay,'' to regroup and color-code nirs time-series depending on the wavelength (red: 830nm, green:686nm). The signals for a given pair of source and detectors are also grouped when using the selection tool. So clicking one curve for one wavelength will also select the other wavelength for the same pair.
+
+To isolate the signals of a selected pair, the default behaviour of brainstorm can be used by pressing ENTER or right-click on the figure then "Channel > View selected". However, the NIRS overlay dynamic montage is not activated in this case (will be fixed in the future).
+
+
+## Extract stimulation events
+
+During the experiment, the stimulation paradigm was run using E-Prime and sent triggers through the parallel port to the acquisition device. These stimulation events are then stored as a box signal in channel AUX1: values above a certain threshold indicate a stimulation block.
+
+To view the auxiliary data, right click on `Link to raw file` and select `NIRS_AUX > Display time series`
+
+In the event panel, click on file > Read events  from channel and use the following options: 
+
+![enter image description here][6]
+
+Double click on `Àux1`and rename it `tapping`. Latter in the tutorial, we will need to have access to the duration of the task, to specify it, first duplicate the event using Events > Duplicate groups, and rename it `tapping_ext`. Finally use Events > Convert to extended events and specify 0 for the time to include before the event and 10000 for the time to include after the event. 
+
+
+## Pre-processing 
+
+Drag and drop the file ` Link to raw` to the process box, and click run. You can create a pipeline by adding process one after the other that will get executed sequentially. 
+
+Add the following process to your pipeline 
+- NIRS > Pre-process > Detect Bad channels
+- NIRS > dOD and MBLL > raw to delta OD
+- Pre-process > Band-pass filter 
+- NIRS > Pre-process > Remove superficial noise
+- NIRS > dOD and MBLL > MBLL delta OD to delta [HbO], [HbR] & [HbT] 
+
+For the process, use the following parameters : 
+![enter image description here][7]
+
+then click on Run. The following report should appear : 
+![enter image description here][8]
+
+
+### Windows averaging
+
+The goal is to get the response elicited by the motor paradigm. For this, we perform window-averaging time-locked on each motor onset while correcting for baseline differences across trials. 
+
+The first step is to split the data into chunks corresponding to the window over which we want to average. The average window is wider than the stimulation events: we'd like to see the return to baseline / undershoot after stimulation.
+
+Right-click on "Link to raw file | band(0.01-0.1Hz)| SSC (mean): [0.000s,1123.200s]" under the condition "tapping_dOD_Hb" and use Import in database using the following parameter : 
+
+![enter image description here][9]
+
+
+Ensure that "Use events" is checked and that the tapping events are selected. The epoch time should be: -10000 to 30000 ms. This means that there will be 10 seconds prior to the stimulation event to check if the signal is steady. There will also be 30 seconds after the stimulation to check the return to baseline / undershoot. In the "Pre-processing" panel, check "Remove DC offset" and use a Time range of -10000 to 0 ms. This will set a reference window prior over which to remove chunk offsets. All signals will be zero-centered according to this window. Finally, ensure  that the option "Create a separate folder for each event type" is unchecked". 
+
+
+This will create 20 tapping file corresponding to each trial that you can review individually. A trial showing execive motion can be discarded by right clicking on it and using `reject trial`. In our example, we want to reject the first trial as it is contaminated y the transient effect of the filter (presence of the event transient_bandpass)
+
+To compute the average response, Drag and drop the 20 files to the process box, it will show `tapping (20 files) [19]. 19 means that only 19 files out of the 20 will be used (since we rejected 1 trial). 
+
+
+Click on run, and select the process Average > Average files. Use the function Arithmetic average + Standard error and use the option Keep all event markers from the individual epochs. 
+
+You can then visualize the average by inspecting the file `AvgStderr: tapping (19)`
+
+### General Linear Model
+
+Note on the preprocessing : Short-channel regression should not be done twice. If you use the GLM, we recommend to perform the short-channel regression inside the GLM module. 
+
+Drag and drop the file "Link to raw file | band(0.01-0.1Hz)" from the condition tapping_dOD and create the following pipeline : 
+
+- NIRS > dOD and MBLL > MBLL delta OD to delta [HbO], [HbR] & [HbT] 
+- NIRS > GLM > 1st level design and fit
+- NIRS > GLM > 1st level contrast
+- NIRS > GLM > contrast t-test 
+
+![enter image description here][3]
+
+  [1]: https://github.com/Nirstorm/nirstorm/wiki/images/brainstorm_cheat_sheet_panels.png
+  [2]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/6340f4b8d5b010155d1f81f0?mode=render
+  [3]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/63413a81d5b010172d1f828f?mode=render
+  [4]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/63412a3ed5b01017181f7c50?mode=render
+  [5]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/63412b80ec7f3f1657f5f527?mode=render
+  [6]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/63412cc6d5b010171c1f7c83?mode=render
+  [7]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/634130c9d5b010173e1f7bfb?mode=render
+  [8]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/634131be0db48e1610e10f1f?mode=render
+  [9]: https://files.osf.io/v1/resources/8bscv/providers/osfstorage/634137d724289c16ccc135b9?mode=render
+
+
+
+
+
+
+
+
 
 
 # References
@@ -127,5 +290,4 @@ Pellegrino G, Machado A, von Ellenrieder N, Watanabe S, Hall JA, Lina JM, Kobaya
 
 Fang Q. and Boas DA., _Monte Carlo simulation of photon migration in 3D turbid media accelerated by graphics processing units_, Opt. Express 17, 20178-20190 (2009) [pubmed](https://www.ncbi.nlm.nih.gov/pubmed/19997242)
 
-
-  [1]: https://neuroimage.usc.edu/brainstorm/Tutorials/Plugins?action=AttachFile&do=get&target=example1.gif
+[12]: https://neuroimage.usc.edu/brainstorm/Tutorials/Plugins?action=AttachFile&do=get&target=example1.gif
