@@ -93,7 +93,7 @@ The tutorial is separated into three modules
 
 ## Download data sets and check installation
 
-The total disk space required after data download and installation is **~1.3Go**. The size is quite large because of the optical data which are required for the computation of the forward model. The dataset can be downloaded from: https://drive.google.com/file/d/1b8AYRc7_4vIxdFCpMs5QCri_kTcCK-G7/view?usp=sharing
+The total disk space required after data download and installation is **~1.3Go**. The size is quite large because of the optical data which are required for the computation of the forward model. The dataset can be downloaded from: https://drive.google.com/file/d/1b8AYRc7_4vIxdFCpMs5QCri_kTcCK-G7/view?usp=sharing . For the optimal montage, download Colin27 template here: http://thomasvincent.xyz/nst_data/template/Colin27_4NIRS_Jan19.zip
 
 ** Licence ** This tutorial dataset (NIRS and MRI data) remains proprietary of the MultiFunkIm Laboratory of Dr Grova, at PERFORM centre, Concordia University, Montreal. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from our group. For questions please contact Christophe Grova: christophe.grova@concordia.ca
 
