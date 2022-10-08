@@ -116,9 +116,9 @@ For more details, please consult Brainstorm tutorials [#1-5](https://neuroimage.
 
 ## Subject importation
 
-To ensure, that we are all working on the same dataset, we prepared a subject with the anatomy already imported. To import this subject in Brainstorm, click on File > load protocol > import subject from zip and then select TutorialNIRSTORM_Subject01.zip under the bst_db folder. 
+To ensure, that we are all working on the same dataset, we prepared a subject with the anatomy already imported. To import this subject in Brainstorm, click on File > load protocol > import subject from zip and then select TutorialNIRSTORM_Subject01.zip under the bst_db folder. For the rest of the tutorial, make sure that the remeshed head and the mid-cortical surface are selected as the default surface. They should appear in green as in the following picture. 
 
-Your Brainstorm database should looks like this: 
+Your Brainstorm database should look like this: 
 
 ![enter image description here][2]
 
@@ -558,7 +558,7 @@ Fang Q. and Boas DA., _Monte Carlo simulation of photon migration in 3D turbid m
 
 [12]: https://neuroimage.usc.edu/brainstorm/Tutorials/Plugins?action=AttachFile&do=get&target=example1.gif
 [1]: https://github.com/Nirstorm/nirstorm/wiki/images/brainstorm_cheat_sheet_panels.png
-[2]: https://user-images.githubusercontent.com/24530402/194699575-95f7aaff-b9f4-4277-8462-3a130cd12a0c.png
+[2]: https://user-images.githubusercontent.com/24530402/194708594-2cc7b5fc-96ec-4e25-ad72-2255173e34fa.png
 [3]: https://user-images.githubusercontent.com/24530402/194699580-29d6716b-308f-4e71-8650-f45210908a7b.png
 [4]: https://user-images.githubusercontent.com/24530402/194699584-74ddaa56-d0df-49df-8ac0-6c430b170c09.png
 [5]: https://user-images.githubusercontent.com/24530402/194699590-6f7bcbaf-e1ab-4f2d-9a02-13a7ee1eb9b5.png
