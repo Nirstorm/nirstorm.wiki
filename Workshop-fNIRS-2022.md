@@ -85,13 +85,13 @@ The tutorial is separated into three modules
 
 # Presentation of the experiment
 
-* One subject, one run of 19 minutes acquired with a sampling rate of 10Hz
+* One subject, one run of 19 minutes acquired with a sampling rate of 10Hz on a CW fNIRS Brainsight device (Rogue-Research Inc., Montreal, Canada) 
 * Finger tapping task: 20 blocks of 10 seconds each, with a rest period of 30 to 60 seconds
 * 3 sources, 15 detectors, and 1 proximity detector 
 * 2 wavelengths: 685nm and 830nm
 * 3T MRI anatomy processed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/)
 
-## Download data sets and check installation
+## Download data sets
 
 The total disk space required after data download and installation is **~1.3Go**. The size is quite large because of the optical data which are required for the computation of the forward model. The dataset can be downloaded from: https://drive.google.com/file/d/1b8AYRc7_4vIxdFCpMs5QCri_kTcCK-G7/view?usp=sharing . For the optimal montage, download Colin27 template here: http://thomasvincent.xyz/nst_data/template/Colin27_4NIRS_Jan19.zip
 
@@ -126,8 +126,8 @@ Your Brainstorm database should looks like this:
 
 The functional data used in this tutorial was produced by the Brainsight acquisition software and is available in the Functional folder. It contains the following files: 
 
- * `fiducials.txt`: the coordinates of the fudicials (nasion, left ear, right ear). The positions of the Nasion, LPA and RPA have been digitized at the same location as the fiducials previously marked on the anatomical MRI. These points will be used by Brainstorm for the registration, hence the consistency between the digitized and marked fiducials is essential for good results. 
- * `optodes.txt`: the coordinates of the optodes (sources and detectors), in the same referential as in fiducials.txt. Note: the actual referential is not relevant here, as the registration will be performed by Brainstorm afterwards. 
+ * `fiducials.txt`: the coordinates of the fiducials (nasion, left ear, right ear). The positions of the Nasion, LPA, and RPA have been digitized at the same location as the fiducials previously marked on the anatomical MRI. These points will be used by Brainstorm for the registration, hence the consistency between the digitized and marked fiducials is essential for good results. 
+ * `optodes.txt`: the coordinates of the optodes (sources and detectors), in the same referential as in fiducials.txt. Note: the actual referential is not relevant here, as the registration will be performed by Brainstorm afterward. 
  * `tapping.nirs`: the NIRS data in a [Homer-based format](http://www.nmr.mgh.harvard.edu/martinos/software/homer/HOMER2_UsersGuide_121129.pdf). Note: The fields ''SrcPos'' and ''DetPos'' will be overwritten to match the given coordinates in "optodes.txt"
 
 
@@ -136,32 +136,31 @@ To import this dataset in Brainstorm:
  * Go to the "functional data" view of the protocol. 
  * Right-click on Subject 01 > '''Review raw file
  * Select file type '''NIRS: Brainsight (.nirs)
- * Select file `sample_nirs/data/S01_Block_FO_LH_Run01.nirs`
+ * Select file `tapping.nirs`
  * Note: the importation process assumes that the files optodes.txt and fiducials.txt are in the same folder as the .nirs data file. 
  
 
 ## Registration 
 
-In the same way as in the tutorial [Channel file / MEG-MRI coregistration](http://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile), the registration between the MRI and the NIRS is first  based on three reference points Nasion, Left and Right ears. It can then be refined with the either the full head shape of the subject or with manual adjustment. 
+In the same way, as in the tutorial [Channel file / MEG-MRI coregistration](http://neuroimage.usc.edu/brainstorm/Tutorials/ChannelFile), the registration between the MRI and the NIRS is first based on three reference points Nasion, Left and Right ears. It can then be refined with either the full head shape of the subject or with manual adjustment. 
 
- * The initial registration is based on the three fiducial point that define the Subject Coordinate System (SCS): nasion, left ear, right ear. 
- * These same three points have also been marked before the acquisition of the NIRS recordings. The person who recorded this subject digitized their positions with a tracking device (here Brainsight). The position of these points are saved in the NIRS datasets (see fiducials.txt). 
+ * The initial registration is based on the three fiducial points that define the Subject Coordinate System (SCS): nasion, left ear, and right ear. 
+ * These same three points have also been marked before the acquisition of the NIRS recordings. The person who recorded this subject digitized their positions with a tracking device (here Brainsight). The position of these points is saved in the NIRS datasets (see fiducials.txt). 
  * When the NIRS recordings are loaded into the Brainstorm database, they are aligned on the MRI using these fiducial points: the NAS/LPA/RPA points digitized with Brainsight are matched with the ones we placed in the MRI Viewer. 
 
 
-* To improve this registration, we recommend our users to always digitize additional points on the head of the subjects: around 100 points uniformly distributed on the hard parts of the head (skull from nasion to inion, eyebrows, ear contour, nose crest). Avoid marking points on the softer parts (cheeks or neck) because they may have a different shape when the subject is seated on the or lying down in the MRI. More information on digitizing [head points](https://neuroimage.usc.edu/brainstorm/Tutorials/TutDigitize).
+* To improve this registration, we recommend our users to always digitize additional points on the head of the subjects: around 100 points uniformly distributed on the hard parts of the head (skull from nasion to inion, eyebrows, ear contour, nose crest). Avoid marking points on the softer parts (cheeks or neck) because they may have a different shape when the subject is seated on or lying down in the MRI. More information on digitizing [head points](https://neuroimage.usc.edu/brainstorm/Tutorials/TutDigitize).
 
 
 
-To import the head points, right click on `NIRS-BRS channels (104)` and select `Digitalized head points > add points`. Then select the file called headpoints in the Functional folder with the format EEG: ASCII, name,XYZ(*.*).  then Right click on `NIRS-BRS channels (104)` and select `Digitalized head points > Remove points bellow nasion`, finally  Right click on `NIRS-BRS channels (104)` and select `MRI registration > Refine using head points (ignore 0% of the headpoints)
+To import the head points, right-click on `NIRS-BRS channels (104)` and select `Digitalized head points > add points`. Then select the file called head points in the Functional folder with the format EEG: ASCII, name,XYZ(*.*).  then Right click on `NIRS-BRS channels (104)` and select `Digitalized head points > Remove points below nasion`, finally  Right click on `NIRS-BRS channels (104)` and select `MRI registration > Refine using head points (ignore 0% of the headpoints)
 
 The following figure showing the coregistration between the subject anatomy and the montage should appear : 
 ![enter image description here][4]. 
 
-
 ## Visualize NIRS signals
 
-Right click on Link to raw file under the tapping condition and use `NIRS > Display time series`. It will open a new figure with superimposed channels. 
+Right-click on Link to raw file under the tapping condition and use `NIRS > Display time series`. It will open a new figure with superimposed channels. 
 
 
 ![enter image description here][5]
@@ -179,13 +178,13 @@ To isolate the signals of a selected pair, the default behaviour of brainstorm c
 
 During the experiment, the stimulation paradigm was run using E-Prime and sent triggers through the parallel port to the acquisition device. These stimulation events are then stored as a box signal in channel AUX1: values above a certain threshold indicate a stimulation block.
 
-To view the auxiliary data, right click on `Link to raw file` and select `NIRS_AUX > Display time series`
+To view the auxiliary data, right-click on `Link to raw file` and select `NIRS_AUX > Display time series`
 
 In the event panel, click on file > Read events  from channel and use the following options: 
 
 ![enter image description here][6]
 
-Double click on `Àux1`and rename it `tapping`. Latter in the tutorial, we will need to have access to the duration of the task, to specify it, first duplicate the event using Events > Duplicate groups, and rename it `tapping_ext`. Finally use Events > Convert to extended events and specify 0 for the time to include before the event and 10000 for the time to include after the event. 
+Double click on `Àux1`and rename it `tapping`. Later in the tutorial, we will need to have access to the duration of the task, to specify it, first duplicate the event using Events > Duplicate groups, and rename it `tapping_ext`. Finally use Events > Convert to extended events and specify 0ms for the time to include before the event and 10000ms for the time to include after the event (i.e. 10s duration blocks of our tapping data, the default time unit in Brainstorm is the millisecond). 
 
 
 ## Pre-processing 
@@ -217,7 +216,7 @@ Right-click on "Link to raw file | band(0.01-0.1Hz)| SSC (mean): [0.000s,1123.20
 ![enter image description here][9]
 
 
-Ensure that "Use events" is checked and that the tapping events are selected. The epoch time should be: -10000 to 30000 ms. This means that there will be 10 seconds prior to the stimulation event to check if the signal is steady. There will also be 30 seconds after the stimulation to check the return to baseline / undershoot. In the "Pre-processing" panel, check "Remove DC offset" and use a Time range of -10000 to 0 ms. This will set a reference window prior over which to remove chunk offsets. All signals will be zero-centered according to this window. Finally, ensure  that the option "Create a separate folder for each event type" is unchecked". 
+Ensure that "Use events" is checked and that the tapping events are selected. The epoch time should be: -10000 ms to 30000 ms. This means that there will be 10 seconds prior to the stimulation event to check if the signal is steady. There will also be 30 seconds after the stimulation to check the return to baseline / undershoot. In the "Pre-processing" panel, check "Remove DC offset" and use a Time range of -10000ms to 0 ms. This will set a reference window prior over which to remove chunk offsets. All signals will be zero-centered according to this window. Finally, ensure  that the option "Create a separate folder for each event type" is unchecked". 
 
 
 This will create 20 tapping file corresponding to each trial that you can review individually. A trial showing execive motion can be discarded by right clicking on it and using `reject trial`. In our example, we want to reject the first trial as it is contaminated y the transient effect of the filter (presence of the event transient_bandpass)
