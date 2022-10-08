@@ -317,9 +317,10 @@ The visualize the current head model, use `NIRS > sources > Extract sensitivity 
 If selected, the option Normalize sensitivity map will convert the sensitivity map to a normalized map on the log-scale. (EG normalized sensitivity = log( sensitivity / max (sensitivity) ) 
 
 
-Summed sensitivities provide an overall cortical sensitivity of the NIRS montage. Double-click on **Summed sensitivies WL1**.
+Two maps will be created per wavelength  : Summed sensitivities and Sensitivites.
 
-To go into more detail, the head model can be explored channel-wise. Double-click on **Sensitivites - WL1** and **Sensitivites - WL2**. We used a trick to store pair information in the temporal axis. The two first digits of the time value corresponding to the detector index and the remaining digits to the source index. So time=101 corresponds to S1D1. With the same logic, time=210 is used for S2D10. Note that sometimes indexes do not correspond to any source-detector pair and the sensitivity map is then empty at these positions.
+Summed sensitivities provide an overall insight of the cortical sensitivity of the NIRS montage by summing the sensitivity of every channels.
+Sensitivites provide information about the sensitivity of every channel individualy. We used a trick to store pair information in the temporal axis. The two first digits of the time value corresponding to the detector index and the remaining digits to the source index. So time=101 corresponds to S1D1. With the same logic, time=210 is used for S2D10. Note that sometimes indexes do not correspond to any source-detector pair and the sensitivity map is then empty at these positions.
 The following figure shows the summed sensitivity profile of the montage (bottom) and the sensitivity map of one channel S2D6 (top).
 
 ![sensitivity](https://user-images.githubusercontent.com/29985544/73053614-2cec1380-3e56-11ea-9cca-af8fb0676c56.png)
