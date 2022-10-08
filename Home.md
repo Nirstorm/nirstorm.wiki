@@ -36,9 +36,9 @@ Some processes require external dependencies:
 # Team
 
 Main developers:
+ * ''Edouard Delaire, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
  * ''Thomas Vincent, EPIC Center, Montreal Heart Institute, Montreal, Canada''
  * ''Zhengchen Cai, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
- * ''Edouard Delaire, Laboratoire d'Imagerie Biomédicale et CENIR-ICM, Paris, France''
  * ''Robert Stojan, Sportpsychology, Chemnitz University of Technology, Germany''
  * ''Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada''
  
