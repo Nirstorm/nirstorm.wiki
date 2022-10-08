@@ -13,11 +13,9 @@ This page corresponds the mini-course given at the fNIRS conference in 20222. Mo
 - [Requirements](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#requirements)
 - [Setup](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#setup)
 - [Tutorials](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#tutorials)
-* [Module 1 : Channel-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#module-1--channel-space-analysis)
-* [Module 2: Source-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#module-2-source-space-analysis)
-
-
-
+- * [Module 1 : Channel-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#module-1--channel-space-analysis)
+- * [Module 2: Source-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#module-2-source-space-analysis)
+- * [Module 3: Optimal Montage](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#module-3-optimal-montage)
 
 # Requirements 
 
@@ -58,7 +56,7 @@ To download CPLEX :
 * Visit http://ibm.biz/CPLEXonAI and create an account using your institutional email
 * Once you are connected; go down the page and click on software and then ILOG CPLEX Optimization Studio and click on download. A new page will open
 * In the search options,  select text, and write: "IBM ILOG CPLEX Optimization Studio V12.10 Multiplatform Multilingual eAssembly"
-* Download "IBM ILOG CPLEX Optimization Studio V12.10 for X Multiplatform Multilingual" where X is your operating system (eg. Windows, linux, MacOs)
+* Download "IBM ILOG CPLEX Optimization Studio V12.10 for X Multiplatform Multilingual" where X is your operating system (eg. Windows, Linux, MacOs)
 * For MacOs, install CPlex. 
 * For Linux, and Windows, unzip the file in your Documents
 
@@ -78,36 +76,34 @@ Using Brainstorm [plug-in system](https://neuroimage.usc.edu/brainstorm/Tutorial
 * SPM12
 * Inverse > Brainentropy 
 
-
 # Tutorials
 
-The tutorial is separated in three modules 
+The tutorial is separated into three modules 
 * Module 1: Channel-space analysis: extraction of the motor response
-*  Module 2: Source-space analysis: Reconstruction of the motor response on the cortical surface
-*  Module 3: Optimal montage computation 
-
+* Module 2: Source-space analysis: Reconstruction of the motor response on the cortical surface
+* Module 3: Optimal montage computation 
 
 # Presentation of the experiment
 
 * One subject, one run of 19 minutes acquired with a sampling rate of 10Hz
-* Finger tapping task: 20 blocks of 10 seconds each, with rest period of 30 to 60 seconds
-* 3 sources, 15 detectors and 1 proximity detector 
+* Finger tapping task: 20 blocks of 10 seconds each, with a rest period of 30 to 60 seconds
+* 3 sources, 15 detectors, and 1 proximity detector 
 * 2 wavelengths: 685nm and 830nm
 * 3T MRI anatomy processed by [FreeSurfer 5.3.0](https://surfer.nmr.mgh.harvard.edu/) and [SPM12](http://www.fil.ion.ucl.ac.uk/spm/software/spm12/)
 
 ## Download data sets and check installation
 
-The total disk space required after data download and installation is **~1.3Go**. The size is quite large because of optical data which are required for the computation of the forward model. The dataset can be downloaded from : https://drive.google.com/file/d/1b8AYRc7_4vIxdFCpMs5QCri_kTcCK-G7/view?usp=sharing
+The total disk space required after data download and installation is **~1.3Go**. The size is quite large because of the optical data which are required for the computation of the forward model. The dataset can be downloaded from: https://drive.google.com/file/d/1b8AYRc7_4vIxdFCpMs5QCri_kTcCK-G7/view?usp=sharing
 
 ** Licence ** This tutorial dataset (NIRS and MRI data) remains proprietary of the MultiFunkIm Laboratory of Dr Grova, at PERFORM centre, Concordia University, Montreal. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from our group. For questions please contact Christophe Grova: christophe.grova@concordia.ca
 
 
 # Module 1: Channel-space analysis
 
-This tutorial illustrates how to estimate the NIRS response to a finger tapping task at the sensor level and to perform statistical analysis using a general linear model (GLM) at the subject level. 
+This tutorial illustrates how to estimate the NIRS response to a finger-tapping task at the sensor level and to perform statistical analysis using a general linear model (GLM) at the subject level. 
 
 
-Here is a cheat sheet on the main brainstorm features that will be used during the tutorials:
+Here is a cheat sheet on the main Brainstorm features that will be used during the tutorials:
 
 ![enter image description here][1]
 
@@ -389,7 +385,7 @@ NIRSTORM also includes classical depth weighted Minimum Norm Estimate (MNE) to p
 ## Module 3: Optimal Montage
 
 
-This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has a limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
+This process is part of the **experiment planning**, taking place before the acquisition, where the experimenter wants to define where to place the optode on the scalp. Usually, a NIRS montage has limited coverage over the head and hence optodes are placed specifically on top of a predefined target cortical region of interest (ROI). However, due to the non-trivial light propagation across head tissues as well as the complex cortical topology, the optode placement cannot be optimally based solely on a pure geometrical criterion.
  
 Here, the computation of the optimal NIRS montage consists of finding the set of optode coordinates whose **sensitivity to a predefined region of interest is maximized** ([Machado et al., 2014](#ref_machado2014); [Pellegrino et al., 2016](#ref_pellegrino2016)).
 
@@ -406,64 +402,35 @@ It will download only the fluence data required to cover the considered region i
 ### Setup
 
  * Create a new subject, called "Subject_OM", with the default set-up
- * Go to the anatomy view, right-click on Subject_OM and select "Use template > Colin27_4NIRS"
+ * Go to the anatomy view, right-click on Subject_OM and select "Use template > Colin27_4NIRS_Jan19"
 
-<img src="./images/OM_data_anatomy_view.png" alt="Data view" />
+<img width="740" alt="Capture d’écran 2022-10-08 à 05 51 28" src="https://user-images.githubusercontent.com/24530402/194701508-3ed5b27f-f7b9-4166-95dd-67d2c547f63a.png">
 
 ### ROI definition
 
-For ease of reproducibility, the ROI definition is atlas-based.
-To define the scout which represents this region of interest on which the sensitivity of the montage will be optimized, follow these steps:
-
+For ease of reproducibility, the ROI definition is atlas-based. For this tutorial, we will target the frontopolar gyrus. For that, we will target the region labeled "RPF G_and_S_transv_frontopol" from the Destrieux atlas. To visualise the region, 
   * Open the **mid** cortical mesh by double-clicking on it in the anatomical view of Subject_OM
   * Select the scout panel and use the drop-down menu to show the Destrieux atlas
   * Select the scout defining the bottom of the frontopolar gyrus, labeled "RPF G_and_S_transv_frontopol".
-  * Click on "Scout > export to Matlab" and name it "scout_frontal"
-  * Use the drop-down menu to show "User scouts"
-  * Click on "Scout > Import" from Matlab and select "scout_frontal"
-  * Click on "Scout > Rename" and set the scout name to "scout_OM"
 
-This ROI scout should end-up in the user-specific atlas "User scouts".
-
-<img src="./images/OM_cortical_roi_scout_Destrieux_frontopolar.png" alt="OM scout" />
+<img width="812" alt="Capture d’écran 2022-10-08 à 05 54 55" src="https://user-images.githubusercontent.com/24530402/194701658-d536eab1-82bb-43e5-a21e-0e9010fab091.png">
 
 ### Compute the optimal montage
 
-The optimal montage works by searching for the best possible layout of optode pairings withing a given region on the head mesh (search space). Each vertex in this region is a candidate holder on which an optode (source or detector) can be placed.
-A montage is the best if it maximizes the optical sensitivity over a pre-defined cortical region of interest.
+The optimal montage works by searching for the best possible layout of optode pairings within a given region on the head mesh (search space). Each vertex in this region is a candidate holder on which an optode (source or detector) can be placed.
+A montage is best if it maximizes the optical sensitivity over a pre-defined cortical region of interest.
 
-Here, to avoid the explicit definition of the head region (search space), we will use the process "Compute optimal from cortex" which constructs the head scout by projecting the target cortical scout onto the head mesh. Alternatively, note that the head scout could be given explicitly while using the process "Compute optimal from head".
+Without any file in the process panel, click run and then NIRS > Source > Compute optimal montage. Select the subject and click on Edit. The following figure should appear : 
 
-Without using any data, click on RUN (bottom left of the main brainstorm panel). Select the process "NIRS > Compute optimal montage from cortex".
+<img width="1144" alt="Capture d’écran 2022-10-08 à 06 01 06" src="https://user-images.githubusercontent.com/24530402/194701976-c5fd5e1f-f6ba-4c95-8135-134a198ddd32.png">
+
 Here are the process parameters to fill in, along with some explanation about them:
 
-<img src="./images/OM_process_parameters_demo.png" alt="OM parameters" style="height: 400px;"/>
+* Cortical scout (target ROI), select Destrieux atlas and G_and_S_transv_frontopol R. 
 
-  * **Extent of cortex-to-scalp projection**: 3 cm  
-    This is the maximum distance used to project the cortical scout onto the head mesh to create the head scout (search space). More precisely, a head vertex will be part of the projected head scout if it is at most 3 cm away from the closest vertex in the cortical scout.  
-    Make sure to use an extent of **3 cm** since this value has to be consistent with the installed fluence files. 
+* Search space : To avoid the explicit definition of the head region (search space), we will use the option 'use default search space' which constructs the head scout by projecting the target cortical scout onto the head mesh. Use 3 cm for the extent of scalp projection. Alternatively, note that the head scout could be given explicitly by selecting the head scout.
 
-  * **Cortical scout (target ROI)**: Subject1 > User scouts > scout_OM  
-    It defines the target ROI on which the sensitivity is optimized.  
-    **The selector is experimental**. It may not reflect the actual list of scouts. There may also be an error regarding scout selection during the execution of the process. To solve this, quit the process, and try to:
-         1) Reset process options (see snapshot below)
-         2) Enter `panel_process_select('ParseProcessFolder',1)` in the Matlab prompt, 
-         3) restart brainstorm (if the two above did not work).
-
-    <img src="./images/OM_reset_process_options.png" alt="reset process options" style="height: 200px;"/>
-
-    **TODO** PR for brainstorm menu item to reload processes (shortcut to  `panel_process_select('ParseProcessFolder',1)`
-
-    Then restart the process again.
-
- * **Output condition name**: Optimal_Montage_frontal  
-   The name of the condition (output functional folder) which will contain the computed montage.
-
- * **Wavelength (nm)**: 685  
-   The wavelength of the fluence to load and which will be used to compute the optical sensitivity to the target cortical ROI. Note that optimal montages vary only very slightly across wavelengths. Hence we don't need to use the two actual wavelengths used during acquisitions. This saves some computation time!
-
- * **Fluence Data Source (URL or path)**: enter the path to the fluences included in the dataset you downloaded  ( eg 'Nirstorm_workshop_PERFORM_2020/Module3_OptimalMontage/fluences_for_OM')   
-
+Montage : 
  * **Number of sources**: 4  
     Maximal number of sources in the optimal montage. The actual number in the resulting montage may be lower. 
 
@@ -472,9 +439,26 @@ Here are the process parameters to fill in, along with some explanation about th
    
  * **Number of adjacent**: 2  
     Minimal number of detectors that must be seen by any given source.
-
  * **Range of optodes distance**: 20 - 40 mm  
     Minimal and maximal distance between two optodes (source or detector). This applies to source-source, detector-dectector, and source-detector distances.
+ * **Minimum source detector distance**: 20  mm  
+    Minimal distance between a source and a detector.
+
+Fluence information
+ * **Fluence Data Source (URL or path)**: enter the path to the fluences. For colin27, specify "http://thomasvincent.xyz/nst_data/fluence/" and the necessary fluences will be automatically downloaded. 
+
+ * **Wavelength (nm)**: 685  
+   The wavelength of the fluence to load and which will be used to compute the optical sensitivity to the target cortical ROI. Note that optimal montages vary only very slightly across wavelengths. Hence we don't need to use the two actual wavelengths used during acquisitions. This saves some computation time!
+
+* **Segmentation label **:   the label used to describe the tissues in your segmentation file. Here scalp (labeled as 5), skull (labeled as 4), CSF (labeled as 3), grey matter (labeled as 2), and white matter (labeled as 1)
+
+Output: 
+
+ * **Output condition name**: Optimal_Montage_frontal  
+   The name of the condition (output functional folder) which will contain the computed montage.
+
+* ** Folder for weight table ** : Folder to save the optical sensitivity to the target cortical ROI. 
+
 
 ### Process execution
 
@@ -489,7 +473,7 @@ The optimal montage computations comprise the following steps with their typical
    * **Computation of the weight table (summed sensitivities)** [< 3 min]
 
      For every candidate pair, the sensitivity is computed by summation of the normalized fluence products over the cortical target ROI.
-     This is done only for pairs fulfilling the distance constraints.
+     This is done only for pairs fulfilling the distance constraints. This step if skipped if the weight table folder is specified and a weight table was already pre-computed. 
 
    * **Linear mixed integer optimization using CPLEX** [~ 5 min]   
 
@@ -533,15 +517,6 @@ D6	10	8.060217	87.471897	-13.272658	0.0
 D7	11	-17.384161	84.440003	4.209488	0.0
 D8	12	14.779627	78.451950	37.003541	0.0
 ```
-### To go further
-
-Here is an example of optimal montage with a larger region: the right precentral gyrus.
-
-<img src="./images/OM_cortical_roi_Desikian_precentral_right.png" alt="Cortical scout" style="height: 400px;"/>
-
-![cortical scout](./images/OM_demo_result_precentral_top_view.png) ![cortical scout](./images/OM_demo_result_precentral_side_view.png)
-
-
 
 # References
 
