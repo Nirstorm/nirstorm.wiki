@@ -1,4 +1,4 @@
-![splash illustration](https://raw.githubusercontent.com/wiki/Nirstorm/nirstorm/images/splash_illustration.png)
+![NIRSTORM - a Brainstorm plugin for fNIRS data analysis.](https://user-images.githubusercontent.com/24530402/98286213-a4b4a600-1f71-11eb-8a76-8eff3f820e3a.png)
 
 Welcome to the nirstorm wiki!
 
