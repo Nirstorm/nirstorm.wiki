@@ -16,17 +16,20 @@ Some processes require external dependencies:
  - The matlab **Curve Fitting Toolbox** is required to perform motion correction  
  - The matlab **Signal Processing Toolbox** is required to perform filtering
   
+
+# Training and workshops
+
+ - [Nirstorm workshop 2022](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#nirstorm)
+ - [Nirstorm mini-course 2020](https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29)
+ - [Nirstorm workshop during the PERFORM week 2018](https://github.com/Nirstorm/nirstorm/wiki/Workshop-PERFORM-Week-2018)
+    
 # Tutorials
 
   - [Optimal montage](https://github.com/Nirstorm/nirstorm/wiki/Optimal-montage) (experiment planning -- optimal sensor arrangement on the scalp)
   - [Channel-space analysis](http://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping) (data importation, movement correction, MBLL, filtering, window-averaging)
   - [Cortical source reconstruction](https://github.com/Nirstorm/nirstorm/wiki/Cortical-reconstruction-with-MNE-and-MEM)
 
-## Training and workshops
 
- - [Nirstorm workshop during the PERFORM week 2018](https://github.com/Nirstorm/nirstorm/wiki/Workshop-PERFORM-Week-2018)
- - [Nirstorm mini-course 2020](https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29)
-    
 # How to contribute
   - [Git workflow](https://github.com/Nirstorm/nirstorm/wiki/Git-workflow)
   - [How to write a brainstorm process](http://neuroimage.usc.edu/brainstorm/Tutorials/TutUserProcess)
