@@ -39,14 +39,14 @@ Some processes require external dependencies:
 # Team
 
 Main developers:
- * ''Edouard Delaire, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
- * ''Thomas Vincent, EPIC Center, Montreal Heart Institute, Montreal, Canada''
- * ''Zhengchen Cai, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
- * ''Robert Stojan, Sportpsychology, Chemnitz University of Technology, Germany''
- * ''Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada''
+ * Edouard Delaire, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada
+ * Thomas Vincent, EPIC Center, Montreal Heart Institute, Montreal, Canada
+ * Zhengchen Cai, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada
+ * Robert Stojan, Sportpsychology, Chemnitz University of Technology, Germany
+ * Alexis Machado, Multimodal Functional Imaging Lab., Biomedical Engineering Dpt, McGill University, Montreal, Canada
  
 Collaborators:
- * ''Amanda Spilkin, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
- * ''Jean-Marc Lina, Electrical Engineering Dpt, Ecole de Technologie Supérieure, Montréal, Canada''
- * ''Christophe Grova, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada''
- * ''Louis Bherer, EPIC Center, Montreal Heart Institute, Montreal, Canada''
+ * Amanda Spilkin, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada
+ * Jean-Marc Lina, Electrical Engineering Dpt, Ecole de Technologie Supérieure, Montréal, Canada
+ * Christophe Grova, PERFORM Centre and physics dpt., Concordia University, Montreal, Canada
+ * Louis Bherer, EPIC Center, Montreal Heart Institute, Montreal, Canada
