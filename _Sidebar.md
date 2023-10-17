@@ -18,9 +18,7 @@
     - [Development-guidelines][dev_guidelines]
     - [Git workflow][git_workflow]
     - [What's next ?][next]
-* Work in progress:
-    - [Preprocs - channel filtering][channel_tagging]
-    - [Dynamical montage][wip_sig_plots]
+
 
 [home]: https://github.com/Nirstorm/nirstorm/wiki
 [installation]: https://github.com/Nirstorm/nirstorm/wiki/Installation
