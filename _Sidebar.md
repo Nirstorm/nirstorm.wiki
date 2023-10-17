@@ -22,10 +22,6 @@
 [installation]: https://github.com/Nirstorm/nirstorm/wiki/Installation
 [Training]: https://github.com/Nirstorm/nirstorm/wiki/Training
 [Documentation]: https://github.com/Nirstorm/nirstorm/wiki/Process-Documentation
-[scalp_coupling_index]: https://github.com/Nirstorm/nirstorm/wiki/Scalp-coupling-index
-[optodes_separations]: https://github.com/Nirstorm/nirstorm/wiki/Optode-separations
-[remove_glitches]: https://github.com/Nirstorm/nirstorm/wiki/Remove-glitches
-[compute_head_model_from_fluence]:https://github.com/Nirstorm/nirstorm/wiki/Compute-head-model-from-fluence
 [tuto_finger_tapping]: https://neuroimage.usc.edu/brainstorm/Tutorials/NIRSFingerTapping
 [tuto_cortical_reconstruction]: https://github.com/Nirstorm/nirstorm/wiki/Cortical-reconstruction-with-MNE-and-MEM
 [tuto_optimal_montage]: https://github.com/Nirstorm/nirstorm/wiki/Optimal-montage
