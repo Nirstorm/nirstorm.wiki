@@ -1,9 +1,9 @@
 This is the main documentation regarding the process provided in NIRSTORM.  Each process is described individually. For an example of how to use those processes, refer to the tutorials. 
 
-    - [Optode separations][optodes_separations]
-    - [Scalp coupling index][scalp_coupling_index]
-    - [Remove glitch artifacts][remove_glitches]
-    - [Compute head model from fluence][compute_head_model_from_fluence]
+* [Optode separations][optodes_separations]
+* [Scalp coupling index][scalp_coupling_index]
+* [Remove glitch artifacts][remove_glitches]
+* [Compute head model from fluence][compute_head_model_from_fluence]
 
 
 [optodes_separations]: https://github.com/Nirstorm/nirstorm/wiki/Optode-separations
