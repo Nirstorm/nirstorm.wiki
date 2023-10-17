@@ -10,10 +10,8 @@
     - [Mini-course 2022][tuto_workshop_perform_2022]
 
 * Manual:
-    - [Optode separations][optodes_separations]
-    - [Scalp coupling index][scalp_coupling_index]
-    - [Remove glitch artifacts][remove_glitches]
-    - [Compute head model from fluence][compute_head_model_from_fluence]
+    - [Process Documentation][Documentation]
+
 * Contribute:
     - [Development-guidelines][dev_guidelines]
     - [Git workflow][git_workflow]
@@ -23,6 +21,7 @@
 [home]: https://github.com/Nirstorm/nirstorm/wiki
 [installation]: https://github.com/Nirstorm/nirstorm/wiki/Installation
 [Training]: https://github.com/Nirstorm/nirstorm/wiki/Training
+[Documentation]https://github.com/Nirstorm/nirstorm/wiki/Process-Documentation
 [scalp_coupling_index]: https://github.com/Nirstorm/nirstorm/wiki/Scalp-coupling-index
 [optodes_separations]: https://github.com/Nirstorm/nirstorm/wiki/Optode-separations
 [remove_glitches]: https://github.com/Nirstorm/nirstorm/wiki/Remove-glitches
