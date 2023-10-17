@@ -10,7 +10,28 @@ It should specify at least:
 After that, unit tests can be written and put in [nirstorm/test](https://github.com/Nirstorm/nirstorm/tree/master/test).
 All tests regarding one process should be put in the same file. Each unit test in this file should be as minimal as possible and involve the smallest possible data set. It is highly recommended to forge test data within unit tests (as opposed to expect data to be downloaded or provided by the user). Refer to these [matlab guidelines on unit testing](https://www.mathworks.com/help/matlab/matlab-unit-test-framework.html).
 
-See []() for a more details about the development process.
+
+# File organization
+
+All Nistorm files should follow one of these two patterns:
+* nst_process_{module}_{process name}.m for all the Nirstorm process.
+* nst_{module}_{function name}.m for all Nirstorm functions that are not brainstorm processes
+
+The file organized using the following organization: 
+- **`bst_plugin`** -- all processes and functions to be installed into brainstorm
+- **`scripts`** -- contains stand-alone scripts (not installed), especially to reproduce tutorials
+- **`test`** -- unit tests
+
+
+Inside bst_plugin, each file should be one of these 8 modules depending on its main functions :   
+ * io -> for input/output 
+ * bst* -> For database helpers, manipulating brainstorm objects 
+ * core* -> for core features, like format definitions, enumerations, 
+ * math* -> for mathematical calculations
+ * preproc_* -> for preprocessing 
+ * glm* -> for GLM-related functions
+ * ppl* -> for pipelines. Each pipeline should be accompanied by a corresponding script in scripts
+ * misc* -> unsorted
 
 # Naming conventions
 
@@ -28,33 +49,7 @@ my_enum.CHOICE_2 = 1
 - we try to limit to 80 chars/line when possible
 - explicit variable and function names, eg avoid one-letter variable like `w = 100`, use instead `weight = 100`. Even for counters, it is better to use `isample`, `ivertex` than `ii`, `j`, `k`...
 
-- all Nistorm files should should follow one of these two patterns:
-* nst_process_{module}_{process name}.m for all the Nirstorm process.
-* nst_{module}_{function name}.m for all Nirstorm functions that are not brainstorm processes
 
-Module should one these 8 modules depending on its main functions :   
- * io -> for input/output 
- * bst* -> for database helpers, manupulating brainstorm objects 
- * core* -> for core features, like format definitions, enumerations, 
- * math* -> for mathematical calculations
- * preproc_* -> for preprocessing 
- * glm* -> for GLM related functions
- * ppl* -> for pipelines 
- * misc* -> unsorted
-
-# File organization
-
-- **`bst_plugin`** -- all processes and functions to be installed into brainstorm
-- **`bst_plugin`**`/MANIFEST` -- defines all files to install (every file not in MANIFEST will be ignored during installation)
-- **`bst_plugin`**`/VERSION` -- contains the version label 
-- **`dist_tools`** -- installation-specific tools
-- **`scripts`** -- contains stand-alone scripts (not installed), especially to reproduce tutorials
-- **`test`** -- unit tests
-- `LICENSE`
-- `nst_install.m` -- installation script, eg `nst_install('link', 'debug')`
-- `nst_uninstall.m` -- uninstall the current version of nirstorm. It is used automatically at the beginning of 
-  `nst_install` to ensure that only one version of nirtorm is installed.
-- `run_tests.m` -- to run unit tests available in **`test`**
 
 # Development workflow
 
