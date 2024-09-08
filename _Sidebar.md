@@ -5,6 +5,8 @@
     - [Preprocessing and window average][tuto_finger_tapping]
     - [Cortical reconstruction][tuto_cortical_reconstruction]
     - [Optimal montage][tuto_optimal_montage]
+
+* Workshop and courses:
     - [Workshop Perform 2018][tuto_workshop_perform_2018]
     - [Workshop Perform 2020][tuto_workshop_perform_2020]
     - [Mini-course 2022][tuto_workshop_perform_2022]
