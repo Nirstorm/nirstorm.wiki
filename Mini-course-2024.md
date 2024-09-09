@@ -61,6 +61,17 @@ Using Brainstorm [plug-in system](https://neuroimage.usc.edu/brainstorm/Tutorial
 * Inverse > Brainentropy 
 
 
+## Download data sets
+
+The total disk space required after data download and installation is **~1.3Go**. The size is quite large because of the optical data that are required for the computation of the forward model. The dataset can be downloaded from: https://osf.io/md54y/?view_only=0d8ad17d1e1449b5ad36864eeb3424ed . 
+
+For the optimal montage, download Colin27 template, to do so, execute the following command in Matlab : 
+nst_bst_set_template_anatomy('Colin27_4NIRS_Jan19', 0, 1)
+
+
+** Licence ** This tutorial dataset (NIRS and MRI data) remains proprietary of the MultiFunkIm Laboratory of Dr Grova, at PERFORM centre, Concordia University, Montreal. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from our group. For questions please contact Christophe Grova: christophe.grova@concordia.ca
+
+
 # Course 
 
 
