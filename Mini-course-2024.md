@@ -82,6 +82,12 @@ nst_bst_set_template_anatomy('Colin27_4NIRS_Jan19', 0, 1)
 ** Licence ** This tutorial dataset (NIRS and MRI data) remains proprietary of the MultiFunkIm Laboratory of Dr Grova, at PERFORM centre, Concordia University, Montreal. Its use and transfer outside the Brainstorm tutorial, e.g. for research purposes, is prohibited without written consent from our group. For questions please contact Christophe Grova: christophe.grova@concordia.ca
 
 
+## Download presentation slides
+
+Presentation slides linked to this tutorial can be found at: https://docs.google.com/presentation/d/1k3SkdnwnGyne6mI6J76856oKygdkcRrm/edit?usp=sharing&ouid=114007975416410855082&rtpof=true&sd=true
+
+
+
 # Course 
 
 
