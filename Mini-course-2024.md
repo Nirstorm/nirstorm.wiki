@@ -18,7 +18,6 @@ This page corresponds the mini-course given at the fNIRS conference in 20224. Mo
 * **Operating system**: Linux, windows or Mac OS. Everything should work on all systems though we recommend using Linux since more tests have been done with it.
 * **Disk space**: the full installation with dependencies and sample data should take no more than **4Gb**. Some space can be freed by cleaning the CPLEX dependency (saves ~3Gb).
 * **Matlab**: version **> R2015b** is recommended.  
-  The Matlab [Curve Fitting Toolbox](https://www.mathworks.com/products/curvefitting.html) is required to perform motion correction. If you don't have it, you may skip this step in the first tutorial. The provided data do not contain too much movement.
 * **Before attending the workshop**: Please complete the following Setup section.
 
 # Setup
