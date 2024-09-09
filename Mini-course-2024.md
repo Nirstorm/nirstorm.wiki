@@ -1,5 +1,15 @@
-# NIRSTORM 
+# NIRSTORM 2024
 This page corresponds the mini-course given at the fNIRS conference in 20224. More information here: https://fnirs2024.fnirs.org/educational-course/minicourses/minicourse-edda-cg16/
+
+# Outline:
+- [Requirements](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#requirements)
+- [Setup](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#setup)
+- [Tutorials](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#Course)
+- * [Module 1: Optimal Montage](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#module-1-optimal-montage)
+- * [Module 2 : Channel-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#module-1--channel-space-analysis)
+- * [Module 3: Source-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#module-2-source-space-analysis)
+
+
 
 # Requirements 
 
