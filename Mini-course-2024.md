@@ -6,8 +6,8 @@ This page corresponds the mini-course given at the fNIRS conference in 20224. Mo
 - [Setup](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#setup)
 - [Tutorials](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#Course)
 - * [Module 1: Optimal Montage](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#module-1-optimal-montage)
-- * [Module 2 : Channel-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#module-1--channel-space-analysis)
-- * [Module 3: Source-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#module-2-source-space-analysis)
+- * [Module 2 : Channel-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#module-2--channel-space-analysis)
+- * [Module 3: Source-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#module-3-source-space-analysis)
 
 
 
@@ -223,6 +223,12 @@ D6	10	8.060217	87.471897	-13.272658	0.0
 D7	11	-17.384161	84.440003	4.209488	0.0
 D8	12	14.779627	78.451950	37.003541	0.0
 ```
+
+# Module 2: Channel-space analysis
+
+
+
+# Module 3: Source-space analysis
 
 
 # References
