@@ -83,7 +83,7 @@ nst_bst_set_template_anatomy('Colin27_4NIRS_Jan19', 0, 1)
 
 ## Download presentation slides
 
-Presentation slides linked to this tutorial can be found at: https://docs.google.com/presentation/d/1k3SkdnwnGyne6mI6J76856oKygdkcRrm/edit?usp=sharing&ouid=114007975416410855082&rtpof=true&sd=true
+Presentation slides linked to this tutorial can be found at: https://docs.google.com/presentation/d/1coEdtI50Xpc_v4R9Vn5UiK0tkW4mUZuw/edit?usp=share_link&ouid=114007975416410855082&rtpof=true&sd=true
 
 
 
