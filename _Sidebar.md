@@ -6,11 +6,12 @@
     - [Cortical reconstruction][tuto_cortical_reconstruction]
     - [Optimal montage][tuto_optimal_montage]
 
-* Workshop and courses:
+* Workshops and courses:
     - [Workshop Perform 2018][tuto_workshop_perform_2018]
     - [Workshop Perform 2020][tuto_workshop_perform_2020]
     - [Mini-course 2022][tuto_workshop_perform_2022]
     - [Mini-course 2024][tuto_workshop_perform_2024]
+    - [Mini-course 2026][tuto_workshop_perform_2026]
 
 * Manual:
     - [Process Documentation][Documentation]
@@ -36,4 +37,5 @@
 [tuto_workshop_perform_2020]: https://github.com/Nirstorm/nirstorm/wiki/NIRSTORM-Mini-Course-2020-%28PERFORM-Center%29
 [tuto_workshop_perform_2022]: https://github.com/Nirstorm/nirstorm/wiki/Workshop-fNIRS-2022#nirstorm
 [tuto_workshop_perform_2024]:https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024
+[tuto_workshop_perform_2026]:https://github.com/Nirstorm/nirstorm/wiki/Mini%E2%80%90course-2026
 [next]: https://github.com/Nirstorm/nirstorm/wiki/What's-next-%3F
