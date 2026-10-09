@@ -1,13 +1,13 @@
-# NIRSTORM 2024
-This page corresponds the mini-course given at the fNIRS conference in 20224. More information here: https://fnirs2024.fnirs.org/educational-course/minicourses/minicourse-edda-cg16/
+# NIRSTORM 2026
+This page corresponds to the mini-course given at the fNIRS conference in 20226. 
 
 # Outline:
-- [Requirements](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#requirements)
-- [Setup](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#setup)
-- [Tutorials](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#Course)
-- * [Module 2 : Channel-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#module-2--channel-space-analysis)
-- * [Module 3: Source-space analysis](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#module-3-source-space-analysis)
-- * [Module 1: Optimal Montage](https://github.com/Nirstorm/nirstorm/wiki/Mini-course-2024#module-1-optimal-montage)
+- [Requirements](https://github.com/Nirstorm/nirstorm/wiki/Mini%E2%80%90course-2026#requirements)
+- [Setup](https://github.com/Nirstorm/nirstorm/wiki/Mini%E2%80%90course-2026#setup)
+- [Tutorials](https://github.com/Nirstorm/nirstorm/wiki/Mini%E2%80%90course-2026#Course)
+- * [Module 1: Channel-space analysis](https://neuroimage.usc.edu/brainstorm/Tutorials/NIRSTORM)
+- * [Module 2: Analysis along the cortical surface](https://neuroimage.usc.edu/brainstorm/Tutorials/NIRSTORM#fNIRS_3D_reconstruction:_solving_the_fNIRS_inverse_problem)
+- * [Module 3: Optimal Montage](https://neuroimage.usc.edu/brainstorm/Tutorials/NIRS_Optimal_montage)
 
 
 # Requirements 
@@ -80,7 +80,6 @@ The total disk space required after data download and installation is **~1.3Go**
 ## Download presentation slides
 
 Presentation slides linked to this tutorial can be found at: (*link to be updated*)
-
 
 
 # References
