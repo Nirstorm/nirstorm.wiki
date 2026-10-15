@@ -80,7 +80,7 @@ Download the file called: "nirstorm_tutorial_2026.zip"
 
 ## Download presentation slides
 
-Presentation slides linked to this tutorial can be found at: (*link to be updated*)
+Presentation slides linked to this tutorial can be found at: https://drive.google.com/drive/folders/1jafcvosBolxgRvOZe90Se6fZisHroMCW?usp=sharing
 
 
 # References
